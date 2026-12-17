@@ -1,9 +1,22 @@
 {
   "title": "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI",
   "upload_type": "software",
-  "description": "<p>A hide-one-type benchmark testing whether a brain tumor classifier can recognise that a tumor belongs to a rare type it was never trained on, instead of forcing it into a known class.</p><p>Includes: DNA methylation experiments on GSE90496 comparing classifier confidence, energy, Mahalanobis and kNN unknown-type scores; external validation on GSE109379 with per-site threshold recalibration; and 2D and 3D MRI proof-of-concept experiments on public Figshare and TCIA data.</p><p>Research code only. Not a diagnostic tool and not validated for clinical use.</p>",
-  "creators": [{"name": "A., Abdulaziz"}],
+  "description": "<p>A hide-one-type benchmark testing whether a brain tumor classifier can recognise that a tumor belongs to a rare type it was never trained on, instead of forcing it into a known class.</p><p>Includes: DNA methylation experiments on GSE90496 comparing classifier confidence, energy, Mahalanobis and kNN unknown-type scores; external validation on GSE109379 with per-site threshold recalibration; an open-world test on public cohorts containing tumor types described after 2018 (GSE338335, GSE211156, GSE276299); a two-threshold flag with separate per-site thresholds for confidence and distance; and 2D and 3D MRI proof-of-concept experiments on public Figshare and TCIA data.</p><p>Complements prior work on unknown-type detection for methylation classifiers (see the README's Related work section).</p><p>Research code only. Not a diagnostic tool and not validated for clinical use.</p>",
+  "creators": [
+    {
+      "name": "A., Abdulaziz"
+    }
+  ],
   "license": "MIT",
-  "keywords": ["brain tumor", "DNA methylation", "out-of-distribution detection", "pediatric neuro-oncology", "ETMR", "ATRT", "MRI", "machine learning"],
+  "keywords": [
+    "brain tumor",
+    "DNA methylation",
+    "out-of-distribution detection",
+    "pediatric neuro-oncology",
+    "ETMR",
+    "ATRT",
+    "MRI",
+    "machine learning"
+  ],
   "notes": "Data are not included; the code downloads them from GEO, Figshare and TCIA."
 }
