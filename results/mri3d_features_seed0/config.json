@@ -1,0 +1,8 @@
+{
+  "pca_components": 16,
+  "C": 1.0,
+  "knn_k": 10,
+  "n_folds": 5,
+  "seed": 0,
+  "false_alarm": 0.05
+}

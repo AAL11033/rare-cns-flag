@@ -1,0 +1,51 @@
+experiment,fold,method,n_known_test_patients,n_unknown_patients,known_patient_bal_acc,slice_auroc,patient_auroc,patient_caught_at_fa
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),0,mahalanobis,45,36,,0.3055555555555556,0.3055555555555556,0.0
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),0,knn,45,36,,0.4074074074074074,0.4074074074074074,0.027777777777777776
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),1,mahalanobis,44,36,,0.3390151515151515,0.3390151515151515,0.027777777777777776
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),1,knn,44,36,,0.4551767676767677,0.4551767676767677,0.027777777777777776
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),2,mahalanobis,44,36,,0.27020202020202017,0.27020202020202017,0.0
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),2,knn,44,36,,0.48926767676767685,0.48926767676767685,0.08333333333333333
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),3,mahalanobis,44,36,,0.3428030303030303,0.3428030303030303,0.0
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),3,knn,44,36,,0.4457070707070707,0.4457070707070707,0.08333333333333333
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),4,mahalanobis,44,36,,0.26830808080808083,0.26830808080808083,0.027777777777777776
+site_pediatric_hgg:BraTS-PEDs:Children's National Hospital (CNH),4,knn,44,36,,0.4949494949494949,0.4949494949494949,0.08333333333333333
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,0,mahalanobis,40,61,,0.7479508196721312,0.7479508196721312,0.21311475409836064
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,0,knn,40,61,,0.43319672131147546,0.43319672131147546,0.0
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,1,mahalanobis,39,61,,0.8091635140815469,0.8091635140815469,0.3442622950819672
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,1,knn,39,61,,0.5317360235393022,0.5317360235393022,0.09836065573770492
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,2,mahalanobis,39,61,,0.7587221521647751,0.7587221521647751,0.2459016393442623
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,2,knn,39,61,,0.42244640605296346,0.42244640605296346,0.09836065573770492
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,3,mahalanobis,39,61,,0.8642286675073562,0.8642286675073562,0.5409836065573771
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,3,knn,39,61,,0.4300126103404792,0.4300126103404792,0.01639344262295082
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,4,mahalanobis,39,61,,0.7612442202606137,0.7612442202606137,0.14754098360655737
+site_pediatric_hgg:BraTS-PEDs:DFCI-BCH-BWH-PEDs-HGG,4,knn,39,61,,0.4031105506515343,0.4031105506515343,0.08196721311475409
+site_pediatric_hgg:BraTS-PEDs:DIPGr,0,mahalanobis,36,80,,0.25416666666666665,0.25416666666666665,0.025
+site_pediatric_hgg:BraTS-PEDs:DIPGr,0,knn,36,80,,0.19965277777777776,0.19965277777777776,0.0125
+site_pediatric_hgg:BraTS-PEDs:DIPGr,1,mahalanobis,35,80,,0.28607142857142853,0.28607142857142853,0.0
+site_pediatric_hgg:BraTS-PEDs:DIPGr,1,knn,35,80,,0.28964285714285715,0.28964285714285715,0.0125
+site_pediatric_hgg:BraTS-PEDs:DIPGr,2,mahalanobis,36,80,,0.23923611111111112,0.23923611111111112,0.0125
+site_pediatric_hgg:BraTS-PEDs:DIPGr,2,knn,36,80,,0.27222222222222225,0.27222222222222225,0.0125
+site_pediatric_hgg:BraTS-PEDs:DIPGr,3,mahalanobis,35,80,,0.33071428571428574,0.33071428571428574,0.0
+site_pediatric_hgg:BraTS-PEDs:DIPGr,3,knn,35,80,,0.2935714285714286,0.2935714285714286,0.025
+site_pediatric_hgg:BraTS-PEDs:DIPGr,4,mahalanobis,35,80,,0.2382142857142857,0.2382142857142857,0.0
+site_pediatric_hgg:BraTS-PEDs:DIPGr,4,knn,35,80,,0.22892857142857143,0.22892857142857143,0.0125
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,0,mahalanobis,37,75,,0.7124324324324325,0.7124324324324325,0.0
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,0,knn,37,75,,0.49621621621621625,0.49621621621621625,0.06666666666666667
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,1,mahalanobis,36,75,,0.7351851851851853,0.7351851851851853,0.06666666666666667
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,1,knn,36,75,,0.5388888888888889,0.5388888888888889,0.13333333333333333
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,2,mahalanobis,36,75,,0.7351851851851852,0.7351851851851852,0.10666666666666667
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,2,knn,36,75,,0.5737037037037037,0.5737037037037037,0.12
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,3,mahalanobis,37,75,,0.6594594594594595,0.6594594594594595,0.02666666666666667
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,3,knn,37,75,,0.4940540540540541,0.4940540540540541,0.08
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,4,mahalanobis,36,75,,0.6433333333333334,0.6433333333333334,0.06666666666666667
+site_pediatric_hgg:BraTS-PEDs:The Children's Hospital of Philadelphia,4,knn,36,75,,0.4922222222222222,0.4922222222222222,0.02666666666666667
+control_random_pediatric_hgg,0,mahalanobis,26,128,,0.40084134615384615,0.40084134615384615,0.0234375
+control_random_pediatric_hgg,0,knn,26,128,,0.38281249999999994,0.38281249999999994,0.0
+control_random_pediatric_hgg,1,mahalanobis,26,128,,0.4534254807692308,0.4534254807692308,0.0390625
+control_random_pediatric_hgg,1,knn,26,128,,0.4783653846153846,0.4783653846153846,0.0625
+control_random_pediatric_hgg,2,mahalanobis,26,128,,0.4128605769230769,0.4128605769230769,0.046875
+control_random_pediatric_hgg,2,knn,26,128,,0.4305889423076923,0.4305889423076923,0.1015625
+control_random_pediatric_hgg,3,mahalanobis,26,128,,0.4338942307692308,0.4338942307692308,0.015625
+control_random_pediatric_hgg,3,knn,26,128,,0.3602764423076923,0.3602764423076923,0.0703125
+control_random_pediatric_hgg,4,mahalanobis,25,128,,0.5253125,0.5253125,0.015625
+control_random_pediatric_hgg,4,knn,25,128,,0.5787500000000001,0.5787500000000001,0.0859375

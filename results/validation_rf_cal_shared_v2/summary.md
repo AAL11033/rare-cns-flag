@@ -1,0 +1,32 @@
+# External validation
+
+Trained on the reference cohort; thresholds fixed there at 5% false alarms; applied unchanged to the external cohort. Model `rf_cal`, 3 repeat(s).
+
+## Pooled over held-out classes (each tumor counted once per repeat)
+
+| Score | Caught | External false-alarm rate | Mean external AUROC |
+|---|---|---|---|
+| msp | 71/93 (76%) | 16.2% (target 5%) | 0.876 |
+| energy | 74/93 (80%) | 14.9% (target 5%) | 0.899 |
+| mahalanobis | 88/93 (95%) | 10.2% (target 5%) | 0.958 |
+| knn | 70/93 (75%) | 11.0% (target 5%) | 0.914 |
+| combo_msp_maha | 90/93 (97%) | 13.3% (target 5%) | 0.960 |
+| combo_energy_maha | 89/93 (96%) | 12.0% (target 5%) | 0.962 |
+
+## Per held-out class: share caught at the reference threshold
+
+| Held out | n external | msp | energy | mahalanobis | knn | combo_msp_maha | combo_energy_maha |
+|---|---|---|---|---|---|---|---|
+| ETMR | 6 | 100% | 100% | 100% | 100% | 100% | 100% |
+| CNS NB, FOXR2 | 4 | 100% | 100% | 100% | 100% | 100% | 100% |
+| HGNET, BCOR | 3 | 100% | 100% | 100% | 100% | 100% | 100% |
+| ATRT, MYC | 2 | 83% | 83% | 100% | 50% | 100% | 100% |
+| ATRT, SHH | 5 | 33% | 40% | 100% | 20% | 100% | 100% |
+| ATRT, TYR | 2 | 0% | 0% | 100% | 17% | 100% | 100% |
+| HGNET, MN1 | 5 | 100% | 100% | 87% | 93% | 100% | 87% |
+| PLEX, PED A | 1 | 0% | 0% | 100% | 33% | 100% | 100% |
+| PLEX, PED B | 3 | 78% | 100% | 67% | 100% | 67% | 78% |
+| ATRT (all family) | 9 | 100% | 100% | 100% | 89% | 100% | 100% |
+
+External false-alarm rate per score (known external tumors wrongly flagged; target 5%): see summary.csv column val_false_alarm.
+

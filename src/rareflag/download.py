@@ -1,0 +1,151 @@
+"""Download the open GSE90496 files from NCBI GEO (no account needed).
+
+Files (sizes as listed on the GEO FTP site):
+  GSE90496_series_matrix.txt.gz            ~100 KB   sample labels
+  GSE90496_methylationclassdescription.xlsx ~17 KB   readable class names
+  GSE90496_beta.txt.gz                      ~9.2 GB  beta values, 485k probes x 2801 samples
+  GPL13534 probe annotation (450K array)    ~streamed, reduced to a small CSV of probes to drop
+
+Downloads resume if interrupted (a .part file is kept until complete).
+"""
+
+from __future__ import annotations
+
+import csv
+import gzip
+import sys
+import time
+import urllib.request
+from pathlib import Path
+
+GEO = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE90nnn/GSE90496"
+FILES = {
+    "series_matrix": f"{GEO}/matrix/GSE90496_series_matrix.txt.gz",
+    "class_descriptions": f"{GEO}/suppl/GSE90496_methylationclassdescription.xlsx",
+    "beta": f"{GEO}/suppl/GSE90496_beta.txt.gz",
+}
+ANNOTATION_URL = (
+    "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13534&targ=self&form=text&view=data"
+)
+USER_AGENT = "rareflag/0.1 (research benchmark)"
+
+
+def _fmt_bytes(n: float) -> str:
+    for unit in ("B", "KB", "MB", "GB", "TB"):
+        if n < 1024:
+            return f"{n:.1f} {unit}"
+        n /= 1024
+    return f"{n:.1f} PB"
+
+
+def fetch(url: str, dest: Path, chunk: int = 1 << 20) -> Path:
+    """Download url to dest, resuming from dest.part if present."""
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        print(f"  already have {dest.name}")
+        return dest
+    part = dest.with_name(dest.name + ".part")
+    have = part.stat().st_size if part.exists() else 0
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    if have:
+        req.add_header("Range", f"bytes={have}-")
+    with urllib.request.urlopen(req, timeout=60) as resp:
+        if have and resp.status != 206:  # server ignored Range: start over
+            have = 0
+        total = resp.headers.get("Content-Length")
+        total = int(total) + have if total else None
+        mode = "ab" if have else "wb"
+        done, t0, last = have, time.time(), 0.0
+        with open(part, mode) as out:
+            while True:
+                buf = resp.read(chunk)
+                if not buf:
+                    break
+                out.write(buf)
+                done += len(buf)
+                now = time.time()
+                if now - last > 2:
+                    rate = (done - have) / max(now - t0, 1e-6)
+                    pct = f"{100 * done / total:5.1f}% " if total else ""
+                    sys.stdout.write(f"\r  {dest.name}: {pct}{_fmt_bytes(done)} at {_fmt_bytes(rate)}/s   ")
+                    sys.stdout.flush()
+                    last = now
+    sys.stdout.write("\n")
+    part.replace(dest)
+    return dest
+
+
+def fetch_probe_exclusions(dest: Path) -> Path:
+    """Stream the GPL13534 annotation table and keep only what we need.
+
+    Writes a gzipped CSV with columns: probe, chr, snp_within_10bp.
+    Probes on X/Y and probes with a SNP within 10 bp of the CpG are dropped
+    downstream, as in Capper et al. 2018. (Cross-reactive probe lists are not
+    on GEO; add your own via --exclude-file if you want them.)
+    """
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():
+        print(f"  already have {dest.name}")
+        return dest
+    req = urllib.request.Request(ANNOTATION_URL, headers={"User-Agent": USER_AGENT})
+    tmp = dest.with_name(dest.name + ".part")
+    n = 0
+    with urllib.request.urlopen(req, timeout=120) as resp, gzip.open(tmp, "wt", newline="") as out:
+        writer = csv.writer(out)
+        writer.writerow(["probe", "chr", "snp_within_10bp"])
+        header = None
+        for raw in resp:
+            line = raw.decode("utf-8", errors="replace").rstrip("\r\n")
+            if header is None:
+                if line.startswith("ID\t"):
+                    header = line.split("\t")
+                    i_id, i_chr = header.index("ID"), header.index("CHR")
+                    i_snp = header.index("Probe_SNPs_10") if "Probe_SNPs_10" in header else None
+                continue
+            if line.startswith("!") or not line:
+                if line.startswith("!platform_table_end"):
+                    break
+                continue
+            f = line.split("\t")
+            if len(f) <= i_chr:
+                continue
+            snp = bool(i_snp is not None and len(f) > i_snp and f[i_snp].strip())
+            writer.writerow([f[i_id], f[i_chr], int(snp)])
+            n += 1
+            if n % 50000 == 0:
+                sys.stdout.write(f"\r  probe annotation: {n:,} probes   ")
+                sys.stdout.flush()
+    sys.stdout.write("\n")
+    if header is None or n == 0:
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError("Probe annotation download returned no table; try again later.")
+    tmp.replace(dest)
+    print(f"  wrote {dest.name} ({n:,} probes)")
+    return dest
+
+
+VALIDATION = "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE109nnn/GSE109379"
+VALIDATION_FILES = {
+    "val_series_matrix": f"{VALIDATION}/matrix/GSE109379_series_matrix.txt.gz",   # ~46 KB
+    "val_beta": f"{VALIDATION}/suppl/GSE109379_processed_data.txt.gz",          # ~373 MB
+}
+
+
+def download_validation(data_dir: Path) -> dict[str, Path]:
+    """GSE109379: 1,104 more tumors from Capper et al. 2018 (mostly FFPE), same file layout."""
+    raw = data_dir / "raw"
+    return {k: fetch(url, raw / url.rsplit("/", 1)[1]) for k, url in VALIDATION_FILES.items()}
+
+
+def download_all(data_dir: Path, skip_beta: bool = False) -> dict[str, Path]:
+    raw = data_dir / "raw"
+    paths: dict[str, Path] = {}
+    for key, url in FILES.items():
+        if key == "beta" and skip_beta:
+            print("  skipping the 9.2 GB beta matrix (--skip-beta)")
+            continue
+        if key == "beta":
+            print("  downloading the beta matrix: about 9.2 GB, this can take a while (resumable)")
+        paths[key] = fetch(url, raw / url.rsplit("/", 1)[1])
+    paths["probe_annotation"] = fetch_probe_exclusions(raw / "GPL13534_probes.csv.gz")
+    return paths

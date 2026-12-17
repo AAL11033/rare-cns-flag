@@ -1,0 +1,60 @@
+{
+  "model": "rf_cal",
+  "k_features": 10000,
+  "pca_components": 64,
+  "knn_k": 10,
+  "repeats": 3,
+  "test_frac": 0.2,
+  "seed": 0,
+  "C": 0.1,
+  "n_estimators": 500,
+  "false_alarm": 0.05,
+  "combine": true,
+  "calib_frac": 0.15,
+  "holdouts": [
+    {
+      "name": "ETMR",
+      "kind": "class"
+    },
+    {
+      "name": "CNS NB, FOXR2",
+      "kind": "class"
+    },
+    {
+      "name": "HGNET, BCOR",
+      "kind": "class"
+    },
+    {
+      "name": "ATRT, MYC",
+      "kind": "class"
+    },
+    {
+      "name": "ATRT, SHH",
+      "kind": "class"
+    },
+    {
+      "name": "ATRT, TYR",
+      "kind": "class"
+    },
+    {
+      "name": "HGNET, MN1",
+      "kind": "class"
+    },
+    {
+      "name": "EFT, CIC",
+      "kind": "class"
+    },
+    {
+      "name": "PLEX, PED A",
+      "kind": "class"
+    },
+    {
+      "name": "PLEX, PED B",
+      "kind": "class"
+    },
+    {
+      "name": "ATRT",
+      "kind": "family"
+    }
+  ]
+}

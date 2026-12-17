@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rareflag"
+version = "0.1.0"
+description = "Benchmark: can a brain-tumor classifier tell when it is looking at a rare tumor type it has never seen?"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scikit-learn>=1.3",
+    "scipy>=1.10",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+mri = ["h5py>=3.8", "nibabel>=5.0", "torch>=2.2", "transformers>=4.40", "open_clip_torch>=2.24", "synapseclient>=4.0"]
+
+[project.scripts]
+rareflag = "rareflag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
