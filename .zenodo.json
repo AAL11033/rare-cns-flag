@@ -1,0 +1,9 @@
+{
+  "title": "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI",
+  "upload_type": "software",
+  "description": "<p>A hide-one-type benchmark testing whether a brain tumor classifier can recognise that a tumor belongs to a rare type it was never trained on, instead of forcing it into a known class.</p><p>Includes: DNA methylation experiments on GSE90496 comparing classifier confidence, energy, Mahalanobis and kNN unknown-type scores; external validation on GSE109379 with per-site threshold recalibration; and 2D and 3D MRI proof-of-concept experiments on public Figshare and TCIA data.</p><p>Research code only. Not a diagnostic tool and not validated for clinical use.</p>",
+  "creators": [{"name": "A., Abdulaziz"}],
+  "license": "MIT",
+  "keywords": ["brain tumor", "DNA methylation", "out-of-distribution detection", "pediatric neuro-oncology", "ETMR", "ATRT", "MRI", "machine learning"],
+  "notes": "Data are not included; the code downloads them from GEO, Figshare and TCIA."
+}

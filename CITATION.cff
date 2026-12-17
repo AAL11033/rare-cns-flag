@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI"
+authors:
+  - given-names: "Abdulaziz"
+    family-names: "A."
+version: 0.1.0
+date-released: 2026-12-17
+license: MIT
+repository-code: "https://github.com/AAL11033/rare-cns-flag"
+keywords:
+  - brain tumor
+  - DNA methylation
+  - out-of-distribution detection
+  - pediatric neuro-oncology
+  - MRI
