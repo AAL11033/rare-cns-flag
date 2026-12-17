@@ -4,6 +4,7 @@ title: "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylati
 authors:
   - given-names: "Abdulaziz"
     family-names: "Alshalan"
+    orcid: "https://orcid.org/0009-0003-6000-5786"
 version: 0.3.0
 doi: 10.5281/zenodo.25323765
 date-released: 2026-12-17
