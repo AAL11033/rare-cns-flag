@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI"
 authors:
   - given-names: "Abdulaziz"
-    family-names: "A."
+    family-names: "Alshalan"
 version: 0.2.0
 doi: 10.5281/zenodo.25323765
 date-released: 2026-12-17

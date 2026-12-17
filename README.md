@@ -261,7 +261,7 @@ No data are included in this repository; the commands above download them from t
 
 ## How to cite
 
-A., Abdulaziz. *rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI* (2026). Zenodo. https://doi.org/10.5281/zenodo.25323765
+Alshalan, Abdulaziz. *rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI* (2026). Zenodo. https://doi.org/10.5281/zenodo.25323765
 
 This DOI always points to the latest version. Each version also has its own DOI: 0.2.0 is 10.5281/zenodo.25329864, 0.1.0 is 10.5281/zenodo.25323766. GitHub's "Cite this repository" button gives the same citation in other formats.
 
