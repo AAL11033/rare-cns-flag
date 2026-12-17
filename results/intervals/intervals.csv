@@ -1,0 +1,177 @@
+cohort,threshold,method,statistic,estimate,low,high,interval,n_tumors
+bcor,reference,msp,caught,0.85,0.6829166666666666,0.9666666666666667,bootstrap,20
+bcor,reference,msp,false_alarm,0.2435897435897436,0.14727564102564103,0.358974358974359,bootstrap,52
+bcor,reference,msp,auroc,0.8740384615384617,0.7833173076923077,0.9451923076923077,bootstrap,20
+bcor,reference,mahalanobis,caught,1.0,0.8315665290169147,1.0,exact,20
+bcor,reference,mahalanobis,false_alarm,0.21794871794871795,0.10897435897435898,0.3269230769230769,bootstrap,52
+bcor,reference,mahalanobis,auroc,0.9653846153846154,0.9230689102564102,0.992636217948718,bootstrap,20
+bcor,reference,combo_msp_maha,caught,1.0,0.8315665290169147,1.0,exact,20
+bcor,reference,combo_msp_maha,false_alarm,0.1987179487179487,0.10897435897435898,0.2948717948717949,bootstrap,52
+bcor,reference,combo_msp_maha,auroc,0.9653846153846154,0.9230689102564102,0.992636217948718,bootstrap,20
+bcor,reference,ssa1d,caught,0.35000000000000003,0.16625,0.5666666666666667,bootstrap,20
+bcor,reference,ssa1d,false_alarm,0.3141025641025641,0.1923076923076923,0.4358974358974359,bootstrap,52
+bcor,reference,ssa1d,auroc,0.6108974358974358,0.48620192307692306,0.7288782051282051,bootstrap,20
+bcor,reference,openmax,caught,0.11666666666666665,0.0,0.21666666666666667,bootstrap,20
+bcor,reference,openmax,false_alarm,0.07692307692307693,0.032051282051282055,0.14102564102564105,bootstrap,52
+bcor,reference,openmax,auroc,0.5987179487179487,0.47849358974358974,0.719238782051282,bootstrap,20
+bcor,reference,maha_mlp,caught,0.8833333333333334,0.7333333333333334,1.0,bootstrap,20
+bcor,reference,maha_mlp,false_alarm,0.20512820512820515,0.11538461538461538,0.32051282051282054,bootstrap,52
+bcor,reference,maha_mlp,auroc,0.8919871794871795,0.8169871794871796,0.9535336538461537,bootstrap,20
+bcor,reference,msp_mlp,caught,0.43333333333333335,0.26666666666666666,0.6166666666666666,bootstrap,20
+bcor,reference,msp_mlp,false_alarm,0.16666666666666666,0.08974358974358976,0.2564102564102564,bootstrap,52
+bcor,reference,msp_mlp,auroc,0.7782051282051281,0.6772195512820514,0.867636217948718,bootstrap,20
+bcor,local N=20,msp,false_alarm,0.09598958333333334,,,none,0
+bcor,local N=20,msp,caught,0.4855833333333333,0.2606583333333333,0.7400166666666665,bootstrap,20
+bcor,local N=20,mahalanobis,false_alarm,0.09432291666666666,,,none,0
+bcor,local N=20,mahalanobis,caught,0.7919166666666667,0.5566,0.9810166666666669,bootstrap,20
+bcor,local N=20,combo_msp_maha,false_alarm,0.09151041666666666,,,none,0
+bcor,local N=20,combo_msp_maha,caught,0.7919166666666667,0.5566,0.9810166666666669,bootstrap,20
+bcor,local N=20,ssa1d,false_alarm,0.08973958333333333,,,none,0
+bcor,local N=20,ssa1d,caught,0.03041666666666667,0.0009916666666666672,0.14401666666666665,bootstrap,20
+bcor,local N=20,openmax,false_alarm,0.09083333333333334,,,none,0
+bcor,local N=20,openmax,caught,0.09050000000000001,0.017325000000000004,0.23934999999999995,bootstrap,20
+bcor,local N=20,maha_mlp,false_alarm,0.09604166666666668,,,none,0
+bcor,local N=20,maha_mlp,caught,0.45100000000000007,0.222625,0.7621749999999997,bootstrap,20
+bcor,local N=20,msp_mlp,false_alarm,0.09588541666666667,,,none,0
+bcor,local N=20,msp_mlp,caught,0.18041666666666667,0.053,0.41408333333333325,bootstrap,20
+bcor,local N=20,two_thresholds,false_alarm,0.11239583333333332,,,none,0
+bcor,local N=20,two_thresholds,caught,0.8787500000000001,0.7169166666666666,1.0,bootstrap,20
+pinned,reference,msp,caught,0.9876543209876543,0.9629629629629629,1.0,bootstrap,27
+pinned,reference,mahalanobis,caught,1.0,0.8722971323845676,1.0,exact,27
+pinned,reference,combo_msp_maha,caught,1.0,0.8722971323845676,1.0,exact,27
+pinned,reference,ssa1d,caught,0.8148148148148148,0.6540123456790122,0.9382716049382717,bootstrap,27
+pinned,reference,openmax,caught,0.012345679012345678,0.0,0.07438271604938243,bootstrap,27
+pinned,reference,maha_mlp,caught,1.0,0.8722971323845676,1.0,exact,27
+pinned,reference,msp_mlp,caught,0.6172839506172839,0.46913580246913583,0.7407407407407408,bootstrap,27
+pinned,local N=100,msp,false_alarm,0.05790728831725616,,,none,0
+pinned,local N=100,msp,caught,0.9785185185185186,0.9274074074074075,1.0,bootstrap,27
+pinned,local N=100,mahalanobis,false_alarm,0.05739281886387996,,,none,0
+pinned,local N=100,mahalanobis,caught,0.9569135802469136,0.8819444444444444,0.9945679012345678,bootstrap,27
+pinned,local N=100,combo_msp_maha,false_alarm,0.05715166130760987,,,none,0
+pinned,local N=100,combo_msp_maha,caught,0.9569135802469136,0.8819444444444444,0.9945679012345678,bootstrap,27
+pinned,local N=100,ssa1d,false_alarm,0.05881028938906752,,,none,0
+pinned,local N=100,ssa1d,caught,0.6908024691358025,0.5350555555555555,0.8330925925925926,bootstrap,27
+pinned,local N=100,openmax,false_alarm,0.05905412647374062,,,none,0
+pinned,local N=100,openmax,caught,0.05080246913580246,0.016290123456790123,0.11063580246913578,bootstrap,27
+pinned,local N=100,maha_mlp,false_alarm,0.058001071811361195,,,none,0
+pinned,local N=100,maha_mlp,caught,0.9980246913580246,0.9866666666666667,1.0,bootstrap,27
+pinned,local N=100,msp_mlp,false_alarm,0.059158628081457665,,,none,0
+pinned,local N=100,msp_mlp,caught,0.5471604938271605,0.41356790123456777,0.6793024691358023,bootstrap,27
+pinned,local N=100,two_thresholds,false_alarm,0.0632341907824223,,,none,0
+pinned,local N=100,two_thresholds,caught,0.9606172839506173,0.9014691358024691,0.9992654320987655,bootstrap,27
+stjude,reference,msp,caught,1.0,0.9853528113643196,1.0,exact,250
+stjude,reference,msp,false_alarm,0.05422885572139303,0.03781094527363184,0.075136815920398,bootstrap,670
+stjude,reference,msp,auroc,0.9987840796019901,0.9972196019900498,0.9997434328358209,bootstrap,250
+stjude,reference,mahalanobis,caught,0.8533333333333334,0.8039999999999999,0.8920333333333333,bootstrap,250
+stjude,reference,mahalanobis,false_alarm,0.11492537313432837,0.08308457711442786,0.14676616915422885,bootstrap,670
+stjude,reference,mahalanobis,auroc,0.9449651741293531,0.9278137810945274,0.958376368159204,bootstrap,250
+stjude,reference,combo_msp_maha,caught,0.996,0.9253333333333332,1.0,bootstrap,250
+stjude,reference,combo_msp_maha,false_alarm,0.09800995024875621,0.0746268656716418,0.12041044776119404,bootstrap,670
+stjude,reference,combo_msp_maha,auroc,0.9718766169154228,0.9627857711442787,0.9802272636815919,bootstrap,250
+stjude,reference,ssa1d,caught,0.8133333333333334,0.7346333333333334,0.8653333333333334,bootstrap,250
+stjude,reference,ssa1d,false_alarm,0.07213930348258707,0.04376865671641791,0.09900497512437811,bootstrap,670
+stjude,reference,ssa1d,auroc,0.9577034825870646,0.9454210447761193,0.9687291044776118,bootstrap,250
+stjude,reference,openmax,caught,0.0,0.0,0.006666666666666667,bootstrap,250
+stjude,reference,openmax,false_alarm,0.04875621890547264,0.03383084577114428,0.06865671641791045,bootstrap,670
+stjude,reference,openmax,auroc,0.7715641791044776,0.7439340298507463,0.7979849253731344,bootstrap,250
+stjude,reference,maha_mlp,caught,0.8719999999999999,0.836,0.9173666666666666,bootstrap,250
+stjude,reference,maha_mlp,false_alarm,0.06069651741293532,0.04477611940298507,0.08855721393034825,bootstrap,670
+stjude,reference,maha_mlp,auroc,0.9707900497512437,0.960801343283582,0.9791075124378109,bootstrap,250
+stjude,reference,msp_mlp,caught,0.9453333333333332,0.916,0.968,bootstrap,250
+stjude,reference,msp_mlp,false_alarm,0.06368159203980099,0.0447636815920398,0.08358208955223882,bootstrap,670
+stjude,reference,msp_mlp,auroc,0.98764776119403,0.9834281094527362,0.991419303482587,bootstrap,250
+stjude,local N=100,msp,false_alarm,0.05844152046783626,,,none,0
+stjude,local N=100,msp,caught,0.9998266666666668,0.9988,1.0,bootstrap,250
+stjude,local N=100,mahalanobis,false_alarm,0.057994152046783626,,,none,0
+stjude,local N=100,mahalanobis,caught,0.7537333333333334,0.6813853333333333,0.8141293333333333,bootstrap,250
+stjude,local N=100,combo_msp_maha,false_alarm,0.057894736842105256,,,none,0
+stjude,local N=100,combo_msp_maha,caught,0.7992266666666666,0.7104419999999999,0.8866146666666667,bootstrap,250
+stjude,local N=100,ssa1d,false_alarm,0.058666666666666666,,,none,0
+stjude,local N=100,ssa1d,caught,0.7722533333333335,0.7076173333333333,0.8310460000000001,bootstrap,250
+stjude,local N=100,openmax,false_alarm,0.05754385964912281,,,none,0
+stjude,local N=100,openmax,caught,0.00434,0.0014386666666666669,0.012776666666666664,bootstrap,250
+stjude,local N=100,maha_mlp,false_alarm,0.05973099415204678,,,none,0
+stjude,local N=100,maha_mlp,caught,0.85696,0.8067726666666668,0.8985659999999999,bootstrap,250
+stjude,local N=100,msp_mlp,false_alarm,0.05947368421052631,,,none,0
+stjude,local N=100,msp_mlp,caught,0.9299533333333333,0.8966346666666668,0.955654,bootstrap,250
+stjude,local N=100,two_thresholds,false_alarm,0.06587719298245615,,,none,0
+stjude,local N=100,two_thresholds,caught,0.9989066666666666,0.9945853333333334,0.9999733333333333,bootstrap,250
+GSE109379 hidden classes,reference,msp,false_alarm,0.16231899813972173,0.13669388017221507,0.18413419087422755,bootstrap,0
+GSE109379 hidden classes,reference,msp,caught,0.7634408602150538,0.6021505376344086,0.8927419354838707,bootstrap,31
+GSE109379 hidden classes,reference,mahalanobis,false_alarm,0.10236215210651584,0.08349341848174982,0.12405357385580973,bootstrap,0
+GSE109379 hidden classes,reference,mahalanobis,caught,0.946236559139785,0.8494623655913979,1.0,bootstrap,31
+GSE109379 hidden classes,reference,combo_msp_maha,false_alarm,0.13338804749908906,0.1083225961044275,0.1587486740621836,bootstrap,0
+GSE109379 hidden classes,reference,combo_msp_maha,caught,0.967741935483871,0.8706989247311828,1.0,bootstrap,31
+GSE109379 hidden classes,reference,ssa1d,false_alarm,0.14198279019358886,0.1214216899715584,0.16921564350355614,bootstrap,0
+GSE109379 hidden classes,reference,ssa1d,caught,0.6989247311827957,0.5698924731182796,0.8709677419354839,bootstrap,31
+GSE109379 hidden classes,reference,openmax,false_alarm,0.06771083657370729,0.055581316822051134,0.08533226384511512,bootstrap,0
+GSE109379 hidden classes,reference,openmax,caught,0.12903225806451613,0.06451612903225806,0.23655913978494625,bootstrap,31
+GSE109379 hidden classes,reference,maha_mlp,false_alarm,0.08845823931201781,0.07032369406102174,0.1098032029740745,bootstrap,0
+GSE109379 hidden classes,reference,maha_mlp,caught,0.7311827956989247,0.5696236559139786,0.8709677419354839,bootstrap,31
+GSE109379 hidden classes,reference,msp_mlp,false_alarm,0.12156344937011462,0.10306750906407541,0.14180765204584891,bootstrap,0
+GSE109379 hidden classes,reference,msp_mlp,caught,0.3870967741935484,0.25806451612903225,0.5271505376344083,bootstrap,31
+GSE109379 hidden classes,local N=50,msp,false_alarm,0.06728939205883828,,,none,0
+GSE109379 hidden classes,local N=50,msp,caught,0.5782795698924731,0.4248817204301076,0.7236666666666668,bootstrap,31
+GSE109379 hidden classes,local N=50,mahalanobis,false_alarm,0.06556841953020391,,,none,0
+GSE109379 hidden classes,local N=50,mahalanobis,caught,0.791505376344086,0.6788602150537635,0.8888494623655917,bootstrap,31
+GSE109379 hidden classes,local N=50,combo_msp_maha,false_alarm,0.06480588427074793,,,none,0
+GSE109379 hidden classes,local N=50,combo_msp_maha,caught,0.7903225806451613,0.6765215053763441,0.8877580645161288,bootstrap,31
+GSE109379 hidden classes,local N=50,ssa1d,false_alarm,0.06655748948716811,,,none,0
+GSE109379 hidden classes,local N=50,ssa1d,caught,0.49698924731182786,0.3607956989247311,0.6421666666666667,bootstrap,31
+GSE109379 hidden classes,local N=50,openmax,false_alarm,0.06753386120710848,,,none,0
+GSE109379 hidden classes,local N=50,openmax,caught,0.1467204301075269,0.08063978494623655,0.22667204301075267,bootstrap,31
+GSE109379 hidden classes,local N=50,maha_mlp,false_alarm,0.06593718369516716,,,none,0
+GSE109379 hidden classes,local N=50,maha_mlp,caught,0.5841935483870968,0.4395645161290322,0.7165591397849461,bootstrap,31
+GSE109379 hidden classes,local N=50,msp_mlp,false_alarm,0.06739149973051713,,,none,0
+GSE109379 hidden classes,local N=50,msp_mlp,caught,0.25650537634408604,0.1636505376344086,0.3680053763440859,bootstrap,31
+GSE109379 hidden classes,local N=50,two_thresholds,false_alarm,0.07325649128544527,,,none,0
+GSE109379 hidden classes,local N=50,two_thresholds,caught,0.7846236559139786,0.6756666666666667,0.8866827956989247,bootstrap,31
+GSE109379 hidden classes,local N=100,msp,false_alarm,0.058782760238956594,,,none,0
+GSE109379 hidden classes,local N=100,msp,caught,0.5654838709677419,0.39994623655913975,0.7127096774193548,bootstrap,31
+GSE109379 hidden classes,local N=100,mahalanobis,false_alarm,0.05818065848675657,,,none,0
+GSE109379 hidden classes,local N=100,mahalanobis,caught,0.7839247311827956,0.6606397849462365,0.8901935483870969,bootstrap,31
+GSE109379 hidden classes,local N=100,combo_msp_maha,false_alarm,0.0580863704177118,,,none,0
+GSE109379 hidden classes,local N=100,combo_msp_maha,caught,0.7837634408602151,0.6593225806451612,0.8906129032258064,bootstrap,31
+GSE109379 hidden classes,local N=100,ssa1d,false_alarm,0.05874088918019193,,,none,0
+GSE109379 hidden classes,local N=100,ssa1d,caught,0.4680645161290322,0.3337096774193548,0.6152903225806452,bootstrap,31
+GSE109379 hidden classes,local N=100,openmax,false_alarm,0.05925367483905491,,,none,0
+GSE109379 hidden classes,local N=100,openmax,caught,0.11338709677419355,0.052037634408602144,0.18711290322580643,bootstrap,31
+GSE109379 hidden classes,local N=100,maha_mlp,false_alarm,0.05866019561600454,,,none,0
+GSE109379 hidden classes,local N=100,maha_mlp,caught,0.5589784946236558,0.4081559139784947,0.697467741935484,bootstrap,31
+GSE109379 hidden classes,local N=100,msp_mlp,false_alarm,0.058751011362666264,,,none,0
+GSE109379 hidden classes,local N=100,msp_mlp,caught,0.2352150537634409,0.1455698924731183,0.3503763440860214,bootstrap,31
+GSE109379 hidden classes,local N=100,two_thresholds,false_alarm,0.06404054431101326,,,none,0
+GSE109379 hidden classes,local N=100,two_thresholds,caught,0.7814516129032257,0.6509516129032257,0.8899086021505376,bootstrap,31
+GSE90496 hidden: ETMR,reference,msp,caught,1.0,0.9177888788458616,1.0,exact,43
+GSE90496 hidden: ETMR,reference,mahalanobis,caught,1.0,0.9177888788458616,1.0,exact,43
+GSE90496 hidden: ETMR,reference,combo_msp_maha,caught,1.0,0.9177888788458616,1.0,exact,43
+"GSE90496 hidden: CNS NB, FOXR2",reference,msp,caught,1.0,0.9097488990396657,1.0,exact,39
+"GSE90496 hidden: CNS NB, FOXR2",reference,mahalanobis,caught,1.0,0.9097488990396657,1.0,exact,39
+"GSE90496 hidden: CNS NB, FOXR2",reference,combo_msp_maha,caught,1.0,0.9097488990396657,1.0,exact,39
+"GSE90496 hidden: HGNET, BCOR",reference,msp,caught,1.0,0.8518148710847756,1.0,exact,23
+"GSE90496 hidden: HGNET, BCOR",reference,mahalanobis,caught,1.0,0.8518148710847756,1.0,exact,23
+"GSE90496 hidden: HGNET, BCOR",reference,combo_msp_maha,caught,1.0,0.8518148710847756,1.0,exact,23
+"GSE90496 hidden: ATRT, MYC",reference,msp,caught,0.1724137931034483,0.057471264367816084,0.29885057471264365,bootstrap,29
+"GSE90496 hidden: ATRT, MYC",reference,mahalanobis,caught,1.0,0.8805551309304973,1.0,exact,29
+"GSE90496 hidden: ATRT, MYC",reference,combo_msp_maha,caught,1.0,0.8805551309304973,1.0,exact,29
+"GSE90496 hidden: ATRT, SHH",reference,msp,caught,0.5362318840579711,0.41304347826086957,0.6739130434782609,bootstrap,46
+"GSE90496 hidden: ATRT, SHH",reference,mahalanobis,caught,1.0,0.9229381729480993,1.0,exact,46
+"GSE90496 hidden: ATRT, SHH",reference,combo_msp_maha,caught,1.0,0.9229381729480993,1.0,exact,46
+"GSE90496 hidden: ATRT, TYR",reference,msp,caught,0.018018018018018018,0.0,0.05405405405405406,bootstrap,37
+"GSE90496 hidden: ATRT, TYR",reference,mahalanobis,caught,0.9549549549549549,0.9099099099099098,0.9909909909909911,bootstrap,37
+"GSE90496 hidden: ATRT, TYR",reference,combo_msp_maha,caught,0.9009009009009008,0.8288288288288288,0.9639639639639639,bootstrap,37
+"GSE90496 hidden: HGNET, MN1",reference,msp,caught,1.0,0.8389023847809204,1.0,exact,21
+"GSE90496 hidden: HGNET, MN1",reference,mahalanobis,caught,1.0,0.8389023847809204,1.0,exact,21
+"GSE90496 hidden: HGNET, MN1",reference,combo_msp_maha,caught,1.0,0.8389023847809204,1.0,exact,21
+"GSE90496 hidden: EFT, CIC",reference,msp,caught,1.0,0.752947361999529,1.0,exact,13
+"GSE90496 hidden: EFT, CIC",reference,mahalanobis,caught,0.8461538461538461,0.6153846153846154,1.0,bootstrap,13
+"GSE90496 hidden: EFT, CIC",reference,combo_msp_maha,caught,1.0,0.752947361999529,1.0,exact,13
+"GSE90496 hidden: PLEX, PED A",reference,msp,caught,0.3777777777777778,0.17777777777777776,0.5783333333333329,bootstrap,15
+"GSE90496 hidden: PLEX, PED A",reference,mahalanobis,caught,0.8666666666666667,0.6666666666666666,1.0,bootstrap,15
+"GSE90496 hidden: PLEX, PED A",reference,combo_msp_maha,caught,0.8666666666666667,0.6666666666666666,1.0,bootstrap,15
+"GSE90496 hidden: PLEX, PED B",reference,msp,caught,0.782608695652174,0.6594202898550724,0.8913043478260869,bootstrap,46
+"GSE90496 hidden: PLEX, PED B",reference,mahalanobis,caught,0.855072463768116,0.7606884057971015,0.9420289855072462,bootstrap,46
+"GSE90496 hidden: PLEX, PED B",reference,combo_msp_maha,caught,0.8333333333333334,0.7244565217391303,0.9347826086956522,bootstrap,46
+GSE90496 hidden: ATRT,reference,msp,caught,1.0,0.9676000740686401,1.0,exact,112
+GSE90496 hidden: ATRT,reference,mahalanobis,caught,1.0,0.9676000740686401,1.0,exact,112
+GSE90496 hidden: ATRT,reference,combo_msp_maha,caught,1.0,0.9676000740686401,1.0,exact,112

@@ -39,7 +39,7 @@ The combined flag raises an alert if either the calibrated confidence or the Mah
 | HGNET, BCOR | 23 | 100% | 100% | 100% | 100% | 100% |
 | ATRT, MYC | 29 | 17% | 44% | 100% | 100% | 100% |
 | ATRT, SHH | 46 | 54% | 61% | 100% | 100% | 100% |
-| ATRT, TYR | 37 | 2% | 2% | **96%** | 90% | 90% |
+| ATRT, TYR | 37 | 2% | 2% | **95%** | 90% | 90% |
 | HGNET, MN1 | 21 | 100% | 100% | 100% | 100% | 100% |
 | EFT, CIC | 13 | **100%** | **100%** | 85% | **100%** | **100%** |
 | PLEX, PED A | 15 | 38% | 51% | 87% | 87% | 87% |
@@ -50,7 +50,7 @@ The combined flag raises an alert if either the calibrated confidence or the Mah
 
 **Verdict: combining adds little over distance alone.**
 - **What it fixes:** CIC sarcoma, the one far unknown that distance partly missed, goes from 85% to 100%.
-- **What it costs:** a few points on ATRT-TYR (96% → 90%) and plexus PED B.
+- **What it costs:** a few points on ATRT-TYR (95% → 90%) and plexus PED B.
 - **On balance:** the overall gain is about one point and within noise at these class sizes (n = 13–46).
 - **Why:** distance values for unknown tumors run far past the calibration range, so they dominate the combined score. The combined flag ranks tumors almost exactly as distance alone does; AUROC matches Mahalanobis in most rows.
 - **Extra cost:** taking the larger of two scores also adds both scores' false alarms. For the plexus classes, the false alarms needed to catch 95% rise from about 11–14% (distance) to 17–22% (combined).
@@ -384,5 +384,43 @@ The 372 tumors flagged in the open-world test (combined flag, 5% reference thres
 ### Limits
 - Two new types only, with 20–27 tumors each; one lab for EP300::BCOR.
 - Same-lab effects cannot be separated from biology or chance with these cohorts.
-- Most numbers are means over a few draws or repeats, without confidence intervals.
+- Most numbers are means over a few draws or repeats. Bootstrap 95% intervals for the main numbers are in the section below.
 - The clustering depends on its settings (minimum cluster size, PCA); only the pre-set values were run.
+
+## 95% confidence intervals for the main numbers (17 Dec 2026)
+
+**Method.** Tumor-level bootstrap from the saved scores, nothing refitted (`python -m rareflag intervals`, `src/rareflag/intervals.py`; full table in `results/intervals/summary.md`). Tumors are resampled with replacement within each group (held-out reference, external known, external new type, hidden class). A tumor keeps all its scores, every method and repeat, so detectors are compared on the same tumors and repeats are not counted as extra tumors. Each replicate re-sets the reference threshold and redraws local calibration sets exactly as the original analysis did. 1,000 replicates (50 local draws each); the 2.5th–97.5th percentiles give the interval. When every replicate gives 0% or 100%, the exact Clopper–Pearson interval on the tumor count is used. On the original data the estimates reproduce the reported numbers to within the 1-point draw noise.
+
+Two exclusions, both deliberate:
+- **False alarms under local thresholds get no interval.** Those thresholds hit the target by construction, and duplicated tumors in a resample sit exactly at the threshold, which biases the bootstrap downward. The spread between labs (the "1 lab in 10" rate) is the useful figure there and is already reported above.
+- **Hidden-type intervals (GSE90496) are too narrow.** Only the hidden tumors' scores were saved, so the threshold's own uncertainty is left out.
+
+| Result | Estimate (95% CI) |
+|---|---|
+| St. Jude non-CNS caught by confidence, reference threshold | 100% (98.5–100%), false alarms 5.4% (3.8–7.5%), AUROC 0.999 (0.997–1.000) |
+| PINNED caught by confidence, reference threshold | 98.8% (96.3–100%) |
+| EP300::BCOR AUROC, Mahalanobis vs confidence | 0.965 (0.923–0.993) vs 0.874 (0.783–0.945) |
+| EP300::BCOR caught at local N = 20: Mahalanobis, confidence, 1D-SSA | 79% (56–98%), 49% (26–74%), 3% (0.1–14%) |
+| EP300::BCOR caught at local N = 20: two thresholds | 88% (72–100%) |
+| 1D-SSA AUROC: St. Jude non-CNS; EP300::BCOR | 0.958 (0.945–0.969); 0.611 (0.486–0.729) |
+| GSE109379 hidden classes, reference threshold: Mahalanobis; confidence | caught 95% (85–100%) at 10.2% (8.3–12.4%) false alarms; 76% (60–89%) at 16.2% (13.7–18.4%) |
+| GSE109379 hidden classes, local N = 100: two thresholds; Mahalanobis; confidence | 78% (65–89%); 78% (66–89%); 57% (40–71%) |
+| St. Jude non-CNS caught, local N = 100: two thresholds; single combined | 99.9% (99.5–100%); 80% (71–89%) |
+
+**Paired differences** (same resampled tumors):
+
+| Comparison | Difference (95% CI) |
+|---|---|
+| EP300::BCOR caught, local N = 20: Mahalanobis − confidence | +31 points (+5 to +53) |
+| EP300::BCOR caught, local N = 20: Mahalanobis − 1D-SSA | +76 points (+50 to +95) |
+| EP300::BCOR AUROC: Mahalanobis − confidence | +0.091 (+0.028 to +0.163) |
+| EP300::BCOR AUROC: Mahalanobis on PCA − on network features | +0.073 (+0.031 to +0.129) |
+| St. Jude non-CNS caught, local N = 100: two thresholds − single combined | +20 points (+11 to +29) |
+| GSE109379 hidden caught, reference threshold: Mahalanobis − confidence | +18 points (+3 to +33) |
+| GSE109379 hidden caught, local N = 100: two thresholds − single combined | −0.2 points (−10 to +10) |
+
+**What the intervals change.**
+- **Every main comparison survives.** Distance beats confidence on the near-neighbour type, 1D-SSA misses it, and the two-threshold flag keeps the non-CNS catch that a single combined threshold loses. None of these intervals includes zero.
+- **The small cohorts give wide intervals.** With 20 EP300::BCOR tumors, "79% vs 49%" is really "somewhere between 56% and 98% vs 26% and 74%". The direction is clear, the size is not.
+- **1D-SSA on EP300::BCOR is consistent with chance** (AUROC interval includes 0.5), which supports calling it "close to chance".
+- **The two-threshold flag ties the single combined flag on GSE109379**, as reported: its advantage is on far unknowns (St. Jude), not on hidden classes.

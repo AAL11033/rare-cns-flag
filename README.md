@@ -140,6 +140,7 @@ src/rareflag/
   orflag.py      two-threshold flag: per-site thresholds for confidence and distance
   baselines.py   published methods for comparison: 1D-SSA (St. Jude), OpenMax (SNUH)
   newtypes.py    recognising new types from a few examples; clustering flagged tumors
+  intervals.py   bootstrap 95% confidence intervals for the main numbers, from saved scores
   synthetic.py   synthetic GEO-format data for tests
   cli.py         command line
   mri/           MRI proof of concept: figshare.py (download, read), embed.py (crops, pretrained models), bench.py (hide-one-type + controls), volumes.py (3D NIfTI cases), synapse.py (BraTS download)
@@ -178,6 +179,7 @@ python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --mod
 python -m rareflag two-threshold --run results/opentest_rf_cal       # also works on a validate folder
 python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine --baselines   # + 1D-SSA, OpenMax
 python -m rareflag new-types --out results/newtypes      # few-examples study + clustering of flagged tumors (~70 min)
+python -m rareflag intervals --results results          # 95% confidence intervals from the saved runs above (~20 min)
 ```
 
 GEO's processed GSE109379 file has only 42,383 probes, so the reference pool must be rebuilt from the shared probes. The first `prepare-validation` call checks this and prints the commands above.

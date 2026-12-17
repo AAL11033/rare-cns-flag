@@ -184,6 +184,13 @@ def cmd_two_threshold(a):
     print(md)
 
 
+def cmd_intervals(a):
+    from .intervals import run
+
+    run(a.results, a.boot, a.draws, a.false_alarm, a.seed)
+    print((Path(a.results) / "intervals" / "summary.md").read_text(encoding="utf-8"))
+
+
 def cmd_recalibrate(a):
     from .recalibrate import run
 
@@ -538,6 +545,14 @@ def main(argv=None):
     sp.add_argument("--false-alarm", type=float, default=0.05)
     sp.add_argument("--seed", type=int, default=0)
     sp.set_defaults(func=cmd_two_threshold)
+
+    sp = sub.add_parser("intervals", help="bootstrap 95% confidence intervals for the main numbers (from saved scores)")
+    sp.add_argument("--results", default="results", help="folder holding the saved runs")
+    sp.add_argument("--boot", type=int, default=1000, help="bootstrap replicates")
+    sp.add_argument("--draws", type=int, default=50, help="local calibration draws per replicate")
+    sp.add_argument("--false-alarm", type=float, default=0.05)
+    sp.add_argument("--seed", type=int, default=0)
+    sp.set_defaults(func=cmd_intervals)
 
     sp = sub.add_parser("vol-index", help="3D MRI: index one downloaded collection (NIfTI) with its tumor type")
     sp.add_argument("--root", required=True, help="folder you downloaded/unzipped the collection into")
