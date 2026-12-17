@@ -124,7 +124,7 @@ Metrics:
 - **Batch effects.** Frozen and FFPE samples are mixed. `samples.csv` records `material`, so check whether unknown scores track it.
 - **Near unknowns.** Hiding one ATRT subclass while its siblings stay in training is a *near* unknown, and predictions of a sibling subclass are partly "right". `predictions.csv` has `predicted_family_matches` for this.
 - **Probe filtering.** Cross-reactive probes are not removed, because no list is on GEO. Pass one with `prepare --exclude-file`.
-- **Existing work.** The Heidelberg classifier already reports low-confidence calls. This benchmark tests whether simple, documented unknown scores do better on the rare infant types, and gives a method to carry over to MRI.
+- **Existing work.** The Heidelberg classifier already reports low-confidence calls, and unknown-type detection for methylation classifiers has been studied before (see [Related work](#related-work)). This project is an open, complementary benchmark, not a new idea.
 
 ## Layout
 
@@ -217,6 +217,26 @@ python -m rareflag vol-benchmark --emb data\mri3d\emb\features.npz --pca 16 --C 
 Each case becomes 5 tumor slices x (T1c, FLAIR), embedded and averaged (about 3 s per case on CPU).
 The benchmark hides each type in turn and adds two controls: hiding one *site* within a type
 (a new hospital with no new tumor type), and hiding a random half of a type.
+
+## Related work
+
+Unknown-type detection for methylation classifiers has been studied before. This project builds on, and should be read alongside, the following work:
+
+- Alom MZ, Tran QT, Breuer A, Orr BA. Enhancing clinical classifier robustness with deep representation learning based OOD detection on DNA methylation data. *arXiv* 2610.36344 (2026; preprint, not peer reviewed). https://doi.org/10.48550/arXiv.2610.36344
+  Compares five unknown-type scores, including Mahalanobis distance, on deep-network embeddings of methylation data. 1D-SSA performed best. Unknowns come from another tissue (sarcoma vs brain).
+- Lee K, Jeon J, Park JW, Yu S, Won J-K, Kim K, Park C-K, Park S-H. SNUH methylation classifier for CNS tumors. *Clinical Epigenetics* 17, 47 (2025). https://doi.org/10.1186/s13148-025-01824-0
+  A CNS tumor classifier that uses OpenMax to send unmatched tumors to an explicit "unknown" class, tested on real unclassifiable cases.
+- Tran QT, Breuer A, Lin T, et al. Comparison of DNA methylation based classification models for precision diagnostics of central nervous system tumors. *npj Precision Oncology* 8, 218 (2024). https://doi.org/10.1038/s41698-024-00718-3
+  Compares neural-network, kNN and random-forest classifiers trained on GSE90496 and validated on GSE109379 and a St. Jude cohort (GSE276299), the same pairing used here. No unknown-type layer.
+
+What this project adds:
+- new types hidden *within* the CNS reference, including near neighbours of known classes;
+- a head-to-head comparison with Heidelberg-style calibrated random-forest confidence;
+- external validation and per-site threshold recalibration;
+- an open-world test on public cohorts with tumor types described after 2018;
+- fully open code (MIT).
+
+It does not yet compare against 1D-SSA or OpenMax; that is planned.
 
 ## Citation for the data
 
