@@ -66,6 +66,7 @@ class BenchConfig:
     false_alarm: float = 0.05
     combine: bool = False      # add combined scores (see ood.COMBOS)
     calib_frac: float = 0.15   # share of training data held back to scale scores for combining
+    baselines: bool = False    # also score with published methods (rareflag.baselines: 1D-SSA, OpenMax)
     holdouts: list[dict] = field(default_factory=list)
 
 
@@ -147,6 +148,11 @@ class Fold:
         Ztr = self.pca.transform(Xtr)
         self.maha = ood.Mahalanobis().fit(Ztr, ytr)
         self.knn = ood.KNNDistance(cfg.knn_k).fit(Ztr)
+        self.base = None
+        if cfg.baselines:
+            from .baselines import Baselines
+
+            self.base = Baselines(seed).fit(Xtr, ytr)
 
         self.combiners = {}
         if cfg.combine:
@@ -170,6 +176,8 @@ class Fold:
         }
         if self.cfg.model == "rf":  # logits are log-probabilities, so energy is constant
             del s["energy"]
+        if self.base is not None:
+            s.update(self.base.score(Xs))
         return s, L
 
     def score(self, Xrows: np.ndarray):

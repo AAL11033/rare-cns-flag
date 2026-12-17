@@ -1,0 +1,373 @@
+sample_id,column,published_label,status,group,cohort,missing_probes,max_corr_reference,platform,cluster
+GSM6454341,GSM6454341,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.7043594,unknown,0
+GSM6454342,GSM6454342,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.55452895,unknown,0
+GSM6454344,GSM6454344,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.69734037,unknown,0
+GSM6454345,GSM6454345,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.73768395,unknown,-1
+GSM6454346,GSM6454346,CREBBP-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.67245656,unknown,0
+GSM6454347,GSM6454347,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.73950285,unknown,0
+GSM6454348,GSM6454348,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6269958,unknown,0
+GSM6454349,GSM6454349,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.71744525,unknown,0
+GSM6454350,GSM6454350,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.67852914,unknown,0
+GSM6454351,GSM6454351,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.63669395,unknown,0
+GSM6454352,GSM6454352,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.69929636,unknown,0
+GSM6454354,GSM6454354,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6939466,unknown,0
+GSM6454355,GSM6454355,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6711976,unknown,0
+GSM6454357,GSM6454357,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.63281727,unknown,0
+GSM6454359,GSM6454359,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6315257,unknown,0
+GSM6454360,GSM6454360,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.5545159,unknown,0
+GSM6454362,GSM6454362,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.7279721,unknown,0
+GSM6454363,GSM6454363,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6873541,unknown,0
+GSM6454364,GSM6454364,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.6225506,unknown,0
+GSM6454365,GSM6454365,EP300-BCOR,novel,"CNS tumor, EP300::BCOR fusion",bcor,0.0,0.4747176,unknown,0
+GSM6454376,GSM6454376,BCOR-ITD,known,"HGNET, BCOR",bcor,0.0,0.7437779,unknown,0
+GSM6454378,GSM6454378,BCOR-ITD,known,"HGNET, BCOR",bcor,0.0,0.8048139,unknown,0
+GSM6454382,GSM6454382,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.64030635,unknown,7
+GSM6454383,GSM6454383,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.6456415,unknown,7
+GSM6454386,GSM6454386,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.73013806,unknown,7
+GSM6454388,GSM6454388,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.7587303,unknown,7
+GSM6454389,GSM6454389,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.5969442,unknown,-1
+GSM6454390,GSM6454390,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.66940933,unknown,-1
+GSM6454394,GSM6454394,HGNET_MN1,known,"HGNET, MN1",bcor,0.0,0.70248854,unknown,7
+GSM9871535,1,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.58917195,450K,5
+GSM9871536,2,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.4971534,450K,5
+GSM9871551,17,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.62952733,450K,5
+GSM9871552,18,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.37341872,450K,-1
+GSM9871537,3,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.5939828,EPIC,5
+GSM9871538,4,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.5270208,EPIC,5
+GSM9871539,5,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.5443015,EPIC,5
+GSM9871540,6,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.59159404,EPIC,5
+GSM9871541,7,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.43816128,EPIC,5
+GSM9871542,8,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.44663736,EPIC,5
+GSM9871553,19,PINNED (v12.8 call: MB_G34_II),novel,PINNED (new pineal tumor),pinned,0.0,0.6923945,EPIC,5
+GSM9871543,9,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.53778386,EPIC,5
+GSM9871544,10,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.5375922,EPIC,5
+GSM9871545,11,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.52728575,EPIC,5
+GSM9871555,21,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.5751405,EPIC,-1
+GSM9871560,26,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.596943,EPIC,5
+GSM9871546,12,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.4228579,EPIC,5
+GSM9871547,13,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.60344404,EPIC,5
+GSM9871548,14,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.56898785,EPIC,5
+GSM9871549,15,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.52109,EPIC,5
+GSM9871561,27,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.38678735,EPIC,5
+GSM9871550,16,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.42734504,EPIC,5
+GSM9871558,24,PINNED (v12.8 call: MB_G34_II),novel,PINNED (new pineal tumor),pinned,0.0,0.45262003,EPICv2,5
+GSM9871556,22,PINNED (v12.8 call: MB_MYO),novel,PINNED (new pineal tumor),pinned,0.0,0.62453073,EPICv2,5
+GSM9871557,23,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.66894776,EPICv2,-1
+GSM9871554,20,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.4876682,EPICv2,5
+GSM9871559,25,PINNED (v12.8 call: no match),novel,PINNED (new pineal tumor),pinned,0.0,0.44632608,EPICv2,5
+GSM8495215,200514030091_R06C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.8131637,unknown,4
+GSM8495227,200514040104_R07C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,0.0,0.7873611,unknown,2
+GSM8495229,200514040144_R03C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.6532827,unknown,3
+GSM8495275,200598340027_R08C01,"Glioblastoma, IDH-wildtype/H3-wildtype",known,"Glioblastoma, IDH-wildtype/H3-wildtype",stjude,0.0,0.6421662,unknown,-1
+GSM8495282,200598340048_R06C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.7964401,unknown,3
+GSM8495283,200598340048_R07C01,Pineoblastoma,known,Pineoblastoma,stjude,0.0,0.83637494,unknown,6
+GSM8495285,200598340064_R02C01,"diffuse hemispheric glioma, H3 G34-mutant",known,"diffuse hemispheric glioma, H3 G34-mutant",stjude,0.0,0.63810015,unknown,-1
+GSM8495299,200598360029_R01C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.7683944,unknown,3
+GSM8495309,200598360048_R04C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.6267535,unknown,4
+GSM8495316,200603290001_R04C01,"Glioblastoma, IDH-wildtype/H3-wildtype",known,"Glioblastoma, IDH-wildtype/H3-wildtype",stjude,0.0,0.6615648,unknown,-1
+GSM8495339,200603290063_R03C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.8008086,unknown,3
+GSM8495350,200607090010_R05C01,Pineoblastoma,known,Pineoblastoma,stjude,5.542929992794191e-05,0.7752437,unknown,6
+GSM8495351,200607090010_R08C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.8001728,unknown,3
+GSM8495353,200607090011_R07C01,"Embryonal tumor with multilayered rosettes, CH19MC-amplified",known,"Embryonal tumor with multilayered rosettes, CH19MC-amplified",stjude,0.0,0.8428399,unknown,-1
+GSM8495355,200607090012_R03C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.6148406,unknown,-1
+GSM8495357,200607090012_R05C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.71308124,unknown,4
+GSM8495367,200607090056_R04C01,Control brain,known,Control brain,stjude,0.00033257579956765145,0.90941167,unknown,1
+GSM8495368,200607090056_R07C01,Control brain,known,Control brain,stjude,0.0002494318496757386,0.9002979,unknown,1
+GSM8495370,200607090065_R08C01,Control brain,known,Control brain,stjude,2.7714649963970956e-05,0.9203068,unknown,1
+GSM8495372,200607090066_R03C01,Control brain,known,Control brain,stjude,2.7714649963970956e-05,0.9227952,unknown,1
+GSM8495373,200607090066_R04C01,Control brain,known,Control brain,stjude,0.0,0.932122,unknown,1
+GSM8495378,200607090067_R06C01,Control brain,known,Control brain,stjude,0.0,0.89750296,unknown,1
+GSM8495379,200607090068_R02C01,Control brain,known,Control brain,stjude,2.7714649963970956e-05,0.925276,unknown,1
+GSM8495380,200607090068_R03C01,Control brain,known,Control brain,stjude,0.0,0.9020903,unknown,1
+GSM8495404,200607130055_R04C01,"Supratentorial ependymoma, ZFTA-fusion positive",known,"Supratentorial ependymoma, ZFTA-fusion positive",stjude,0.0003048611496036805,0.8194361,unknown,-1
+GSM8495506,200607140036_R07C01,"diffuse midline glioma, H3 K27-altered",known,"diffuse midline glioma, H3 K27-altered",stjude,0.0002494318496757386,0.6243145,unknown,-1
+GSM8495512,200607140041_R07C01,"Supratentorial ependymoma, ZFTA-fusion positive",known,"Supratentorial ependymoma, ZFTA-fusion positive",stjude,2.7714649963970956e-05,0.7032973,unknown,-1
+GSM8495513,200607140041_R08C01,"Supratentorial ependymoma, ZFTA-fusion positive",known,"Supratentorial ependymoma, ZFTA-fusion positive",stjude,2.7714649963970956e-05,0.7175082,unknown,-1
+GSM8495587,200627670054_R01C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.79812175,unknown,3
+GSM8495604,200654430024_R03C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,2.7714649963970956e-05,0.61428225,unknown,4
+GSM8495610,200654520049_R03C01,Pineoblastoma,known,Pineoblastoma,stjude,0.0,0.7645314,unknown,6
+GSM8495629,200661820033_R02C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.8112319,unknown,4
+GSM8495631,200661820033_R04C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.67035055,unknown,4
+GSM8495642,200661820053_R08C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.6862552,unknown,4
+GSM8495648,200661940004_R06C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,2.7714649963970956e-05,0.76082975,unknown,3
+GSM8495663,200673610044_R08C01,Posterior fossa group A (PFA) ependyoma,known,Posterior fossa group A (PFA) ependyoma,stjude,8.314394989191286e-05,0.88540053,unknown,-1
+GSM8495665,200673610045_R02C01,"Supratentorial ependymoma, ZFTA-fusion positive",known,"Supratentorial ependymoma, ZFTA-fusion positive",stjude,0.0,0.6261254,unknown,-1
+GSM8495668,200673610045_R06C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,2.7714649963970956e-05,0.7169756,unknown,3
+GSM8495669,200673610045_R07C01,Posterior fossa group A (PFA) ependyoma,known,Posterior fossa group A (PFA) ependyoma,stjude,0.0,0.8471951,unknown,-1
+GSM8495693,200681380001_R07C01,Pineoblastoma,known,Pineoblastoma,stjude,0.0,0.75927055,unknown,6
+GSM8495695,200681380002_R01C01,Pineoblastoma,known,Pineoblastoma,stjude,0.0,0.85823697,unknown,6
+GSM8495703,200681380014_R07C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.73736745,unknown,3
+GSM8495710,200681380036_R07C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.83554024,unknown,-1
+GSM8495714,200681380045_R04C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,0.0,0.75917524,unknown,2
+GSM8495733,200681380054_R04C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,0.0,0.82510203,unknown,-1
+GSM8495737,200683690004_R01C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,2.7714649963970956e-05,0.55310136,unknown,-1
+GSM8495739,200683690004_R03C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.6498408,unknown,3
+GSM8495745,200683690006_R03C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,0.0,0.76458573,unknown,-1
+GSM8495746,200683690006_R04C01,Embryonal tumor with multilayered rosettes,known,Embryonal tumor with multilayered rosettes,stjude,2.7714649963970956e-05,0.83686227,unknown,-1
+GSM8495751,200683690014_R04C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,0.0,0.7279909,unknown,2
+GSM8495758,200683690019_R03C01,"Medulloblastoma, WNT-activated",known,"Medulloblastoma, WNT-activated",stjude,0.0,0.7037868,unknown,-1
+GSM8495759,200683690019_R04C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.57485396,unknown,3
+GSM8495761,200683690019_R07C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.77378243,unknown,3
+GSM8495763,200683690020_R01C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.7682814,unknown,3
+GSM8495764,200683690020_R02C01,"Medulloblastoma, non-WNT/non-SHH",known,"Medulloblastoma, non-WNT/non-SHH",stjude,0.0,0.74288565,unknown,3
+GSM8495766,200683690020_R04C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.7179971,unknown,4
+GSM8495767,200683690024_R01C01,choroid plexus carcinoma,known,choroid plexus carcinoma,stjude,0.0,0.7233422,unknown,-1
+GSM8495768,200683690024_R02C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,2.7714649963970956e-05,0.7473715,unknown,2
+GSM8495780,200683690030_R07C01,CIC-rearranged sarcoma,known,CIC-rearranged sarcoma,stjude,0.0,0.65214574,unknown,-1
+GSM8495787,200683690039_R01C01,Pineoblastoma,known,Pineoblastoma,stjude,8.314394989191286e-05,0.774478,unknown,6
+GSM8495788,200683690039_R02C01,atypical teratoid/rhabdoid tumor,known,atypical teratoid/rhabdoid tumor,stjude,2.7714649963970956e-05,0.83996975,unknown,2
+GSM8495803,201533520001_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.42045933,unknown,-1
+GSM8495804,201533520026_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.47002402,unknown,-1
+GSM8495805,201533520040_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3382051,unknown,-1
+GSM8495806,201533520040_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.48123312,unknown,-1
+GSM8495807,201533520048_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.54484767,unknown,-1
+GSM8495808,201533610011_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.6924203,unknown,-1
+GSM8495809,201533610011_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.6147508,unknown,-1
+GSM8495810,201533610011_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.73317164,unknown,10
+GSM8495811,201533610011_R06C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.8468762,unknown,10
+GSM8495812,201533610011_R07C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.7412395,unknown,10
+GSM8495813,201533610011_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.83824116,unknown,10
+GSM8495814,201533610012_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.70757836,unknown,10
+GSM8495815,201533610012_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,5.542929992794191e-05,0.7474925,unknown,10
+GSM8495816,201533610012_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.55974936,unknown,-1
+GSM8495817,201533610012_R06C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.60867447,unknown,-1
+GSM8495818,201533610012_R07C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.76076454,unknown,10
+GSM8495819,201533610012_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,5.542929992794191e-05,0.46069846,unknown,10
+GSM8495820,201533620004_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.57669884,unknown,-1
+GSM8495821,201533620004_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.39017135,unknown,9
+GSM8495822,201533620004_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.44005957,unknown,8
+GSM8495823,201533620004_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,8.314394989191286e-05,0.60497636,unknown,-1
+GSM8495824,201533620011_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.7445445,unknown,10
+GSM8495825,201533620012_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.55318713,unknown,-1
+GSM8495826,201533620012_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.54014206,unknown,-1
+GSM8495827,201533620012_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.37812662,unknown,8
+GSM8495828,201533620012_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.7042773,unknown,10
+GSM8495829,201533620012_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.38704804,unknown,-1
+GSM8495830,201533620012_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.45160452,unknown,8
+GSM8495831,201533620012_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.37343806,unknown,-1
+GSM8495832,201533620012_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.38372803,unknown,8
+GSM8495833,201533620039_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.39457127,unknown,8
+GSM8495834,201533620039_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.40431377,unknown,-1
+GSM8495835,201533620039_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.4123966,unknown,9
+GSM8495836,201533620048_R05C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.4677713,unknown,11
+GSM8495837,201533620048_R06C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.5110466,unknown,11
+GSM8495838,201533620048_R07C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.58092904,unknown,11
+GSM8495839,201533620050_R01C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,0.0,0.48408595,unknown,11
+GSM8495840,201533620050_R02C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.51102483,unknown,11
+GSM8495841,201533620050_R03C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,5.542929992794191e-05,0.50022274,unknown,11
+GSM8495842,201533620050_R05C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.4276401,unknown,11
+GSM8495843,201533620059_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.31835452,unknown,9
+GSM8495844,201533620059_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.34489462,unknown,9
+GSM8495845,201533620059_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.33032483,unknown,-1
+GSM8495846,201533620059_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.29715544,unknown,9
+GSM8495847,201533620059_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.336777,unknown,9
+GSM8495848,201533640005_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.690472,unknown,10
+GSM8495849,201533640005_R03C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,0.0,0.5043113,unknown,11
+GSM8495850,201533640005_R04C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,0.0,0.51561254,unknown,11
+GSM8495851,201533640005_R05C01,synovial sarcoma,novel,Non-CNS: synovial sarcoma,stjude,2.7714649963970956e-05,0.48154277,unknown,11
+GSM8495852,201533640005_R06C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,5.542929992794191e-05,0.7319324,unknown,10
+GSM8495853,201533640005_R07C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.67236245,unknown,10
+GSM8495854,201533640005_R08C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,5.542929992794191e-05,0.6493971,unknown,10
+GSM8495855,201533640009_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.46759298,unknown,-1
+GSM8495856,201533640009_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.39196017,unknown,-1
+GSM8495857,201533640009_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.57414937,unknown,-1
+GSM8495858,201533640009_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.2728276,unknown,9
+GSM8495859,201533640009_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.34949753,unknown,-1
+GSM8495860,201533640009_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.33728823,unknown,-1
+GSM8495861,201533640023_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.39471063,unknown,-1
+GSM8495862,201533640023_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3289568,unknown,-1
+GSM8495863,201533640023_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3921124,unknown,9
+GSM8495864,201533640023_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.31239182,unknown,9
+GSM8495865,201533640023_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.45781144,unknown,-1
+GSM8495866,201533640024_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.4639725,unknown,-1
+GSM8495867,201533640024_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3879375,unknown,-1
+GSM8495868,201533640031_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.5230611,unknown,-1
+GSM8495869,201533640031_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.40098706,unknown,-1
+GSM8495870,201533640031_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.69787747,unknown,-1
+GSM8495871,201533640031_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3784149,unknown,-1
+GSM8495872,201533640031_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.49462682,unknown,-1
+GSM8495873,201533640031_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.462289,unknown,-1
+GSM8495874,201533640031_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.28235984,unknown,9
+GSM8495875,201533640034_R01C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.6045989,unknown,10
+GSM8495876,201533640034_R02C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.6614733,unknown,10
+GSM8495877,201533640034_R03C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.51426274,unknown,10
+GSM8495878,201533640034_R04C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.92561764,unknown,10
+GSM8495879,201533640034_R05C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.5087074,unknown,10
+GSM8495880,201533640034_R06C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.56867707,unknown,10
+GSM8495881,201533640034_R07C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.5858323,unknown,10
+GSM8495882,201533640034_R08C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.50889724,unknown,10
+GSM8495883,201533640042_R01C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.47961846,unknown,-1
+GSM8495884,201533640042_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.4806684,unknown,-1
+GSM8495885,201533640042_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.38647872,unknown,8
+GSM8495886,201533640042_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.35196105,unknown,9
+GSM8495887,201533640042_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.52345777,unknown,-1
+GSM8495888,201533640043_R01C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,8.314394989191286e-05,0.5238153,unknown,10
+GSM8495889,201533640043_R02C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.58529913,unknown,10
+GSM8495890,201533640043_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.43637246,unknown,10
+GSM8495891,201533640043_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.41269454,unknown,-1
+GSM8495892,201533640043_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.4347162,unknown,-1
+GSM8495893,201533640043_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.75520515,unknown,10
+GSM8495894,201533640043_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.5922624,unknown,10
+GSM8495895,201533640043_R08C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.69690895,unknown,10
+GSM8495896,201533640046_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.35278982,unknown,-1
+GSM8495897,201533640046_R04C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.36805972,unknown,9
+GSM8495898,201533640046_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.40892434,unknown,-1
+GSM8495899,201533640046_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.3212535,unknown,9
+GSM8495900,201533640046_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.3147143,unknown,9
+GSM8495901,201533640046_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.43215105,unknown,8
+GSM8495902,201533640048_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.6181996,unknown,10
+GSM8495903,201533640048_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.4374412,unknown,10
+GSM8495904,201533640048_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.42813644,unknown,10
+GSM8495905,201533640048_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.37430075,unknown,10
+GSM8495906,201533640048_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.5382716,unknown,10
+GSM8495907,201533640048_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.42065316,unknown,10
+GSM8495908,201533640048_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,8.314394989191286e-05,0.5025282,unknown,10
+GSM8495909,201533640050_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,8.314394989191286e-05,0.4492032,unknown,-1
+GSM8495910,201533640050_R03C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,5.542929992794191e-05,0.39517948,unknown,-1
+GSM8495911,201533640050_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.47234473,unknown,-1
+GSM8495912,201533640050_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.49056038,unknown,-1
+GSM8495913,201533640050_R07C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.4755968,unknown,-1
+GSM8495914,201533640050_R08C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.40986872,unknown,-1
+GSM8495915,201557510014_R01C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.5432406,unknown,10
+GSM8495916,201557510014_R02C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.45552614,unknown,-1
+GSM8495917,201557510014_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.6958265,unknown,10
+GSM8495918,201557510014_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.63784623,unknown,10
+GSM8495919,201557510014_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.64350885,unknown,-1
+GSM8495920,201557510014_R06C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.6793018,unknown,10
+GSM8495921,201557510014_R07C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.7372035,unknown,10
+GSM8495922,201557510014_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.71701366,unknown,10
+GSM8495923,201557510026_R01C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,8.314394989191286e-05,0.49896017,unknown,10
+GSM8495924,201557510026_R02C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.6761874,unknown,10
+GSM8495925,201557510026_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.7357914,unknown,10
+GSM8495926,201557510026_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.4558189,unknown,-1
+GSM8495927,201557510026_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.7919473,unknown,10
+GSM8495928,201557510026_R06C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.50396436,unknown,-1
+GSM8495929,201557510026_R07C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.63175267,unknown,-1
+GSM8495930,201557510026_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.706425,unknown,10
+GSM8495931,201557510028_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.87818515,unknown,10
+GSM8495932,201557510028_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.82577574,unknown,10
+GSM8495933,201557510031_R01C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.00022171719971176765,0.7144913,unknown,10
+GSM8495934,201557510031_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0001385732498198548,0.86817557,unknown,10
+GSM8495935,201557510031_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.00022171719971176765,0.8908105,unknown,10
+GSM8495936,201557510031_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.00022171719971176765,0.42292088,unknown,-1
+GSM8495937,201557510031_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0001940025497477967,0.5648494,unknown,-1
+GSM8495938,201557510049_R01C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.80023694,unknown,10
+GSM8495939,201557510049_R02C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.66491973,unknown,10
+GSM8495940,201557510049_R03C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.45074606,unknown,-1
+GSM8495941,201557510049_R04C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.78610015,unknown,10
+GSM8495942,201557510049_R05C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,2.7714649963970956e-05,0.7683861,unknown,10
+GSM8495943,201557510049_R06C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.49979645,unknown,-1
+GSM8495944,201557510049_R08C01,Adrenocortical tumor,novel,Non-CNS: Adrenocortical tumor,stjude,0.0,0.66942215,unknown,10
+GSM8495945,202163550088_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.5435131,unknown,10
+GSM8495946,202163550088_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.45032609,unknown,10
+GSM8495947,202163550088_R04C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,0.0,0.63173133,unknown,-1
+GSM8495948,202163550088_R05C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,2.7714649963970956e-05,0.76507336,unknown,10
+GSM8495949,202163550088_R06C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,0.0,0.77355385,unknown,10
+GSM8495950,202163550088_R07C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,2.7714649963970956e-05,0.79260623,unknown,10
+GSM8495951,202163550088_R08C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,8.314394989191286e-05,0.7487102,unknown,10
+GSM8495952,202163550091_R02C01,infantile fibrosarcoma,novel,Non-CNS: infantile fibrosarcoma,stjude,2.7714649963970956e-05,0.7182575,unknown,10
+GSM8495953,202163550163_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.5638098,unknown,10
+GSM8495954,202163550163_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.36177266,unknown,10
+GSM8495955,202163550163_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,8.314394989191286e-05,0.50169337,unknown,10
+GSM8495956,202163550163_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.5983866,unknown,10
+GSM8495957,202163550163_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.4639208,unknown,10
+GSM8495958,202163550163_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.36832863,unknown,-1
+GSM8495959,202163550163_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.43608874,unknown,10
+GSM8495960,202163550163_R08C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.00011085859985588382,0.49652904,unknown,10
+GSM8495961,202172220049_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.66358984,unknown,10
+GSM8495962,202172220049_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.3767658,unknown,10
+GSM8495963,202172220049_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.5047231,unknown,10
+GSM8495964,202172220049_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.53726065,unknown,10
+GSM8495965,202172220049_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.542614,unknown,10
+GSM8495966,202172220049_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0001385732498198548,0.4655695,unknown,10
+GSM8495967,202172220049_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.4252909,unknown,10
+GSM8495968,202172220049_R08C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.00016628789978382572,0.3635433,unknown,10
+GSM8495969,202232290174_R05C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.5473515,unknown,-1
+GSM8495970,202232290174_R06C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.39843985,unknown,-1
+GSM8495971,202232290174_R07C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,0.0,0.39157832,unknown,-1
+GSM8495972,202232290174_R08C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.39116,unknown,-1
+GSM8495973,202232290207_R01C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,5.542929992794191e-05,0.47255635,unknown,-1
+GSM8495974,202232290211_R02C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,0.0,0.45823628,unknown,-1
+GSM8495975,202232290211_R03C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,5.542929992794191e-05,0.5235531,unknown,10
+GSM8495976,202232290211_R04C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,0.0,0.48744315,unknown,-1
+GSM8495987,202234380079_R06C01,lipoblastoma,novel,Non-CNS: lipoblastoma,stjude,0.0,0.7741819,unknown,10
+GSM8495988,202234380079_R08C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.6070656,unknown,-1
+GSM8495989,202234380085_R03C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.36025256,unknown,-1
+GSM8495990,202234380085_R04C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.7659686,unknown,10
+GSM8495991,202253650019_R03C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.7430298,unknown,10
+GSM8495992,202253650027_R04C01,Wilms tumor,novel,Non-CNS: Wilms tumor,stjude,2.7714649963970956e-05,0.44744548,unknown,-1
+GSM8495993,202253650028_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.72711134,unknown,10
+GSM8495994,202253650028_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.46911055,unknown,10
+GSM8495995,202253650028_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.88975716,unknown,10
+GSM8495996,202253650034_R01C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,5.542929992794191e-05,0.46917677,unknown,10
+GSM8495997,202253650034_R02C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.52667433,unknown,-1
+GSM8495998,202253650034_R04C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,2.7714649963970956e-05,0.6665764,unknown,10
+GSM8495999,202253650034_R06C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.7125231,unknown,10
+GSM8496000,202253650034_R08C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.48978025,unknown,10
+GSM8496001,202253650068_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.38177115,unknown,10
+GSM8496002,202253650068_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.414484,unknown,10
+GSM8496003,202253650068_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.47352052,unknown,10
+GSM8496004,202253650068_R08C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.73637617,unknown,10
+GSM8496005,202253650094_R02C01,epithelioid sarcoma,novel,Non-CNS: epithelioid sarcoma,stjude,2.7714649963970956e-05,0.7843884,unknown,-1
+GSM8496006,202253650094_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.8565896,unknown,10
+GSM8496007,202253650094_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.47883382,unknown,10
+GSM8496008,202253660005_R04C01,Myxoid liposarcoma,novel,Non-CNS: Myxoid liposarcoma,stjude,0.0,0.70181936,unknown,10
+GSM8496009,202253660005_R05C01,Myxoid liposarcoma,novel,Non-CNS: Myxoid liposarcoma,stjude,5.542929992794191e-05,0.40746534,unknown,-1
+GSM8496010,202253660005_R07C01,Myxoid liposarcoma,novel,Non-CNS: Myxoid liposarcoma,stjude,2.7714649963970956e-05,0.77937144,unknown,10
+GSM8496011,202253660005_R08C01,Myxoid liposarcoma,novel,Non-CNS: Myxoid liposarcoma,stjude,8.314394989191286e-05,0.61426795,unknown,10
+GSM8496012,202292330029_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.6917728,unknown,10
+GSM8496013,202292330055_R08C01,Clear cell sarcoma,novel,Non-CNS: Clear cell sarcoma,stjude,2.7714649963970956e-05,0.8340458,unknown,10
+GSM8496014,202760950073_R03C01,Wilms tumor,novel,Non-CNS: Wilms tumor,stjude,0.0,0.4065334,unknown,-1
+GSM8496015,202760950077_R02C01,desmoplastic small round cell tumor,novel,Non-CNS: desmoplastic small round cell tumor,stjude,2.7714649963970956e-05,0.34716988,unknown,-1
+GSM8496016,202760950077_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.44373274,unknown,10
+GSM8496017,202760950077_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.8840437,unknown,10
+GSM8496018,202760950077_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,2.7714649963970956e-05,0.4356068,unknown,-1
+GSM8496019,202760950077_R06C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.8155931,unknown,-1
+GSM8496020,203135920060_R02C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.4385627,unknown,8
+GSM8496021,203135920060_R03C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.66259193,unknown,10
+GSM8496022,203135920060_R04C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.55949783,unknown,-1
+GSM8496023,203135920060_R05C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.6586853,unknown,-1
+GSM8496024,203135920060_R06C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.31256095,unknown,-1
+GSM8496025,203135920060_R07C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.5619786,unknown,-1
+GSM8496027,203135920082_R04C01,Wilms tumor,novel,Non-CNS: Wilms tumor,stjude,0.0,0.40070826,unknown,-1
+GSM8496030,203135920086_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.29865956,unknown,10
+GSM8496031,203135920086_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.52681,unknown,10
+GSM8496032,203135920086_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.40080392,unknown,10
+GSM8496033,203135920086_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.35301396,unknown,10
+GSM8496034,203135920086_R08C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,8.314394989191286e-05,0.51955944,unknown,10
+GSM8496038,203135920100_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.45408562,unknown,10
+GSM8496042,203257030086_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.72819114,unknown,10
+GSM8496043,203257030086_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.3597071,unknown,10
+GSM8496044,203257030086_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.4191251,unknown,10
+GSM8496045,203257030114_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.45182574,unknown,-1
+GSM8496046,203257030114_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.63874704,unknown,10
+GSM8496047,203257030114_R08C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.46242255,unknown,10
+GSM8496048,203259060109_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.55518717,unknown,-1
+GSM8496049,203259060109_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.58519006,unknown,10
+GSM8496050,203259060109_R04C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.5499896,unknown,10
+GSM8496051,203259060109_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.79212815,unknown,10
+GSM8496052,203259060109_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.5072498,unknown,10
+GSM8496053,203259060109_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.850434,unknown,10
+GSM8496054,203259060125_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.36068064,unknown,10
+GSM8496055,203259760007_R01C01,Angiomatoid Fibrous Histiocytoma,novel,Non-CNS: Angiomatoid Fibrous Histiocytoma,stjude,0.0002771464996397096,0.82826924,unknown,10
+GSM8496056,203259760058_R02C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.3450616,unknown,10
+GSM8496057,203259760058_R05C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,5.542929992794191e-05,0.40781653,unknown,10
+GSM8496058,203259760058_R06C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.54193586,unknown,10
+GSM8496059,203259760058_R07C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.42473,unknown,10
+GSM8496060,203259760141_R01C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,0.0,0.59015185,unknown,10
+GSM8496061,203259760141_R03C01,Neuroblastoma,novel,Non-CNS: Neuroblastoma,stjude,2.7714649963970956e-05,0.565591,unknown,10
+GSM8496062,203271750105_R03C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.4942644,unknown,-1
+GSM8496063,203271750105_R04C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,2.7714649963970956e-05,0.48193377,unknown,11
+GSM8496071,203271750144_R05C01,rhabdomyosarcoma,novel,Non-CNS: rhabdomyosarcoma,stjude,0.0,0.32758468,unknown,-1
+GSM8496073,203271750144_R07C01,Wilms tumor,novel,Non-CNS: Wilms tumor,stjude,5.542929992794191e-05,0.55931485,unknown,10
+GSM8496076,203496240008_R03C01,Osteosarcoma,novel,Non-CNS: Osteosarcoma,stjude,0.0,0.5963653,unknown,10
+GSM8496080,203496240008_R07C01,Papillary thryoid carcinoma,novel,Non-CNS: Papillary thryoid carcinoma,stjude,0.0,0.90219223,unknown,10
+GSM8496082,203496240011_R01C01,Angiomatoid Fibrous Histiocytoma,novel,Non-CNS: Angiomatoid Fibrous Histiocytoma,stjude,2.7714649963970956e-05,0.81272,unknown,10
+GSM8496083,203496240011_R02C01,Angiomatoid Fibrous Histiocytoma,novel,Non-CNS: Angiomatoid Fibrous Histiocytoma,stjude,2.7714649963970956e-05,0.87658685,unknown,10
+GSM8496084,203496240011_R03C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,0.0,0.46208927,unknown,-1
+GSM8496085,203496240011_R04C01,myoepithelial tumor,novel,Non-CNS: myoepithelial tumor,stjude,2.7714649963970956e-05,0.64316636,unknown,-1
+GSM8496090,203496240071_R07C01,choroid plexus carcinoma,known,choroid plexus carcinoma,stjude,2.7714649963970956e-05,0.6317256,unknown,-1
+GSM8496095,203496240108_R05C01,pilocytic astrocytoma,known,pilocytic astrocytoma,stjude,0.0,0.89423066,unknown,-1
+GSM8496116,203504440080_R06C01,"Supratentorial ependymoma, ZFTA-fusion positive",known,"Supratentorial ependymoma, ZFTA-fusion positive",stjude,0.0,0.47846588,unknown,-1
+GSM8496124,203546000019_R03C01,Pineoblastoma,known,Pineoblastoma,stjude,0.0,0.7725419,unknown,6
+GSM8496128,203546000037_R03C01,"Medulloblastoma, SHH-activated",known,"Medulloblastoma, SHH-activated",stjude,0.0,0.6898235,unknown,4

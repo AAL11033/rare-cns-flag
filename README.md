@@ -138,6 +138,8 @@ src/rareflag/
   benchmark.py   leave-one-class-out loop, summaries
   opentest.py    open-world test on public cohorts with new tumor types
   orflag.py      two-threshold flag: per-site thresholds for confidence and distance
+  baselines.py   published methods for comparison: 1D-SSA (St. Jude), OpenMax (SNUH)
+  newtypes.py    recognising new types from a few examples; clustering flagged tumors
   synthetic.py   synthetic GEO-format data for tests
   cli.py         command line
   mri/           MRI proof of concept: figshare.py (download, read), embed.py (crops, pretrained models), bench.py (hide-one-type + controls), volumes.py (3D NIfTI cases), synapse.py (BraTS download)
@@ -154,6 +156,8 @@ See [RESULTS.md](RESULTS.md). In short:
 
 - **Open-world test on public cohorts (no tumor hidden on purpose):** a new CNS type sitting next to a known one (EP300::BCOR tumors, which the classifier calls "HGNET, BCOR") is flagged 20/20 by Mahalanobis distance and 17/20 by confidence; after local recalibration, 79% vs 49%. Tumor types far from everything are caught by plain confidence: a newly described pineal tumor (PINNED, 26–27 of 27) and 250 non-CNS tumors in St. Jude's cohort (100%). One cohort (GSE296487) was excluded because GEO's processed matrix does not match its labels.
 - **Two-threshold flag:** flag a tumor if confidence is low *or* distance is high, each with its own per-site threshold. With 100 local known tumors it catches 78% of hidden rare classes (GSE109379), 100% of St. Jude's non-CNS tumors and 96% of PINNED, at 6.4–6.6% false alarms (target 5%). No single score manages all three.
+- **Published methods compared (`--baselines`):** St. Jude's 1D-SSA catches far unknowns (non-CNS tumors, AUROC 0.958, as in their paper) but misses near-neighbour CNS types (EP300::BCOR: AUROC 0.611; 3% caught at a local threshold, vs 80% for Mahalanobis). OpenMax, reimplemented without SNUH's undisclosed settings, is weakest everywhere. These are reimplementations on a small network, not the authors' full systems.
+- **New types from a few examples (`new-types`):** 2 examples are enough to name 97–100% of the remaining PINNED tumors; EP300::BCOR needs about 5 (81–96%). Retraining the classifier with so few examples makes the new class the top label for up to 130 of 270 other unknown tumors (at very low probability, so a confidence cut-off still reports them as unknown), and in this setup never reaches a confident probability; a simple nearest-match suggestion mislabels no known tumor. Clustering the flagged tumors without labels groups PINNED into one pure cluster across three array types, but cannot by itself tell a new type from an unusual known one.
 - **External validation (GSE109379):** the near-unknown pattern replicates. Pooled over 31 external rare tumors, distance catches 95% versus 76% for confidence. Thresholds drift, though: 5% false alarms on the reference become 10–16% on the external cohort.
 
 ### External validation commands
@@ -172,6 +176,8 @@ python -m rareflag validate --pool data/processed/pool_shared.npz --model rf_cal
 python -m rareflag download --open pinned bcor stjude      # ~3.5 GB in total
 python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine
 python -m rareflag two-threshold --run results/opentest_rf_cal       # also works on a validate folder
+python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine --baselines   # + 1D-SSA, OpenMax
+python -m rareflag new-types --out results/newtypes      # few-examples study + clustering of flagged tumors (~70 min)
 ```
 
 GEO's processed GSE109379 file has only 42,383 probes, so the reference pool must be rebuilt from the shared probes. The first `prepare-validation` call checks this and prints the commands above.
@@ -236,7 +242,7 @@ What this project adds:
 - an open-world test on public cohorts with tumor types described after 2018;
 - fully open code (MIT).
 
-It does not yet compare against 1D-SSA or OpenMax; that is planned.
+Both 1D-SSA and OpenMax are reimplemented here and compared on the same tumors (`--baselines`; see [RESULTS.md](RESULTS.md#comparison-with-published-methods-1d-ssa-st-jude-and-openmax-snuh-17-dec-2026)). 1D-SSA matches the St. Jude paper on non-CNS tumors but misses near-neighbour CNS types such as EP300::BCOR; these are reimplementations on a small network, not the authors' full systems.
 
 ## Citation for the data
 
@@ -257,7 +263,7 @@ No data are included in this repository; the commands above download them from t
 
 A., Abdulaziz. *rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI* (2026). Zenodo. https://doi.org/10.5281/zenodo.25323765
 
-This DOI always points to the latest version. Version 0.1.0 has its own DOI: 10.5281/zenodo.25323766. GitHub's "Cite this repository" button gives the same citation in other formats.
+This DOI always points to the latest version. Each version also has its own DOI: 0.2.0 is 10.5281/zenodo.25329864, 0.1.0 is 10.5281/zenodo.25323766. GitHub's "Cite this repository" button gives the same citation in other formats.
 
 ## License
 

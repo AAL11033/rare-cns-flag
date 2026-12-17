@@ -113,24 +113,68 @@ def cmd_validate(a):
 def cmd_open_test(a):
     import numpy as np
 
-    from .opentest import load_cohorts, run
+    from .opentest import align_probes, load_cohorts, run
     from .preprocess import load_dataset
 
     p = _paths(Path(a.data_dir))
     Xr, mr, pr = load_dataset(a.pool or p["pool"], p["samples"])
     cohorts = load_cohorts(Path(a.data_dir) / "open", pr, a.cohort)
-    # keep only probes every cohort measured, so no tumor is scored on filled-in values
-    keep = np.ones(len(pr), bool)
-    for name, (X, _) in cohorts.items():
-        found = (~np.isnan(X)).mean(0) >= 0.95
-        print(f"  {name}: {found.sum():,}/{len(pr):,} pool probes measured")
-        keep &= found
-    print(f"  using {keep.sum():,} probes measured in every cohort")
-    Xr = Xr[:, keep]
-    cohorts = {k: (X[:, keep], m) for k, (X, m) in cohorts.items()}
+    Xr, pr, cohorts = align_probes(Xr, pr, cohorts)
     out = Path(a.out) if a.out else Path("results") / time.strftime("opentest_%Y%m%d_%H%M%S")
-    run(Xr, mr, pr[keep], cohorts, _bench_config(a), out, n_cal=a.n_cal, draws=a.draws)
+    run(Xr, mr, pr, cohorts, _bench_config(a), out, n_cal=a.n_cal, draws=a.draws)
     print((out / "summary.md").read_text(encoding="utf-8"))
+
+
+def _open_data(a):
+    """Reference pool + public cohorts on shared probes, prepared as in open-test. Cached in data/processed."""
+    import numpy as np
+    import pandas as pd
+
+    from .opentest import align_probes, load_cohorts, prepare_cohorts
+    from .preprocess import load_dataset
+
+    p = _paths(Path(a.data_dir))
+    Xr, mr, pr = load_dataset(a.pool or p["pool"], p["samples"])
+    names = sorted(a.cohort)
+    cache = Path(a.data_dir) / "processed" / f"open_{'_'.join(names)}.npz"
+    if cache.exists():
+        z = np.load(cache, allow_pickle=False)
+        keep = np.isin(pr, z["probes"])
+        cohorts = {n: (z[f"X_{n}"], pd.read_csv(cache.with_name(cache.stem + f"_{n}.csv"))) for n in names}
+        print(f"  cached cohorts {', '.join(names)}: {keep.sum():,} probes")
+        return Xr[:, keep], mr, pr[keep], cohorts
+    cohorts = load_cohorts(Path(a.data_dir) / "open", pr, names)
+    Xr, pr, cohorts = align_probes(Xr, pr, cohorts)
+    cohorts = prepare_cohorts(Xr, cohorts)
+    np.savez(cache, probes=pr, **{f"X_{n}": X for n, (X, _) in cohorts.items()})
+    for n, (_, lab) in cohorts.items():
+        lab.to_csv(cache.with_name(cache.stem + f"_{n}.csv"), index=False)
+    return Xr, mr, pr, cohorts
+
+
+def cmd_new_types(a):
+    import pandas as pd
+
+    from . import newtypes as nt
+
+    Xr, mr, pr, cohorts = _open_data(a)
+    out = Path(a.out) if a.out else Path("results") / time.strftime("newtypes_%Y%m%d_%H%M%S")
+    fs = clusters = recovery = metrics = None
+    if "fewshot" in a.study:
+        pred = nt.fewshot(Xr, mr, cohorts, ns=a.n, draws=a.draws, k_features=a.k_features,
+                          n_estimators=a.n_estimators, seed=a.seed, checkpoint_dir=out / "checkpoints")
+        fs = nt.summarize_fewshot(pred)
+        nt.save(out, fewshot_predictions=pred, fewshot=fs)
+    if "discover" in a.study:
+        scores = pd.read_csv(Path(a.scores) / "scores.csv.gz")
+        flagged = nt.flagged_from_scores(scores, a.method, a.false_alarm)
+        lab, clusters, recovery, metrics = nt.discover(Xr, cohorts, flagged, k_features=a.k_features,
+                                                       min_cluster=a.min_cluster, seed=a.seed)
+        nt.save(out, discover_tumors=lab, discover_clusters=clusters, discover_recovery=recovery,
+                discover_metrics=metrics)
+    md = nt.to_markdown(fs, clusters, recovery, metrics)
+    (out / "summary.md").write_text(md, encoding="utf-8")
+    print(md)
 
 
 def cmd_two_threshold(a):
@@ -206,6 +250,7 @@ def _bench_config(a):
         model=a.model, k_features=a.k_features, pca_components=a.pca, knn_k=a.knn_k,
         repeats=a.repeats, test_frac=a.test_frac, seed=a.seed, C=a.C, false_alarm=a.false_alarm,
         n_estimators=a.n_estimators, combine=a.combine, calib_frac=a.calib_frac,
+        baselines=getattr(a, "baselines", False),
     )
 
 
@@ -369,6 +414,8 @@ def _add_bench_args(sp, k_default=10_000, repeats_default=3):
     g.add_argument("--combine", action="store_true",
                    help="also report combined flags (confidence OR distance); holds back part of training data")
     g.add_argument("--calib-frac", type=float, default=0.15, help="training share held back when --combine is set")
+    g.add_argument("--baselines", action="store_true",
+                   help="also score with published methods: 1D-SSA (St. Jude) and OpenMax (SNUH), on a small MLP")
 
 
 def main(argv=None):
@@ -467,6 +514,22 @@ def main(argv=None):
     sp.add_argument("--false-alarm", type=float, default=0.05)
     sp.add_argument("--seed", type=int, default=0)
     sp.set_defaults(func=cmd_recalibrate)
+
+    sp = sub.add_parser("new-types", help="recognise new tumor types from a few examples, and find candidate new types")
+    sp.add_argument("--study", nargs="+", choices=["fewshot", "discover"], default=["fewshot", "discover"])
+    sp.add_argument("--pool")
+    sp.add_argument("--cohort", nargs="+", default=["bcor", "pinned", "stjude"], choices=["pinned", "bcor", "stjude"])
+    sp.add_argument("--n", type=int, nargs="+", default=[1, 2, 3, 5, 10], help="examples of the new type to add")
+    sp.add_argument("--draws", type=int, default=5, help="random draws of the examples per n")
+    sp.add_argument("--k-features", type=int, default=10_000)
+    sp.add_argument("--n-estimators", type=int, default=500)
+    sp.add_argument("--scores", default="results/opentest_rf_cal", help="open-test run whose flags are clustered")
+    sp.add_argument("--method", default="combo_msp_maha", help="flag used to pick tumors for discovery")
+    sp.add_argument("--false-alarm", type=float, default=0.05)
+    sp.add_argument("--min-cluster", type=int, default=5)
+    sp.add_argument("--seed", type=int, default=0)
+    sp.add_argument("--out")
+    sp.set_defaults(func=cmd_new_types)
 
     sp = sub.add_parser("two-threshold", help="per-site thresholds for confidence and distance separately (from saved scores)")
     sp.add_argument("--run", required=True, help="a validate or open-test output folder")

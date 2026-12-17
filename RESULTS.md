@@ -296,3 +296,93 @@ GEO's processed matrix for this cohort cannot be matched to its labels. Each sam
 - **The two-threshold flag is the only rule that is at or near the top on every cohort.** It catches 78% of hidden rare classes, 100% of non-CNS tumors, 96% of PINNED and 88% of EP300::BCOR tumors. Every single-score rule fails somewhere: confidence on near-neighbour types (49–56%), distance and the combined flag on non-CNS tissue (75–80%).
 - **The cost is false alarms slightly above target.** They run 0.6–1.4 points higher than the combined flag at N = 50–100, and about 2 points higher at N = 20, where any local rule is noisy (1 lab in 10 exceeds 17–20%). The *split* rule, which was not chosen, gave lower false alarms in the open-world cohorts (6.1% at St. Jude, 5.7% for PINNED, 9.4% for BCOR) with similar catch rates (100%, 95%, 85%). It may be the better default, but that has to be confirmed on new data rather than picked from these numbers.
 - **The same rule of thumb as before:** a new lab needs 50–100 of its own known tumors to set thresholds well.
+
+## Comparison with published methods: 1D-SSA (St. Jude) and OpenMax (SNUH) (17 Dec 2026)
+
+**What was compared.** Two published unknown-type methods for methylation classifiers were reimplemented (`src/rareflag/baselines.py`, `--baselines`) and scored on the same training splits, probes and tumors as this project's flags:
+- **1D-SSA** (union of 1-dimensional subspaces), the best method in Alom, Tran, Breuer & Orr, arXiv 2610.36344 (2026). The first singular vector of each class's deep features defines a direction; a tumor that aligns with no class direction is flagged.
+- **OpenMax**, used by the SNUH classifier (Lee et al., *Clinical Epigenetics* 17, 47, 2025). Per class, a Weibull model of distances to the class's mean activation moves probability to an "unknown" class.
+- Both papers use deep-network features, so a small network (10,000 probes → 512 → 500, ReLU, Adam, early stopping) is trained on each split. As controls on the same network: **Mahalanobis on its features** and **its own confidence**.
+
+**Important caveat.** These are faithful reimplementations of the *scores*, not of the authors' full systems. Both papers train much larger, tuned networks (SNUH: an 80,000-unit layer). SNUH does not report its OpenMax settings, so the original OpenMax defaults were used (logits, Euclidean distance, tail 20, top 10 classes), with the probability form of SNUH's equations. A sanity check: on the non-CNS tumors at St. Jude, the kind of far-from-training unknowns the St. Jude paper tested (sarcoma vs brain), 1D-SSA here reaches an AUROC of 0.958, against 0.957–0.975 reported there.
+
+Commands: `benchmark`, `validate` and `open-test` with `--baselines` (results in `results/infant_baselines`, `results/validation_baselines`, `results/opentest_baselines`). This project's own numbers are unchanged from earlier runs.
+
+| Test | Confidence (calibrated RF) | Mahalanobis (this project) | Combined (this project) | 1D-SSA | OpenMax | Mahalanobis on network | Network confidence |
+|---|---|---|---|---|---|---|---|
+| Hidden rare types, GSE90496, mean AUROC (11 types) | 0.948 | **0.988** | 0.986 | 0.973 | 0.857 | 0.981 | 0.889 |
+| Same, GSE109379 external, caught at local threshold N = 100 (5.9% false alarms) | 57% | **79%** | **79%** | 47% | 11% | 56% | 24% |
+| St. Jude non-CNS (250), caught at local N = 100 (≈6% false alarms) | **100%** | 75% | 80% | 77% | 0.5% | 85% | 93% |
+| EP300::BCOR (20), caught at local N = 20 (≈9% false alarms) | 49% | **80%** | **80%** | 3% | 9% | 45% | 18% |
+| EP300::BCOR, AUROC vs the same lab's known tumors | 0.874 | **0.965** | **0.965** | 0.611 | 0.599 | 0.892 | 0.778 |
+| PINNED (27), caught at reference threshold | 99% | **100%** | **100%** | 81% | 1% | **100%** | 62% |
+
+### What this shows
+
+- **1D-SSA works for unknowns far from the training data, and fails on near neighbours.** On non-CNS tumors it matches the St. Jude paper (AUROC 0.958) and catches 77% at a local threshold. On EP300::BCOR, a new CNS type next to the known "HGNET, BCOR" class, it is close to chance (AUROC 0.611, 3% caught). A likely reason: its test only uses a tumor's direction, not how far along that direction it sits, and a near-neighbour type probably points almost the same way as its known relative. (Not tested directly.)
+- **On this project's tests, PCA-based Mahalanobis beats 1D-SSA everywhere except the non-CNS tumors,** where calibrated confidence is best of all (100%). The St. Jude paper found Mahalanobis weak on deep features (AUROC 0.61–0.91); here Mahalanobis on the network's features is also weaker than on PCA (BCOR AUROC 0.892 vs 0.965). The features matter as much as the score.
+- **OpenMax, as reimplemented, is the weakest method in every test.** Why was not investigated. With SNUH's undisclosed settings and much larger network it may do better; this result should not be read as a verdict on their classifier.
+- **No single method wins everywhere,** which supports the two-threshold flag (confidence for far unknowns, distance for near ones).
+
+### Limits
+
+- One small network, not tuned; the published systems are larger and tuned.
+- 1D-SSA and OpenMax depend on the features they are given; a stronger network could change their ranking.
+- Same cohort sizes as before: 20 EP300::BCOR and 27 PINNED tumors.
+
+## New tumor types: recognising them from a few examples, and finding them (17 Dec 2026)
+
+Two follow-up studies on the open-world cohorts (`python -m rareflag new-types`; code in `src/rareflag/newtypes.py`, results in `results/newtypes`). Both settings were fixed before the runs and are reported as they came out.
+
+### Few examples: how many are needed to recognise a newly described type?
+
+For PINNED (27 tumors) and EP300::BCOR (20), 1, 2, 3, 5 or 10 examples were added to the 91 reference classes (5 random draws each), and the rest of that type was the test set. Two ways of adding them:
+- **retrain:** the calibrated random forest is retrained with the new class, as classifier versions are updated;
+- **nearest:** no retraining; a tumor takes the label of its most correlated training tumor.
+
+Also counted: known tumors given the new label (other labs, and the same lab as the examples), and tumors of *other* still-unknown types given the new label ("absorbed": the 250 non-CNS tumors plus the other new type).
+
+| New type | Examples | Retrain: recognised | Nearest: recognised | Retrain: known tumors mislabelled | Retrain: other unknowns absorbed | Nearest: other unknowns absorbed |
+|---|---|---|---|---|---|---|
+| PINNED | 1 | 93% | 81% | 0 / 722 | 87 / 270 | 1 / 270 |
+| PINNED | 2 | 100% | 97% | 0 | 117 | 4 |
+| PINNED | 5 | 100% | 97% | 0.2 | 130 | 6 |
+| PINNED | 10 | 100% | 100% | 0 | 104 | 6 |
+| EP300::BCOR | 1 | 52% | 59% | 0.8 / 722 | 1 / 277 | 0 |
+| EP300::BCOR | 2 | 81% | 60% | 1.0 | 1 | 0 |
+| EP300::BCOR | 5 | 96% | 81% | 5.0 (4.2 same lab) | 7 | 0 |
+| EP300::BCOR | 10 | 96% | 88% | 6.8 (6.2 same lab) | 0 | 0 |
+
+Means over 5 draws. The nearest-match rule mislabelled no known tumor in any draw. Full table, with the worst and best draw: `results/newtypes/summary.md`.
+
+**What this shows**
+- **A distinctive new type is learnable from one or two examples.** With 2 PINNED examples, both rules name 97–100% of the remaining PINNED tumors; EP300::BCOR, which sits next to a known class, needs about 5 examples to reach 81–96%.
+- **Retraining with a handful of examples makes the new class the top label for unrelated unknowns.** The new PINNED class was the top label for 87–130 of the 270 other unknown tumors, mostly neuroblastoma and rhabdomyosarcoma: anything far from the brain classes lands in the newest distant class. These absorbed tumors keep a very low probability (median 0.025, vs 0.10 for true PINNED tumors at 5 examples), so a system that reports "no match" below a confidence cut-off would still report them as unknown. The problem matters only where the top label is used on its own. The nearest-match rule absorbed 0–6.
+- **A hint, not a finding: the retrained class may pick up its relative from the same lab.** With 5–10 EP300::BCOR examples, 4–6 of the 15 "HGNET, BCOR" tumors from the *same* lab were called EP300::BCOR, against none of the 5 "HGNET, BCOR" tumors from St. Jude. With so few tumors this difference is not significant (one-sided Fisher exact test, p = 0.13–0.28), so lab processing and chance cannot be told apart. Nearest match made no such calls.
+- **In this setup, retraining never made the classifier confident.** The calibrated probability for a correctly named new-type tumor stayed far below the 0.9 match cut-off (median 0.04 with 1 example, 0.21–0.26 with 10), so under Heidelberg-style reporting these tumors would still read "no match". This may partly reflect the calibration used here (500 trees, one logistic calibrator on out-of-bag scores); the Heidelberg classifier uses 10,000 trees and its own calibration, and may behave differently.
+- **Practical reading:** when a new type has only a few published cases, a nearest-match *suggestion* shown alongside the unknown flag ("most similar to the published PINNED cases", with the correlation shown; for PINNED the typical value is 0.76) is safer than retraining the classifier with a new class.
+
+### Discovery: do flagged tumors group into their true types?
+
+The 372 tumors flagged in the open-world test (combined flag, 5% reference threshold, majority of 3 repeats) were clustered without labels (HDBSCAN, min. cluster 5, on a PCA fitted to reference tumors only). 297 were new-type tumors, 75 false alarms of known types. A cluster was called a *candidate new type* if its members' median correlation with their nearest fellow member exceeded their median correlation with their nearest reference tumor.
+
+| Group | Flagged | In its main cluster | Main cluster's purity | Candidate? |
+|---|---|---|---|---|
+| PINNED (3 array types) | 27 | 89% | 100% | yes |
+| EP300::BCOR | 20 | 95% | 90% | yes |
+| Synovial sarcoma | 10 | 100% | 91% | yes |
+| Rhabdomyosarcoma | 67 | split into 2 pure clusters (8 + 14), 64% unclustered | 100% | yes |
+| Neuroblastoma, adrenocortical, osteosarcoma, infantile fibrosarcoma | 137 | 69–95%, all in one mixed cluster of 132 | 48% | yes |
+| False alarms: medulloblastoma (2 subgroups), ATRT | 33 | own clusters | 100% | no |
+| False alarms: control brain, pineoblastoma, HGNET-MN1 | 22 | own clusters | 100% | **yes** |
+
+**What this shows**
+- **New CNS types group cleanly, across arrays.** The 24 clustered PINNED tumors form one pure cluster although they were measured on three array types (450K, EPIC, EPICv2), so the grouping follows biology rather than the platform. Their nearest reference tumor correlates at only 0.53.
+- **Non-CNS tissues mostly merge.** A PCA learned from brain tumors does not separate different non-brain tissues; only synovial sarcoma and rhabdomyosarcoma form their own clusters.
+- **The candidate rule cannot tell "new" from "unusual known".** It marked all 6 new-type clusters, but also 3 of 6 clusters of known types. Grouping works; deciding whether a group is truly new still needs an expert. A rule calibrated against each cohort's own known tumors may do better; it was not tried here, to avoid fitting the rule to these results.
+
+### Limits
+- Two new types only, with 20–27 tumors each; one lab for EP300::BCOR.
+- Same-lab effects cannot be separated from biology or chance with these cohorts.
+- Most numbers are means over a few draws or repeats, without confidence intervals.
+- The clustering depends on its settings (minimum cluster size, PCA); only the pre-set values were run.

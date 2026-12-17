@@ -1,0 +1,18 @@
+status,group,n_flagged,in_best_cluster,unclustered,best_cluster,best_cluster_purity,best_cluster_is_candidate
+known,Control brain,8,1.0,0.0,1.0,1.0,True
+known,"HGNET, MN1",7,0.7142857142857143,0.2857142857142857,7.0,1.0,True
+known,"Medulloblastoma, SHH-activated",9,1.0,0.0,4.0,1.0,False
+known,"Medulloblastoma, non-WNT/non-SHH",16,0.875,0.125,3.0,1.0,False
+known,Pineoblastoma,7,1.0,0.0,6.0,1.0,True
+known,"Supratentorial ependymoma, ZFTA-fusion positive",5,0.0,1.0,,,False
+known,atypical teratoid/rhabdoid tumor,8,0.625,0.375,2.0,1.0,False
+novel,"CNS tumor, EP300::BCOR fusion",20,0.95,0.05,0.0,0.9047619047619048,True
+novel,Non-CNS: Adrenocortical tumor,42,0.6904761904761905,0.30952380952380953,10.0,0.4772727272727273,True
+novel,Non-CNS: Neuroblastoma,68,0.9264705882352942,0.07352941176470588,10.0,0.4772727272727273,True
+novel,Non-CNS: Osteosarcoma,21,0.9523809523809523,0.047619047619047616,10.0,0.4772727272727273,True
+novel,Non-CNS: desmoplastic small round cell tumor,12,0.16666666666666666,0.8333333333333334,10.0,0.4772727272727273,True
+novel,Non-CNS: infantile fibrosarcoma,6,0.8333333333333334,0.16666666666666666,10.0,0.4772727272727273,True
+novel,Non-CNS: myoepithelial tumor,9,0.1111111111111111,0.7777777777777778,10.0,0.4772727272727273,True
+novel,Non-CNS: rhabdomyosarcoma,67,0.208955223880597,0.6417910447761194,9.0,1.0,True
+novel,Non-CNS: synovial sarcoma,10,1.0,0.0,11.0,0.9090909090909091,True
+novel,PINNED (new pineal tumor),27,0.8888888888888888,0.1111111111111111,5.0,1.0,True

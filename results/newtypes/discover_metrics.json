@@ -1,0 +1,10 @@
+{
+  "n_flagged": 372,
+  "n_novel": 297,
+  "n_known": 75,
+  "n_clusters": 12,
+  "n_candidates": 9,
+  "unclustered_novel": 0.2996632996632997,
+  "unclustered_known": 0.3333333333333333,
+  "ari_novel": 0.30049058216340674
+}

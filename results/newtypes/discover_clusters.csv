@@ -1,0 +1,13 @@
+cluster,size,top_group,top_share,groups,status,cohorts,platforms,median_corr_nearest_member,median_corr_nearest_reference,candidate_new_type
+0,21,"CNS tumor, EP300::BCOR fusion",0.9047619047619048,"CNS tumor, EP300::BCOR fusion (19); HGNET, BCOR (2)",novel (19); known (2),bcor (21),unknown (21),0.7528829574584961,0.6785291433334351,True
+1,8,Control brain,1.0,Control brain (8),known (8),stjude (8),unknown (8),0.9536288976669312,0.9148592352867126,True
+2,5,atypical teratoid/rhabdoid tumor,1.0,atypical teratoid/rhabdoid tumor (5),known (5),stjude (5),unknown (5),0.752437949180603,0.7591752409934998,False
+3,14,"Medulloblastoma, non-WNT/non-SHH",1.0,"Medulloblastoma, non-WNT/non-SHH (14)",known (14),stjude (14),unknown (14),0.6628342270851135,0.7645555734634399,False
+4,9,"Medulloblastoma, SHH-activated",1.0,"Medulloblastoma, SHH-activated (9)",known (9),stjude (9),unknown (9),0.6646507978439331,0.6898235082626343,False
+5,24,PINNED (new pineal tumor),1.0,PINNED (new pineal tumor) (24),novel (24),pinned (24),EPIC (17); EPICv2 (4); 450K (3),0.746672511100769,0.5324389934539795,True
+6,7,Pineoblastoma,1.0,Pineoblastoma (7),known (7),stjude (7),unknown (7),0.88112872838974,0.774478018283844,True
+7,5,"HGNET, MN1",1.0,"HGNET, MN1 (5)",known (5),bcor (5),unknown (5),0.746387779712677,0.7024885416030884,True
+8,8,Non-CNS: rhabdomyosarcoma,1.0,Non-CNS: rhabdomyosarcoma (8),novel (8),stjude (8),unknown (8),0.7829313278198242,0.41336116194725037,True
+9,14,Non-CNS: rhabdomyosarcoma,1.0,Non-CNS: rhabdomyosarcoma (14),novel (14),stjude (14),unknown (14),0.7841942310333252,0.32901525497436523,True
+10,132,Non-CNS: Neuroblastoma,0.4772727272727273,Non-CNS: Neuroblastoma (63); Non-CNS: Adrenocortical tumor (29); Non-CNS: Osteosarcoma (20); Non-CNS: infantile fibrosarcoma (5); Non-CNS: Myxoid liposarcoma (3); Non-CNS: Angiomatoid Fibrous Histiocytoma (3); Non-CNS: rhabdomyosarcoma (2); Non-CNS: desmoplastic small round cell tumor (2); Non-CNS: lipoblastoma (1); Non-CNS: Clear cell sarcoma (1); Non-CNS: myoepithelial tumor (1); Non-CNS: Wilms tumor (1); Non-CNS: Papillary thryoid carcinoma (1),novel (132),stjude (132),unknown (132),0.8440030813217163,0.616233766078949,True
+11,11,Non-CNS: synovial sarcoma,0.9090909090909091,Non-CNS: synovial sarcoma (10); Non-CNS: myoepithelial tumor (1),novel (11),stjude (11),unknown (11),0.794667661190033,0.5002227425575256,True
