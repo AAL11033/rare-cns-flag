@@ -1,5 +1,7 @@
 # rare-cns-flag
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25323765.svg)](https://doi.org/10.5281/zenodo.25323765)
+
 **Question:** when a brain-tumor classifier meets a rare tumor type it was never trained on,
 does it say "I don't recognise this", or does it confidently give the wrong answer?
 
@@ -213,6 +215,12 @@ MRI: the Figshare brain tumor dataset (Cheng et al., figshare 1512427), and the 
 [BraTS-Africa](https://www.cancerimagingarchive.net/collection/brats-africa/) and
 [Brain-Mets-Lung-MRI-Path-Segs](https://www.cancerimagingarchive.net/collection/brain-mets-lung-mri-path-segs/) (CC BY 4.0).
 No data are included in this repository; the commands above download them from the original sources.
+
+## How to cite
+
+A., Abdulaziz. *rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI* (2026). Zenodo. https://doi.org/10.5281/zenodo.25323765
+
+This DOI always points to the latest version. Version 0.1.0 has its own DOI: 10.5281/zenodo.25323766. GitHub's "Cite this repository" button gives the same citation in other formats.
 
 ## License
 

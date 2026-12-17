@@ -5,6 +5,7 @@ authors:
   - given-names: "Abdulaziz"
     family-names: "A."
 version: 0.1.0
+doi: 10.5281/zenodo.25323765
 date-released: 2026-12-17
 license: MIT
 repository-code: "https://github.com/AAL11033/rare-cns-flag"
