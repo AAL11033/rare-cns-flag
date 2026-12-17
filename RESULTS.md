@@ -213,3 +213,86 @@ The combined score (energy OR Mahalanobis) behaves the same: 5.8% and 79% at N =
 **Recommendation for a deploying lab:** run 50–100 recent routine cases of known type, set the
 Mahalanobis threshold at the local 90th or 95th percentile, and recheck it whenever the
 lab's processing changes.
+
+## Open-world test on public cohorts (17 Dec 2026)
+
+**Question.** Train on all 91 reference classes (GSE90496), hide nothing, and score public cohorts that contain tumor types the reference never saw. Does the flag fire on the new types and stay quiet on the known ones?
+
+**Setup.** `python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine` (3 repeats; 36,082 pool probes measured in every cohort). Each external tumor is labelled *known* (its type is a reference class), *new* (not in the reference: described after 2018, or not a CNS tumor) or *skipped* (label too vague), from the label its authors put on GEO. Every decision is in `results/opentest_rf_cal/labels.csv`. Thresholds are set on held-out reference tumors at 5% false alarms and used unchanged. Ten St. Jude tumors that are near-duplicates of reference tumors (correlation ≥ 0.98: 6 pineoblastomas, 3 CNS NB-FOXR2, 1 control) were dropped, along with 20 vague diagnoses.
+
+| Cohort | New-type tumors | Known-type tumors |
+|---|---|---|
+| PINNED, a pineal tumor described in 2026 (GSE338335; 450K, EPIC and EPIC v2) | 27 | 0 |
+| BCOR-altered CNS tumors (GSE211156) | 20 with EP300/CREBBP::BCOR fusion | 52 (BCOR-ITD, MN1, MYB) |
+| St. Jude clinical cohort (GSE276299, EPIC, FFPE) | 250 non-CNS tumors (sarcomas, neuroblastoma, adrenocortical and others) | 670 CNS tumors |
+
+**Results at the reference threshold** (means over repeats; "other labs" = threshold set at the 95th percentile of the *other* cohorts' known tumors, which are measured on newer arrays like the cohort itself; this is the only check possible for PINNED, which has no known tumors of its own):
+
+| New type | What the classifier would call it | Confidence | Mahalanobis | Combined |
+|---|---|---|---|---|
+| PINNED (27) | pineoblastoma or pineal parenchymal tumor (13/27 PB A) | 99% (other labs: 99%) | 100% (97%) | 100% (97%) |
+| EP300::BCOR fusion (20) | HGNET, BCOR (14/20) | 85% (83%) | **100% (97%)** | **100% (97%)** |
+| Non-CNS tumors (250) | mostly EFT, CIC or chordoma | **100% (99%)** | 85% (22%) | **99.6%** (22%) |
+
+| Cohort | False alarms on known tumors: confidence / Mahalanobis / combined | AUROC: confidence / Mahalanobis / combined |
+|---|---|---|
+| BCOR-altered (52 known) | 24% / 22% / 20% | 0.874 / 0.965 / 0.965 |
+| St. Jude (670 known) | 5.4% / 11.5% / 9.8% | 0.999 / 0.945 / 0.972 |
+
+**Per-site recalibration** (threshold re-set from N of the cohort's own known tumors, 200 random draws; false alarms measured on the rest):
+
+| Cohort, N | Score | False alarms (mean; 1 lab in 10 above) | New types caught |
+|---|---|---|---|
+| BCOR-altered, N = 20 | Confidence | 9.3%; 18.8% | 49% |
+| | Mahalanobis | 9.0%; 18.8% | **79%** |
+| | Combined | 9.3%; 18.8% | 80% |
+| St. Jude, N = 100 | Confidence | 5.9%; 9.5% | **100%** |
+| | Mahalanobis | 5.8%; 9.1% | 75% |
+| | Combined | 5.9%; 9.5% | 80% |
+
+### What this shows
+
+1. **A new type that sits next to a known one needs the distance score.** EP300::BCOR tumors resemble the known BCOR-ITD class, and the classifier calls most of them "HGNET, BCOR". Mahalanobis distance flags all 20; confidence flags 17. After recalibration the gap widens: 79% vs 49%.
+2. **A new type far from everything is caught by plain confidence.** All 250 non-CNS tumors and 26–27 of 27 PINNED tumors get low confidence. Here Mahalanobis adds nothing and raises false alarms on St. Jude's known CNS tumors (11.5% vs 5.4%). These are concentrated in pineoblastoma (41% of 17), ZFTA ependymoma (32%) and SHH medulloblastoma (27%). Some of the "pineoblastoma" false alarms may be subgroups that were only defined after 2018; the labels do not say.
+3. **For comparison with the published classifier:** the PINNED authors report that Heidelberg v12.8 gave 16 of 27 PINNED tumors a medulloblastoma subclass (14 MB_MYO, 2 MB_G34_II) and 11 "no match". Our reimplementation, trained on the 2018 reference, flags 26–27 of 27. The classifiers and thresholds differ, so this is an illustration, not a head-to-head comparison.
+4. **The combined flag catches everything at the reference threshold, but needs local recalibration.** Its false alarms are 10% at St. Jude and 20% in the small BCOR cohort. Re-setting the threshold from 100 local tumors brings St. Jude to 5.9%, but lowers its non-CNS catch to 80%, where confidence alone keeps 100%. Recalibrating each part of the combined flag separately is the obvious next fix.
+5. **Relation to prior work.** The St. Jude preprint (arXiv 2610.36344) frames unknowns as other tissues (sarcoma vs brain). On St. Jude's own cohort that case is easy even for plain confidence. The case where a distance score earns its place is a new CNS type sitting close to a known one.
+
+### Cohort excluded: Boldrini, Brazil (GSE296487)
+
+GEO's processed matrix for this cohort cannot be matched to its labels. Each sample looks like a real CNS tumor (median correlation 0.86 with its nearest reference tumor). But a tumor's nearest neighbour in the cohort has the same tumor family only 12.1% of the time, no better than shuffled labels (12.3%). Ordering columns by array barcode, by GSM id or in reverse does not help, and the classifier's calls bear no relation to the published classes. The raw IDAT files on GEO are linked to the labels by GSM id, so reprocessing them should fix this. That is worth raising with the authors. The loader remains (`--cohort boldrini`), with a warning.
+
+### Checks
+
+- BCOR and St. Jude columns match their labels: known tumors get the expected class (BCOR-ITD → HGNET, BCOR 15/15; MN1 15/15; MYB 22/22; St. Jude PFA ependymoma 77/77, WNT medulloblastoma 30/30, ETMR 15/15).
+- PINNED is a coherent new group, not an artifact of how the data were processed. A PINNED tumor's nearest other PINNED tumor has median correlation 0.76, against 0.54 for its nearest reference tumor. This holds on each array type, including the 450K array the reference used.
+
+### Limits
+
+- Small numbers: 20 EP300::BCOR and 27 PINNED tumors, from a few centres.
+- The classifier is our reimplementation trained on the 2018 reference, not the Heidelberg service.
+- St. Jude labels are histological diagnoses, mapped to reference classes by hand. The BCOR cohort has only 52 known tumors, so it supports recalibration with N = 20 only.
+
+## Two-threshold flag: separate per-site thresholds for confidence and distance (17 Dec 2026)
+
+**Problem.** When a lab re-sets the combined flag's single threshold from its own tumors, confidence and distance move together. At St. Jude that cost the non-CNS catch (99.6% → 80%), while confidence alone kept 100%.
+
+**Fix.** Flag a tumor if its confidence is low *or* its distance is high, with each part given its own local threshold from the lab's N known tumors (`python -m rareflag two-threshold --run <folder>`, from saved scores, nothing refitted). The 5% budget is shared in one of two ways:
+- *split*: 2.5% each;
+- *matched*: both parts get the same level, raised until the union flags 5% of the calibration tumors.
+
+**Order of work, to keep the new cohorts a fair test.** The rule was chosen on GSE109379 first. There, *matched* beat *split* (78% vs 74% of hidden classes caught at N = 100) and tied the combined flag (78%). False alarms were slightly higher than the combined flag's: 6.4% vs 5.8%. *Matched* was then applied once to the open-world cohorts.
+
+| Cohort, N local | Combined flag, one local threshold | Two thresholds (matched) | Confidence only | Distance only |
+|---|---|---|---|---|
+| GSE109379 hidden rare classes, N = 100 | 78% caught, 5.8% false alarms | 78%, 6.4% | 56%, 5.9% | 78%, 5.9% |
+| St. Jude non-CNS tumors, N = 100 | 80%, 5.8% | **100%, 6.6%** | 100%, 5.9% | 75%, 5.8% |
+| St. Jude non-CNS tumors, N = 50 | 80%, 6.2% | **100%, 7.6%** | 100%, 6.6% | 75%, 6.3% |
+| EP300::BCOR tumors, N = 20 | 80%, 9.3% | **88%**, 11.6% | 49%, 9.9% | 80%, 9.6% |
+| PINNED, N = 100 (calibrated on the other cohorts' known tumors) | 96%, 5.9% | 96%, 6.5% | 98%, 5.8% | 96%, 5.9% |
+
+### What this shows
+
+- **The two-threshold flag is the only rule that is at or near the top on every cohort.** It catches 78% of hidden rare classes, 100% of non-CNS tumors, 96% of PINNED and 88% of EP300::BCOR tumors. Every single-score rule fails somewhere: confidence on near-neighbour types (49–56%), distance and the combined flag on non-CNS tissue (75–80%).
+- **The cost is false alarms slightly above target.** They run 0.6–1.4 points higher than the combined flag at N = 50–100, and about 2 points higher at N = 20, where any local rule is noisy (1 lab in 10 exceeds 17–20%). The *split* rule, which was not chosen, gave lower false alarms in the open-world cohorts (6.1% at St. Jude, 5.7% for PINNED, 9.4% for BCOR) with similar catch rates (100%, 95%, 85%). It may be the better default, but that has to be confirmed on new data rather than picked from these numbers.
+- **The same rule of thumb as before:** a new lab needs 50–100 of its own known tumors to set thresholds well.

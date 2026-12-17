@@ -42,7 +42,11 @@ def _paths(data_dir: Path) -> dict[str, Path]:
 def cmd_download(a):
     from .download import download_all, download_validation
 
-    if a.validation:
+    if a.open:
+        from .download import download_open
+
+        download_open(Path(a.data_dir), a.open)
+    elif a.validation:
         download_validation(Path(a.data_dir))
     else:
         download_all(Path(a.data_dir), skip_beta=a.skip_beta)
@@ -104,6 +108,36 @@ def cmd_validate(a):
     out = Path(a.out) if a.out else Path("results") / time.strftime("validation_%Y%m%d_%H%M%S")
     run_validation(Xr, mr, Xv, mv, holdouts, _bench_config(a), out)
     print((out / "summary.md").read_text(encoding="utf-8"))
+
+
+def cmd_open_test(a):
+    import numpy as np
+
+    from .opentest import load_cohorts, run
+    from .preprocess import load_dataset
+
+    p = _paths(Path(a.data_dir))
+    Xr, mr, pr = load_dataset(a.pool or p["pool"], p["samples"])
+    cohorts = load_cohorts(Path(a.data_dir) / "open", pr, a.cohort)
+    # keep only probes every cohort measured, so no tumor is scored on filled-in values
+    keep = np.ones(len(pr), bool)
+    for name, (X, _) in cohorts.items():
+        found = (~np.isnan(X)).mean(0) >= 0.95
+        print(f"  {name}: {found.sum():,}/{len(pr):,} pool probes measured")
+        keep &= found
+    print(f"  using {keep.sum():,} probes measured in every cohort")
+    Xr = Xr[:, keep]
+    cohorts = {k: (X[:, keep], m) for k, (X, m) in cohorts.items()}
+    out = Path(a.out) if a.out else Path("results") / time.strftime("opentest_%Y%m%d_%H%M%S")
+    run(Xr, mr, pr[keep], cohorts, _bench_config(a), out, n_cal=a.n_cal, draws=a.draws)
+    print((out / "summary.md").read_text(encoding="utf-8"))
+
+
+def cmd_two_threshold(a):
+    from .orflag import run
+
+    _, md = run(a.run, a.n_cal, a.draws, a.false_alarm, a.seed)
+    print(md)
 
 
 def cmd_recalibrate(a):
@@ -345,6 +379,8 @@ def main(argv=None):
     sp = sub.add_parser("download", help="fetch GSE90496 from GEO")
     sp.add_argument("--skip-beta", action="store_true", help="only the small files (labels, names, probe annotation)")
     sp.add_argument("--validation", action="store_true", help="download the external cohort GSE109379 (~373 MB)")
+    sp.add_argument("--open", nargs="+", choices=["pinned", "bcor", "stjude", "boldrini"],
+                    help="download public cohorts for open-test (pinned ~190 MB, bcor ~430 MB, stjude ~2.9 GB)")
     sp.set_defaults(func=cmd_download)
 
     sp = sub.add_parser("prepare-validation", help="labels + reference-pool probes for GSE109379")
@@ -361,6 +397,16 @@ def main(argv=None):
     sp.add_argument("--out")
     _add_bench_args(sp)
     sp.set_defaults(func=cmd_validate)
+
+    sp = sub.add_parser("open-test", help="train on all of GSE90496, score public cohorts with new tumor types")
+    sp.add_argument("--pool")
+    sp.add_argument("--cohort", action="append", choices=["pinned", "bcor", "boldrini", "stjude"],
+                    help="boldrini: processed GEO matrix does not match its labels; see opentest.py")
+    sp.add_argument("--n-cal", type=int, nargs="+", default=[20, 50, 100])
+    sp.add_argument("--draws", type=int, default=200)
+    sp.add_argument("--out")
+    _add_bench_args(sp)
+    sp.set_defaults(func=cmd_open_test)
 
     sp = sub.add_parser("prepare", help="labels + probe pool")
     sp.add_argument("--series-matrix")
@@ -421,6 +467,14 @@ def main(argv=None):
     sp.add_argument("--false-alarm", type=float, default=0.05)
     sp.add_argument("--seed", type=int, default=0)
     sp.set_defaults(func=cmd_recalibrate)
+
+    sp = sub.add_parser("two-threshold", help="per-site thresholds for confidence and distance separately (from saved scores)")
+    sp.add_argument("--run", required=True, help="a validate or open-test output folder")
+    sp.add_argument("--n-cal", type=int, nargs="+", default=[20, 50, 100])
+    sp.add_argument("--draws", type=int, default=200)
+    sp.add_argument("--false-alarm", type=float, default=0.05)
+    sp.add_argument("--seed", type=int, default=0)
+    sp.set_defaults(func=cmd_two_threshold)
 
     sp = sub.add_parser("vol-index", help="3D MRI: index one downloaded collection (NIfTI) with its tumor type")
     sp.add_argument("--root", required=True, help="folder you downloaded/unzipped the collection into")

@@ -136,6 +136,8 @@ src/rareflag/
   models.py      logistic regression / random forest
   ood.py         unknown scores and metrics
   benchmark.py   leave-one-class-out loop, summaries
+  opentest.py    open-world test on public cohorts with new tumor types
+  orflag.py      two-threshold flag: per-site thresholds for confidence and distance
   synthetic.py   synthetic GEO-format data for tests
   cli.py         command line
   mri/           MRI proof of concept: figshare.py (download, read), embed.py (crops, pretrained models), bench.py (hide-one-type + controls), volumes.py (3D NIfTI cases), synapse.py (BraTS download)
@@ -150,6 +152,8 @@ See [RESULTS.md](RESULTS.md). In short:
 - **Checks:** the results pass a negative control and a leakage check; `scripts/null_control.py` reproduces the negative control.
 - **Combined flag:** `--combine` adds a confidence-or-distance flag. It fixes the one far unknown that distance partly missed (CIC sarcoma, 85% → 100%) but loses a few points elsewhere. The net gain is about one point, within noise.
 
+- **Open-world test on public cohorts (no tumor hidden on purpose):** a new CNS type sitting next to a known one (EP300::BCOR tumors, which the classifier calls "HGNET, BCOR") is flagged 20/20 by Mahalanobis distance and 17/20 by confidence; after local recalibration, 79% vs 49%. Tumor types far from everything are caught by plain confidence: a newly described pineal tumor (PINNED, 26–27 of 27) and 250 non-CNS tumors in St. Jude's cohort (100%). One cohort (GSE296487) was excluded because GEO's processed matrix does not match its labels.
+- **Two-threshold flag:** flag a tumor if confidence is low *or* distance is high, each with its own per-site threshold. With 100 local known tumors it catches 78% of hidden rare classes (GSE109379), 100% of St. Jude's non-CNS tumors and 96% of PINNED, at 6.4–6.6% false alarms (target 5%). No single score manages all three.
 - **External validation (GSE109379):** the near-unknown pattern replicates. Pooled over 31 external rare tumors, distance catches 95% versus 76% for confidence. Thresholds drift, though: 5% false alarms on the reference become 10–16% on the external cohort.
 
 ### External validation commands
@@ -162,13 +166,22 @@ python -m rareflag prepare-validation --pool data/processed/pool_shared.npz
 python -m rareflag validate --pool data/processed/pool_shared.npz --model rf_cal --combine
 ```
 
+### Open-world test commands
+
+```powershell
+python -m rareflag download --open pinned bcor stjude      # ~3.5 GB in total
+python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine
+python -m rareflag two-threshold --run results/opentest_rf_cal       # also works on a validate folder
+```
+
 GEO's processed GSE109379 file has only 42,383 probes, so the reference pool must be rebuilt from the shared probes. The first `prepare-validation` call checks this and prints the commands above.
 
 ## Next steps
 
 1. Done: per-site recalibration (`recalibrate`). With 50–100 local known tumors, false alarms fall back to 6–7% (target 5%); the honest external catch rate is then about 80% at 5% or 93% at 10% false alarms. See RESULTS.md.
-2. Try stronger unknown detectors, such as class-conditional kNN, ensembles, or training with an explicit "other" class built from unrelated tumors.
-3. MRI: the 2D proof of concept worked for visually distinct tumor types; the 3D test on similar-looking intra-axial tumors did not beat the new-hospital control (see RESULTS_MRI.md). The next real test needs infant posterior-fossa MRI from one institution.
+2. Done: open-world test on public cohorts with new tumor types (`open-test`). Done: separate per-site thresholds for confidence and distance (`two-threshold`). Next: confirm on new data whether the split or matched budget is the better default, and reprocess the Boldrini cohort (GSE296487) from its raw IDAT files.
+3. Try stronger unknown detectors, such as class-conditional kNN, ensembles, or training with an explicit "other" class built from unrelated tumors.
+4. MRI: the 2D proof of concept worked for visually distinct tumor types; the 3D test on similar-looking intra-axial tumors did not beat the new-hospital control (see RESULTS_MRI.md). The next real test needs infant posterior-fossa MRI from one institution.
 
 ## MRI proof of concept
 
@@ -209,6 +222,10 @@ The benchmark hides each type in turn and adds two controls: hiding one *site* w
 
 Capper D, Jones DTW, Sill M, et al. DNA methylation-based classification of central nervous
 system tumours. *Nature* 555, 469-474 (2018). GEO: GSE90496 and GSE109379.
+
+Open-world test cohorts, from NCBI GEO: GSE338335 (PINNED pineal tumors), GSE211156 (BCOR-altered
+CNS tumors), GSE276299 (St. Jude classifier validation set) and GSE296487 (Boldrini pediatric cohort;
+loader only, see RESULTS.md). Please cite the original publications listed on each GEO page.
 
 MRI: the Figshare brain tumor dataset (Cheng et al., figshare 1512427), and the TCIA collections
 [BraTS-PEDs](https://www.cancerimagingarchive.net/collection/brats-peds/),

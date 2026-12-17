@@ -149,3 +149,22 @@ def download_all(data_dir: Path, skip_beta: bool = False) -> dict[str, Path]:
         paths[key] = fetch(url, raw / url.rsplit("/", 1)[1])
     paths["probe_annotation"] = fetch_probe_exclusions(raw / "GPL13534_probes.csv.gz")
     return paths
+
+
+_S = "https://ftp.ncbi.nlm.nih.gov/geo/series"
+OPEN_FILES = {  # public cohorts for the open-world test (rareflag.opentest); sizes as on GEO
+    "pinned": [f"{_S}/GSE338nnn/GSE338335/matrix/GSE338335-{g}_series_matrix.txt.gz" for g in ("GPL13534", "GPL21145", "GPL33022")]
+              + [f"{_S}/GSE338nnn/GSE338335/suppl/GSE338335_GEO_{p}_Noob_BetaValues.txt.gz" for p in ("450K", "EPIC", "EPICv2")],  # ~190 MB
+    "bcor": [f"{_S}/GSE211nnn/GSE211156/matrix/GSE211156_series_matrix.txt.gz",
+             f"{_S}/GSE211nnn/GSE211156/suppl/GSE211156_betas.tsv.gz"],                                # ~430 MB
+    "stjude": [f"{_S}/GSE276nnn/GSE276299/matrix/GSE276299_series_matrix.txt.gz",
+               f"{_S}/GSE276nnn/GSE276299/suppl/GSE276299_beta_950SJ_validation_set.txt.gz"],           # ~2.9 GB
+    "boldrini": [f"{_S}/GSE296nnn/GSE296487/matrix/GSE296487_series_matrix.txt.gz",
+                 f"{_S}/GSE296nnn/GSE296487/suppl/GSE296487_B_val_matrix.csv.gz"],                      # ~1.8 GB
+}
+
+
+def download_open(data_dir: Path, cohorts=("pinned", "bcor", "stjude")) -> list[Path]:
+    """Public cohorts with tumor types the reference never saw (see rareflag.opentest)."""
+    out = data_dir / "open"
+    return [fetch(url, out / url.rsplit("/", 1)[1]) for c in cohorts for url in OPEN_FILES[c]]
