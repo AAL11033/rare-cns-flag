@@ -301,10 +301,10 @@ GEO's processed matrix for this cohort cannot be matched to its labels. Each sam
 
 **What was compared.** Two published unknown-type methods for methylation classifiers were reimplemented (`src/rareflag/baselines.py`, `--baselines`) and scored on the same training splits, probes and tumors as this project's flags:
 - **1D-SSA** (union of 1-dimensional subspaces), the best method in Alom, Tran, Breuer & Orr, arXiv 2610.36344 (2026). The first singular vector of each class's deep features defines a direction; a tumor that aligns with no class direction is flagged.
-- **OpenMax**, used by the SNUH classifier (Lee et al., *Clinical Epigenetics* 17, 47, 2025). Per class, a Weibull model of distances to the class's mean activation moves probability to an "unknown" class.
+- **OpenMax**, used by the SNUH classifier (Lee et al., *Clinical Epigenetics* 17, 47, 2025). Per class, a Weibull model of distances to the class's mean activation moves probability to an "unknown" class. Four versions were run; see "OpenMax with SNUH's published settings" below.
 - Both papers use deep-network features, so a small network (10,000 probes → 512 → 500, ReLU, Adam, early stopping) is trained on each split. As controls on the same network: **Mahalanobis on its features** and **its own confidence**.
 
-**Important caveat.** These are faithful reimplementations of the *scores*, not of the authors' full systems. Both papers train much larger, tuned networks (SNUH: an 80,000-unit layer). SNUH does not report its OpenMax settings, so the original OpenMax defaults were used (logits, Euclidean distance, tail 20, top 10 classes), with the probability form of SNUH's equations. A sanity check: on the non-CNS tumors at St. Jude, the kind of far-from-training unknowns the St. Jude paper tested (sarcoma vs brain), 1D-SSA here reaches an AUROC of 0.958, against 0.957–0.975 reported there.
+**Important caveat.** These are faithful reimplementations of the *scores*, not of the authors' full systems. Both papers train much larger, tuned networks (SNUH: an 80,000-unit layer). The "OpenMax" column in the table below uses the original OpenMax defaults (logits, Euclidean distance, tail 20, top 10 classes), with the probability form of SNUH's equations. A sanity check: on the non-CNS tumors at St. Jude, the kind of far-from-training unknowns the St. Jude paper tested (sarcoma vs brain), 1D-SSA here reaches an AUROC of 0.958, against 0.957–0.975 reported there.
 
 Commands: `benchmark`, `validate` and `open-test` with `--baselines` (results in `results/infant_baselines`, `results/validation_baselines`, `results/opentest_baselines`). This project's own numbers are unchanged from earlier runs.
 
@@ -317,11 +317,54 @@ Commands: `benchmark`, `validate` and `open-test` with `--baselines` (results in
 | EP300::BCOR, AUROC vs the same lab's known tumors | 0.874 | **0.965** | **0.965** | 0.611 | 0.599 | 0.892 | 0.778 |
 | PINNED (27), caught at reference threshold | 99% | **100%** | **100%** | 81% | 1% | **100%** | 62% |
 
+### OpenMax with SNUH's published settings (correction, 18 Dec 2026)
+
+**Correction.** An earlier version of this file, and version 1 of the preprint, said that SNUH does not report its OpenMax settings. That was wrong. The text of their paper does not state them, but its data-availability section points to their public code (https://github.com/jaeminjj/SH_MC, MIT license). The tutorial there sets the number of revised classes (alpha) to 3, uses Euclidean distance, and calls a tumor unknown when no known class reaches a probability of 0.5. It also defines a tail size of 20 but does not pass it on.
+
+Four versions were therefore run on the same small network and the same splits:
+
+1. **Defaults (alpha 10):** the version above and in preprint version 1.
+2. **SNUH settings (alpha 3):** the same score with their alpha.
+3. **Port of SNUH's code:** a line-by-line port of the `openmax` function in their `MC.py` (their activation form and their unknown score), revising the 3 highest-scoring classes, as in the original OpenMax method. `tests/test_baselines.py` checks the port against a direct copy of their loop.
+4. **SNUH's code as written:** the same port with their class selection unchanged. Their line `input_score.argsort().ravel()[:-1][:alpha]` selects the 3 lowest-scoring classes; the original method revises the highest-scoring ones. Whether this is intended is not known to me.
+
+| Test | 1. Defaults (alpha 10) | 2. SNUH settings (alpha 3) | 3. Port of SNUH code | 4. SNUH code as written | Network confidence |
+|---|---|---|---|---|---|
+| Hidden rare types, GSE90496, mean AUROC (11 types) | 0.857 | 0.808 | 0.792 | 0.889 | 0.889 |
+| Same, caught at 5% false alarms | 14% | 9% | 4% | 45% | 45% |
+| Hidden classes in GSE109379, caught at reference threshold (93 tumor-repeats) | 12 (13%) | 11 (12%) | 5 (5%) | 36 (39%) | 36 (39%) |
+| Same, false alarms on known validation tumors | 6.8% | 5.7% | 4.2% | 12.2% | 12.2% |
+| St. Jude non-CNS (250), AUROC | 0.772 | 0.664 | 0.675 | 0.988 | 0.988 |
+| St. Jude non-CNS, caught at local N = 100 | 0.5% | 0.1% | 0.0% | 93% | 93% |
+| EP300::BCOR (20), AUROC vs the same lab's known tumors | 0.599 | 0.548 | 0.578 | 0.778 | 0.778 |
+| EP300::BCOR, caught at local N = 20 | 9% | 6% | 22% | 18% | 17% |
+| PINNED (27), caught at reference threshold | 1% | 0% | 1% | 62% | 62% |
+
+**SNUH's fixed rule** (unknown when no known class reaches 0.5), share of tumors called unknown:
+
+| Tumors | 3. Port of SNUH code | 4. SNUH code as written |
+|---|---|---|
+| Held-out reference tumors (known types) | 64% | 2% |
+| Known-type tumors, St. Jude | 57% | 2% |
+| Known-type tumors, BCOR cohort | 93% | 11% |
+| Non-CNS tumors, St. Jude (new) | 100% | 85% |
+| EP300::BCOR (new) | 100% | 22% |
+| PINNED (new) | 100% | 41% |
+
+What this shows:
+
+- **SNUH's settings do not change the conclusion.** Versions 2 and 3 score slightly below the defaults in most tests, and all three stay below every other method.
+- **With the fixed 0.5 rule, the port calls most known tumors unknown** on this small network (64% of held-out reference tumors), so it does not separate known from new.
+- **The code as written gives the same ranking as the network's plain confidence** (identical AUROC in every test; Spearman correlation 1.0 on the open-world scores). Revising the lowest-scoring classes barely changes the highest probability.
+- **None of this tests SNUH's classifier.** These runs use their published settings on this project's small network (10,000 probes, 512 and 500 units). Their network (2,000 selected probes, an 80,000-unit layer) and their released weights were not run. The weights are distributed in a file format that can execute code when loaded, so they were not downloaded.
+
+Results: `results/infant_baselines_v2`, `results/validation_baselines_v2`, `results/opentest_baselines_v2` (fixed-rule table: `fixed_rule.csv` there). The scores of all earlier methods are identical between the original folders and these (maximum difference 0.0). Local-threshold figures for earlier methods differ by up to 1.7 points between the two runs, because the random local draws shift when methods are added; the original folders remain the source for the numbers quoted elsewhere in this file.
+
 ### What this shows
 
 - **1D-SSA works for unknowns far from the training data, and fails on near neighbours.** On non-CNS tumors it matches the St. Jude paper (AUROC 0.958) and catches 77% at a local threshold. On EP300::BCOR, a new CNS type next to the known "HGNET, BCOR" class, it is close to chance (AUROC 0.611, 3% caught). A likely reason: its test only uses a tumor's direction, not how far along that direction it sits, and a near-neighbour type probably points almost the same way as its known relative. (Not tested directly.)
 - **On this project's tests, PCA-based Mahalanobis beats 1D-SSA everywhere except the non-CNS tumors,** where calibrated confidence is best of all (100%). The St. Jude paper found Mahalanobis weak on deep features (AUROC 0.61–0.91); here Mahalanobis on the network's features is also weaker than on PCA (BCOR AUROC 0.892 vs 0.965). The features matter as much as the score.
-- **OpenMax, as reimplemented, is the weakest method in every test.** Why was not investigated. With SNUH's undisclosed settings and much larger network it may do better; this result should not be read as a verdict on their classifier.
+- **OpenMax is the weakest method in every test, with the original defaults and with SNUH's published settings** (next section). SNUH's own, much larger trained network was not run, so this result should not be read as a verdict on their classifier.
 - **No single method wins everywhere,** which supports the two-threshold flag (confidence for far unknowns, distance for near ones).
 
 ### Limits
