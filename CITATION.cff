@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use this software, please cite it as below."
+message: "If you use this software, please cite the preprint given under preferred-citation. The software itself is archived at the DOI below."
 title: "rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI"
 authors:
   - given-names: "Abdulaziz"
@@ -16,3 +16,17 @@ keywords:
   - out-of-distribution detection
   - pediatric neuro-oncology
   - MRI
+preferred-citation:
+  type: article
+  title: "Flagging unseen brain tumor types in DNA methylation classifiers: an open benchmark"
+  authors:
+    - given-names: "Abdulaziz"
+      family-names: "Alshalan"
+      orcid: "https://orcid.org/0009-0003-6000-5786"
+  journal: "Research Square"
+  year: 2026
+  month: 12
+  doi: "10.21203/rs.3.rs-12156068/v1"
+  url: "https://doi.org/10.21203/rs.3.rs-12156068/v1"
+  status: preprint
+  notes: "Preprint, not peer reviewed."

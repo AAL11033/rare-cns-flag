@@ -2,6 +2,8 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25323765.svg)](https://doi.org/10.5281/zenodo.25323765)
 
+**Preprint:** Alshalan A. *Flagging unseen brain tumor types in DNA methylation classifiers: an open benchmark.* Research Square (2026). https://doi.org/10.21203/rs.3.rs-12156068/v1 (not peer reviewed)
+
 **Question:** when a brain-tumor classifier meets a rare tumor type it was never trained on,
 does it say "I don't recognise this", or does it confidently give the wrong answer?
 
@@ -263,9 +265,15 @@ No data are included in this repository; the commands above download them from t
 
 ## How to cite
 
+For the methods and results, please cite the preprint (not yet peer reviewed):
+
+Alshalan, Abdulaziz. Flagging unseen brain tumor types in DNA methylation classifiers: an open benchmark. *Research Square* (2026). https://doi.org/10.21203/rs.3.rs-12156068/v1
+
+For the code and per-tumor results, cite the archive:
+
 Alshalan, Abdulaziz. *rare-cns-flag: flagging unseen rare brain tumor types from DNA methylation and MRI* (2026). Zenodo. https://doi.org/10.5281/zenodo.25323765
 
-This DOI always points to the latest version. Each version also has its own DOI: 0.4.0 is 10.5281/zenodo.25345172, 0.3.0 is 10.5281/zenodo.25339188, 0.2.0 is 10.5281/zenodo.25329864, 0.1.0 is 10.5281/zenodo.25323766. GitHub's "Cite this repository" button gives the same citation in other formats.
+The Zenodo DOI above always points to the latest version. Each version also has its own DOI: 0.4.0 is 10.5281/zenodo.25345172, 0.3.0 is 10.5281/zenodo.25339188, 0.2.0 is 10.5281/zenodo.25329864, 0.1.0 is 10.5281/zenodo.25323766. The preprint's results come from version 0.4.0. GitHub's "Cite this repository" button gives the preprint citation in other formats.
 
 ## License
 

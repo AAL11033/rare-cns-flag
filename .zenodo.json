@@ -19,5 +19,12 @@
     "MRI",
     "machine learning"
   ],
+  "related_identifiers": [
+    {
+      "identifier": "10.21203/rs.3.rs-12156068/v1",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ],
   "notes": "Data are not included; the code downloads them from GEO, Figshare and TCIA."
 }
