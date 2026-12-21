@@ -1,6 +1,6 @@
 # 95% confidence intervals
 
-Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws per replicate; estimates use 200). Target false-alarm rate 5%. Estimate (2.5th-97.5th percentile). * = exact Clopper-Pearson interval, used when every replicate gave 0% or 100%. False alarms under local thresholds get no interval (set to target by construction; see the code). GSE90496 hidden-type intervals resample hidden tumors only (thresholds not saved), so they are too narrow.
+Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws per replicate; estimates use 200). Target false-alarm rate 5%. Estimate (2.5th-97.5th percentile). * = exact Clopper-Pearson interval, used when the estimate is 0% or 100% (widened by the bootstrap where replicates varied). False alarms under local thresholds get no interval (set to target by construction; see the code). GSE90496 hidden-type intervals resample the hidden tumors and each repeat's held-out known tumors, so they include the threshold's uncertainty.
 
 | Cohort | Threshold | Method | Statistic | Estimate (95% CI) | Tumors |
 |---|---|---|---|---|---|
@@ -76,7 +76,7 @@ Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws p
 | stjude | reference | 1D-SSA | caught | 81.3% (73.5%-86.5%) | 250 |
 | stjude | reference | 1D-SSA | false_alarm | 7.2% (4.4%-9.9%) | 670 |
 | stjude | reference | 1D-SSA | auroc | 0.958 (0.945-0.969) | 250 |
-| stjude | reference | OpenMax | caught | 0.0% (0.0%-0.7%) | 250 |
+| stjude | reference | OpenMax | caught | 0.0% (0.0%-1.5%)* | 250 |
 | stjude | reference | OpenMax | false_alarm | 4.9% (3.4%-6.9%) | 670 |
 | stjude | reference | OpenMax | auroc | 0.772 (0.744-0.798) | 250 |
 | stjude | reference | Mahalanobis (network) | caught | 87.2% (83.6%-91.7%) | 250 |
@@ -148,38 +148,173 @@ Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws p
 | GSE109379 hidden classes | local N=100 | Two thresholds | false_alarm | 6.4% (no interval) |  |
 | GSE109379 hidden classes | local N=100 | Two thresholds | caught | 78.1% (65.1%-89.0%) | 31 |
 | GSE90496 hidden: ETMR | reference | Confidence | caught | 100.0% (91.8%-100.0%)* | 43 |
+| GSE90496 hidden: ETMR | reference | Confidence | auroc | 1.000 (1.000-1.000) | 43 |
 | GSE90496 hidden: ETMR | reference | Mahalanobis | caught | 100.0% (91.8%-100.0%)* | 43 |
+| GSE90496 hidden: ETMR | reference | Mahalanobis | auroc | 0.998 (0.996-0.999) | 43 |
 | GSE90496 hidden: ETMR | reference | Single combined | caught | 100.0% (91.8%-100.0%)* | 43 |
+| GSE90496 hidden: ETMR | reference | Single combined | auroc | 0.998 (0.996-0.999) | 43 |
+| GSE90496 hidden: ETMR | reference | 1D-SSA | caught | 97.7% (95.3%-100.0%) | 43 |
+| GSE90496 hidden: ETMR | reference | 1D-SSA | auroc | 0.993 (0.989-0.996) | 43 |
+| GSE90496 hidden: ETMR | reference | OpenMax | caught | 2.3% (0.0%-6.2%) | 43 |
+| GSE90496 hidden: ETMR | reference | OpenMax | auroc | 0.843 (0.821-0.863) | 43 |
+| GSE90496 hidden: ETMR | reference | Mahalanobis (network) | caught | 100.0% (91.8%-100.0%)* | 43 |
+| GSE90496 hidden: ETMR | reference | Mahalanobis (network) | auroc | 0.999 (0.998-1.000) | 43 |
+| GSE90496 hidden: ETMR | reference | Network confidence | caught | 10.9% (6.2%-16.3%) | 43 |
+| GSE90496 hidden: ETMR | reference | Network confidence | auroc | 0.809 (0.777-0.839) | 43 |
 | GSE90496 hidden: CNS NB, FOXR2 | reference | Confidence | caught | 100.0% (91.0%-100.0%)* | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Confidence | auroc | 0.999 (0.998-1.000) | 39 |
 | GSE90496 hidden: CNS NB, FOXR2 | reference | Mahalanobis | caught | 100.0% (91.0%-100.0%)* | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Mahalanobis | auroc | 0.993 (0.989-0.996) | 39 |
 | GSE90496 hidden: CNS NB, FOXR2 | reference | Single combined | caught | 100.0% (91.0%-100.0%)* | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Single combined | auroc | 0.993 (0.989-0.996) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | 1D-SSA | caught | 98.3% (94.9%-100.0%) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | 1D-SSA | auroc | 0.991 (0.987-0.995) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | OpenMax | caught | 3.4% (0.0%-12.0%) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | OpenMax | auroc | 0.861 (0.841-0.880) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Mahalanobis (network) | caught | 100.0% (91.0%-100.0%)* | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Mahalanobis (network) | auroc | 0.997 (0.995-0.999) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Network confidence | caught | 63.2% (49.6%-73.5%) | 39 |
+| GSE90496 hidden: CNS NB, FOXR2 | reference | Network confidence | auroc | 0.952 (0.941-0.963) | 39 |
 | GSE90496 hidden: HGNET, BCOR | reference | Confidence | caught | 100.0% (85.2%-100.0%)* | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Confidence | auroc | 1.000 (1.000-1.000) | 23 |
 | GSE90496 hidden: HGNET, BCOR | reference | Mahalanobis | caught | 100.0% (85.2%-100.0%)* | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Mahalanobis | auroc | 0.997 (0.994-0.999) | 23 |
 | GSE90496 hidden: HGNET, BCOR | reference | Single combined | caught | 100.0% (85.2%-100.0%)* | 23 |
-| GSE90496 hidden: ATRT, MYC | reference | Confidence | caught | 17.2% (5.7%-29.9%) | 29 |
+| GSE90496 hidden: HGNET, BCOR | reference | Single combined | auroc | 0.997 (0.994-0.999) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | 1D-SSA | caught | 95.7% (84.1%-100.0%) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | 1D-SSA | auroc | 0.983 (0.975-0.990) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | OpenMax | caught | 2.9% (0.0%-10.1%) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | OpenMax | auroc | 0.825 (0.786-0.861) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Mahalanobis (network) | caught | 100.0% (85.2%-100.0%)* | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Mahalanobis (network) | auroc | 0.997 (0.994-0.999) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Network confidence | caught | 58.0% (43.5%-76.8%) | 23 |
+| GSE90496 hidden: HGNET, BCOR | reference | Network confidence | auroc | 0.948 (0.930-0.964) | 23 |
+| GSE90496 hidden: ATRT, MYC | reference | Confidence | caught | 17.2% (4.6%-34.5%) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Confidence | auroc | 0.885 (0.856-0.911) | 29 |
 | GSE90496 hidden: ATRT, MYC | reference | Mahalanobis | caught | 100.0% (88.1%-100.0%)* | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Mahalanobis | auroc | 0.986 (0.980-0.991) | 29 |
 | GSE90496 hidden: ATRT, MYC | reference | Single combined | caught | 100.0% (88.1%-100.0%)* | 29 |
-| GSE90496 hidden: ATRT, SHH | reference | Confidence | caught | 53.6% (41.3%-67.4%) | 46 |
+| GSE90496 hidden: ATRT, MYC | reference | Single combined | auroc | 0.986 (0.980-0.991) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | 1D-SSA | caught | 70.1% (51.7%-86.2%) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | 1D-SSA | auroc | 0.962 (0.949-0.973) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | OpenMax | caught | 1.1% (0.0%-6.9%) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | OpenMax | auroc | 0.832 (0.799-0.861) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Mahalanobis (network) | caught | 64.4% (50.6%-85.1%) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Mahalanobis (network) | auroc | 0.952 (0.935-0.969) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Network confidence | caught | 26.4% (12.6%-37.9%) | 29 |
+| GSE90496 hidden: ATRT, MYC | reference | Network confidence | auroc | 0.864 (0.827-0.898) | 29 |
+| GSE90496 hidden: ATRT, SHH | reference | Confidence | caught | 53.6% (35.5%-66.0%) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Confidence | auroc | 0.929 (0.908-0.947) | 46 |
 | GSE90496 hidden: ATRT, SHH | reference | Mahalanobis | caught | 100.0% (92.3%-100.0%)* | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Mahalanobis | auroc | 0.997 (0.995-0.999) | 46 |
 | GSE90496 hidden: ATRT, SHH | reference | Single combined | caught | 100.0% (92.3%-100.0%)* | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Single combined | auroc | 0.997 (0.995-0.999) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | 1D-SSA | caught | 77.5% (63.0%-87.7%) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | 1D-SSA | auroc | 0.952 (0.931-0.970) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | OpenMax | caught | 27.5% (14.5%-42.8%) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | OpenMax | auroc | 0.906 (0.881-0.928) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Mahalanobis (network) | caught | 94.9% (90.6%-99.3%) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Mahalanobis (network) | auroc | 0.988 (0.982-0.993) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Network confidence | caught | 29.7% (20.3%-39.9%) | 46 |
+| GSE90496 hidden: ATRT, SHH | reference | Network confidence | auroc | 0.874 (0.851-0.895) | 46 |
 | GSE90496 hidden: ATRT, TYR | reference | Confidence | caught | 1.8% (0.0%-5.4%) | 37 |
-| GSE90496 hidden: ATRT, TYR | reference | Mahalanobis | caught | 95.5% (91.0%-99.1%) | 37 |
-| GSE90496 hidden: ATRT, TYR | reference | Single combined | caught | 90.1% (82.9%-96.4%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Confidence | auroc | 0.736 (0.696-0.773) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Mahalanobis | caught | 95.5% (85.6%-100.0%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Mahalanobis | auroc | 0.979 (0.971-0.986) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Single combined | caught | 90.1% (80.2%-96.4%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Single combined | auroc | 0.972 (0.959-0.983) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | 1D-SSA | caught | 75.7% (63.9%-86.5%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | 1D-SSA | auroc | 0.961 (0.944-0.975) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | OpenMax | caught | 20.7% (9.0%-31.6%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | OpenMax | auroc | 0.866 (0.832-0.897) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Mahalanobis (network) | caught | 73.0% (56.8%-81.1%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Mahalanobis (network) | auroc | 0.955 (0.942-0.967) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Network confidence | caught | 10.8% (4.5%-17.1%) | 37 |
+| GSE90496 hidden: ATRT, TYR | reference | Network confidence | auroc | 0.719 (0.670-0.765) | 37 |
 | GSE90496 hidden: HGNET, MN1 | reference | Confidence | caught | 100.0% (83.9%-100.0%)* | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Confidence | auroc | 1.000 (1.000-1.000) | 21 |
 | GSE90496 hidden: HGNET, MN1 | reference | Mahalanobis | caught | 100.0% (83.9%-100.0%)* | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Mahalanobis | auroc | 0.994 (0.990-0.997) | 21 |
 | GSE90496 hidden: HGNET, MN1 | reference | Single combined | caught | 100.0% (83.9%-100.0%)* | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Single combined | auroc | 0.994 (0.990-0.997) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | 1D-SSA | caught | 96.8% (90.5%-100.0%) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | 1D-SSA | auroc | 0.989 (0.982-0.994) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | OpenMax | caught | 3.2% (0.0%-9.5%) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | OpenMax | auroc | 0.817 (0.787-0.846) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Mahalanobis (network) | caught | 98.4% (88.9%-100.0%) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Mahalanobis (network) | auroc | 0.986 (0.980-0.992) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Network confidence | caught | 74.6% (57.1%-84.1%) | 21 |
+| GSE90496 hidden: HGNET, MN1 | reference | Network confidence | auroc | 0.959 (0.942-0.974) | 21 |
 | GSE90496 hidden: EFT, CIC | reference | Confidence | caught | 100.0% (75.3%-100.0%)* | 13 |
-| GSE90496 hidden: EFT, CIC | reference | Mahalanobis | caught | 84.6% (61.5%-100.0%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Confidence | auroc | 0.998 (0.996-1.000) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Mahalanobis | caught | 84.6% (64.1%-100.0%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Mahalanobis | auroc | 0.972 (0.954-0.986) | 13 |
 | GSE90496 hidden: EFT, CIC | reference | Single combined | caught | 100.0% (75.3%-100.0%)* | 13 |
-| GSE90496 hidden: PLEX, PED A | reference | Confidence | caught | 37.8% (17.8%-57.8%) | 15 |
+| GSE90496 hidden: EFT, CIC | reference | Single combined | auroc | 0.980 (0.972-0.988) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | 1D-SSA | caught | 94.9% (87.2%-100.0%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | 1D-SSA | auroc | 0.988 (0.980-0.994) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | OpenMax | caught | 7.7% (0.0%-17.9%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | OpenMax | auroc | 0.847 (0.817-0.879) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Mahalanobis (network) | caught | 87.2% (69.2%-100.0%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Mahalanobis (network) | auroc | 0.977 (0.962-0.989) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Network confidence | caught | 66.7% (41.0%-87.2%) | 13 |
+| GSE90496 hidden: EFT, CIC | reference | Network confidence | auroc | 0.962 (0.941-0.980) | 13 |
+| GSE90496 hidden: PLEX, PED A | reference | Confidence | caught | 37.8% (17.8%-62.2%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Confidence | auroc | 0.918 (0.883-0.949) | 15 |
 | GSE90496 hidden: PLEX, PED A | reference | Mahalanobis | caught | 86.7% (66.7%-100.0%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Mahalanobis | auroc | 0.977 (0.953-0.994) | 15 |
 | GSE90496 hidden: PLEX, PED A | reference | Single combined | caught | 86.7% (66.7%-100.0%) | 15 |
-| GSE90496 hidden: PLEX, PED B | reference | Confidence | caught | 78.3% (65.9%-89.1%) | 46 |
-| GSE90496 hidden: PLEX, PED B | reference | Mahalanobis | caught | 85.5% (76.1%-94.2%) | 46 |
-| GSE90496 hidden: PLEX, PED B | reference | Single combined | caught | 83.3% (72.4%-93.5%) | 46 |
+| GSE90496 hidden: PLEX, PED A | reference | Single combined | auroc | 0.964 (0.921-0.994) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | 1D-SSA | caught | 75.6% (53.3%-93.3%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | 1D-SSA | auroc | 0.957 (0.934-0.978) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | OpenMax | caught | 53.3% (31.1%-71.1%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | OpenMax | auroc | 0.946 (0.930-0.960) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Mahalanobis (network) | caught | 71.1% (51.1%-91.1%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Mahalanobis (network) | auroc | 0.964 (0.947-0.979) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Network confidence | caught | 28.9% (11.1%-48.9%) | 15 |
+| GSE90496 hidden: PLEX, PED A | reference | Network confidence | auroc | 0.855 (0.788-0.912) | 15 |
+| GSE90496 hidden: PLEX, PED B | reference | Confidence | caught | 78.3% (65.2%-89.9%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Confidence | auroc | 0.962 (0.944-0.978) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Mahalanobis | caught | 85.5% (75.4%-94.9%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Mahalanobis | auroc | 0.977 (0.960-0.990) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Single combined | caught | 83.3% (73.2%-93.5%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Single combined | auroc | 0.966 (0.943-0.987) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | 1D-SSA | caught | 72.5% (57.2%-86.2%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | 1D-SSA | auroc | 0.952 (0.932-0.967) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | OpenMax | caught | 31.2% (21.7%-43.5%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | OpenMax | auroc | 0.895 (0.873-0.915) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Mahalanobis (network) | caught | 89.1% (80.4%-96.4%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Mahalanobis (network) | auroc | 0.981 (0.970-0.989) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Network confidence | caught | 54.3% (42.8%-65.2%) | 46 |
+| GSE90496 hidden: PLEX, PED B | reference | Network confidence | auroc | 0.897 (0.853-0.933) | 46 |
 | GSE90496 hidden: ATRT | reference | Confidence | caught | 100.0% (96.8%-100.0%)* | 112 |
+| GSE90496 hidden: ATRT | reference | Confidence | auroc | 0.999 (0.998-1.000) | 112 |
 | GSE90496 hidden: ATRT | reference | Mahalanobis | caught | 100.0% (96.8%-100.0%)* | 112 |
+| GSE90496 hidden: ATRT | reference | Mahalanobis | auroc | 0.995 (0.993-0.997) | 112 |
 | GSE90496 hidden: ATRT | reference | Single combined | caught | 100.0% (96.8%-100.0%)* | 112 |
+| GSE90496 hidden: ATRT | reference | Single combined | auroc | 0.995 (0.993-0.997) | 112 |
+| GSE90496 hidden: ATRT | reference | 1D-SSA | caught | 86.0% (77.7%-91.7%) | 112 |
+| GSE90496 hidden: ATRT | reference | 1D-SSA | auroc | 0.973 (0.965-0.981) | 112 |
+| GSE90496 hidden: ATRT | reference | OpenMax | caught | 4.5% (1.2%-9.5%) | 112 |
+| GSE90496 hidden: ATRT | reference | OpenMax | auroc | 0.792 (0.768-0.816) | 112 |
+| GSE90496 hidden: ATRT | reference | Mahalanobis (network) | caught | 99.7% (99.1%-100.0%) | 112 |
+| GSE90496 hidden: ATRT | reference | Mahalanobis (network) | auroc | 0.994 (0.990-0.996) | 112 |
+| GSE90496 hidden: ATRT | reference | Network confidence | caught | 71.1% (63.7%-78.6%) | 112 |
+| GSE90496 hidden: ATRT | reference | Network confidence | auroc | 0.945 (0.929-0.959) | 112 |
+| GSE90496 hidden: mean of hidden types | reference | Confidence | caught | 71.7% (69.0%-75.1%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Confidence | auroc | 0.948 (0.942-0.954) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Mahalanobis | caught | 95.7% (92.6%-97.9%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Mahalanobis | auroc | 0.988 (0.985-0.991) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Single combined | caught | 96.4% (93.8%-97.9%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Single combined | auroc | 0.986 (0.981-0.990) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | 1D-SSA | caught | 85.5% (81.5%-88.8%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | 1D-SSA | auroc | 0.973 (0.969-0.977) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | OpenMax | caught | 14.4% (11.4%-17.4%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | OpenMax | auroc | 0.857 (0.849-0.865) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Mahalanobis (network) | caught | 88.9% (85.7%-91.9%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Mahalanobis (network) | auroc | 0.981 (0.978-0.984) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Network confidence | caught | 45.0% (40.7%-48.5%) | 312 |
+| GSE90496 hidden: mean of hidden types | reference | Network confidence | auroc | 0.889 (0.879-0.899) | 312 |
 
 ## Paired differences (same resampled tumors)
 
@@ -193,3 +328,8 @@ Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws p
 | St. Jude non-CNS caught, local N=100: confidence - Mahalanobis | +24.6 pts (+18.6 pts to +31.8 pts) | 100.0% |
 | GSE109379 hidden caught, reference threshold: Mahalanobis - confidence | +18.3 pts (+3.2 pts to +33.3 pts) | 98.8% |
 | GSE109379 hidden caught, local N=100: two thresholds - single combined | -0.2 pts (-10.0 pts to +10.1 pts) | 45.7% |
+| GSE90496 mean of hidden types, caught: Mahalanobis - confidence | +24.0 pts (+20.0 pts to +27.0 pts) | 100.0% |
+| GSE90496 mean of hidden types, caught: single combined - confidence | +24.7 pts (+21.2 pts to +27.2 pts) | 100.0% |
+| GSE90496 mean of hidden types, AUROC: Mahalanobis - confidence | +0.040 (+0.035 to +0.045) | 100.0% |
+| GSE90496 mean of hidden types, AUROC: Mahalanobis - OpenMax | +0.130 (+0.122 to +0.139) | 100.0% |
+| GSE90496 hidden ATRT, TYR, caught: Mahalanobis - confidence | +93.7 pts (+83.8 pts to +99.1 pts) | 100.0% |

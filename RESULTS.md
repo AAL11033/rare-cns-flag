@@ -432,11 +432,11 @@ The 372 tumors flagged in the open-world test (combined flag, 5% reference thres
 
 ## 95% confidence intervals for the main numbers (17 Dec 2026)
 
-**Method.** Tumor-level bootstrap from the saved scores, nothing refitted (`python -m rareflag intervals`, `src/rareflag/intervals.py`; full table in `results/intervals/summary.md`). Tumors are resampled with replacement within each group (held-out reference, external known, external new type, hidden class). A tumor keeps all its scores, every method and repeat, so detectors are compared on the same tumors and repeats are not counted as extra tumors. Each replicate re-sets the reference threshold and redraws local calibration sets exactly as the original analysis did. 1,000 replicates (50 local draws each); the 2.5th–97.5th percentiles give the interval. When every replicate gives 0% or 100%, the exact Clopper–Pearson interval on the tumor count is used. On the original data the estimates reproduce the reported numbers to within the 1-point draw noise.
+**Method.** Tumor-level bootstrap from the saved scores, nothing refitted (`python -m rareflag intervals`, `src/rareflag/intervals.py`; full table in `results/intervals/summary.md`). Tumors are resampled with replacement within each group (held-out reference, external known, external new type, hidden class). A tumor keeps all its scores, every method and repeat, so detectors are compared on the same tumors and repeats are not counted as extra tumors. Each replicate re-sets the reference threshold and redraws local calibration sets exactly as the original analysis did. 1,000 replicates (50 local draws each); the 2.5th–97.5th percentiles give the interval. When a share is 0% or 100%, the exact Clopper–Pearson interval on the tumor count is used (widened by the bootstrap where replicates varied). On the original data the estimates reproduce the reported numbers to within the 1-point draw noise.
 
-Two exclusions, both deliberate:
+One exclusion, deliberate, and one gap that has since been closed:
 - **False alarms under local thresholds get no interval.** Those thresholds hit the target by construction, and duplicated tumors in a resample sit exactly at the threshold, which biases the bootstrap downward. The spread between labs (the "1 lab in 10" rate) is the useful figure there and is already reported above.
-- **Hidden-type intervals (GSE90496) are too narrow.** Only the hidden tumors' scores were saved, so the threshold's own uncertainty is left out.
+- **Hidden-type intervals (GSE90496) were too narrow until 19 Dec 2026.** The first run saved only the hidden tumors' scores, so the threshold's own uncertainty was left out. This is fixed; see "Hidden-type intervals with the threshold's uncertainty" below.
 
 | Result | Estimate (95% CI) |
 |---|---|
@@ -461,6 +461,39 @@ Two exclusions, both deliberate:
 | St. Jude non-CNS caught, local N = 100: two thresholds − single combined | +20 points (+11 to +29) |
 | GSE109379 hidden caught, reference threshold: Mahalanobis − confidence | +18 points (+3 to +33) |
 | GSE109379 hidden caught, local N = 100: two thresholds − single combined | −0.2 points (−10 to +10) |
+
+### Hidden-type intervals with the threshold's uncertainty (19 Dec 2026)
+
+The benchmark now also saves the scores of each fold's held-out known tumors (`known_scores.csv.gz`), which are the tumors that set the threshold. A rerun with this output (`python -m rareflag benchmark --model rf_cal --combine --baselines --out results/infant_known_scores`) reproduces every earlier per-repeat value exactly (maximum difference 0.0). The intervals now resample the hidden tumors and, in each repeat, the known tumors, and re-set the threshold in every replicate. All intervals for the other cohorts are unchanged except one, which the 0%/100% rule above widens: OpenMax on St. Jude non-CNS at the reference threshold, 0% caught, from 0.0–0.7% to 0.0–1.5%.
+
+Share caught at 5% false alarms, with the earlier interval where it changed:
+
+| Hidden type | n | Confidence | Mahalanobis | Combined |
+|---|---|---|---|---|
+| ATRT, MYC | 29 | 17% (5–34%), was 6–30% | 100% (88–100%) | 100% (88–100%) |
+| ATRT, SHH | 46 | 54% (36–66%), was 41–67% | 100% (92–100%) | 100% (92–100%) |
+| ATRT, TYR | 37 | 2% (0–5%) | 96% (86–100%), was 91–99% | 90% (80–96%), was 83–96% |
+| EFT, CIC | 13 | 100% (75–100%) | 85% (64–100%), was 62–100% | 100% (75–100%) |
+| PLEX, PED A | 15 | 38% (18–62%), was 18–58% | 87% (67–100%) | 87% (67–100%) |
+| PLEX, PED B | 46 | 78% (65–90%), was 66–89% | 86% (75–95%), was 76–94% | 83% (73–94%), was 72–94% |
+
+ETMR, CNS NB-FOXR2, HGNET-BCOR, HGNET-MN1 and the ATRT family are 100% for all three scores, with unchanged exact intervals.
+
+Mean over the 11 hidden types (new; 312 distinct tumors):
+
+| Score | AUROC (95% CI) | Caught at 5% false alarms (95% CI) |
+|---|---|---|
+| Confidence | 0.948 (0.942–0.954) | 72% (69–75%) |
+| Mahalanobis | 0.988 (0.985–0.991) | 96% (93–98%) |
+| Combined | 0.986 (0.981–0.990) | 96% (94–98%) |
+| 1D-SSA | 0.973 (0.969–0.977) | 86% (82–89%) |
+| OpenMax | 0.857 (0.849–0.865) | 14% (11–17%) |
+| Mahalanobis (network) | 0.981 (0.978–0.984) | 89% (86–92%) |
+| Network confidence | 0.889 (0.879–0.899) | 45% (41–49%) |
+
+Paired differences on that mean: Mahalanobis − confidence, +24 points caught (+20 to +27) and +0.040 AUROC (+0.035 to +0.045); Mahalanobis − OpenMax, +0.130 AUROC (+0.122 to +0.139). On ATRT, TYR alone, Mahalanobis − confidence is +94 points (+84 to +99).
+
+Two limits remain. The intervals are for these trained models (3 splits); nothing is refitted. And the mean's interval is slightly too narrow, because the ATRT family is resampled separately from its three classes although they are the same tumors, and because types at 100% add no spread.
 
 **What the intervals change.**
 - **Every main comparison survives.** Distance beats confidence on the near-neighbour type, 1D-SSA misses it, and the two-threshold flag keeps the non-CNS catch that a single combined threshold loses. None of these intervals includes zero.

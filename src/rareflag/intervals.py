@@ -10,19 +10,22 @@ statistic is recomputed exactly as in the original analysis:
   local thresholds     fresh random draws of N resampled known tumors (rareflag.recalibrate /
                        rareflag.orflag rules); false alarms on the remaining known tumors
 
-The interval is the 2.5th to 97.5th percentile over replicates. When a share is 0% or 100% in
-every replicate (for example all 20 EP300::BCOR tumors flagged), the percentile interval collapses
-to a point; the exact Clopper-Pearson interval on the number of tumors is reported instead.
+The interval is the 2.5th to 97.5th percentile over replicates. When a share is 0% or 100% (for
+example all 20 EP300::BCOR tumors flagged), resampling tumors that all agree shows no spread, so
+the exact Clopper-Pearson interval on the number of tumors is reported instead, widened by the
+percentile interval where replicates did vary (a re-set threshold can still move the share).
 
 No interval is given for false alarms under local thresholds. Those thresholds are set to hit the
 target by construction, and resampling with replacement puts duplicated tumors exactly at the
 threshold, which biases the bootstrap downward. Their spread between labs is reported instead by
 rareflag.recalibrate and rareflag.orflag (the rate 1 lab in 10 exceeds).
 
-Hidden-type benchmark (GSE90496): only the hidden tumors' scores were saved, not the held-out
-known tumors that set each threshold. The flagged tumors are recovered as the k highest scores in
-each repeat (k = caught share x n), and only hidden tumors are resampled, so these intervals leave
-out the threshold's own uncertainty and are somewhat too narrow.
+Hidden-type benchmark (GSE90496): when the run saved the held-out known tumors' scores
+(known_scores.csv.gz, written by rareflag.benchmark), hidden tumors and each repeat's known tumors
+are both resampled and the threshold is re-set in every replicate, as for the other cohorts.
+Older runs saved only the hidden tumors' scores. For those, the flagged tumors are recovered as
+the k highest scores in each repeat (k = caught share x n) and only hidden tumors are resampled,
+so the intervals leave out the threshold's own uncertainty and are somewhat too narrow.
 """
 
 from __future__ import annotations
@@ -217,6 +220,53 @@ def hidden_stats(flags: pd.DataFrame, methods: list[str], rng) -> dict:
     return out
 
 
+class Hidden:
+    """Hidden-type benchmark with the held-out known tumors' scores saved. Per holdout and repeat:
+    the hidden tumors (same tumors, same order, in every repeat) and that repeat's known test tumors."""
+
+    MEAN = "mean of hidden types"
+
+    def __init__(self, pred: pd.DataFrame, known: pd.DataFrame, methods: list[str], kinds: dict[str, str]):
+        self.methods, self.kinds = methods, kinds
+        cols = [f"score_{m}" for m in methods]
+        self.units, self.n = {}, {}
+        for h, g in pred.groupby("holdout", sort=False):
+            un, kn, ids = [], [], None
+            for r, gr in g.groupby("repeat", sort=True):
+                gr = gr.sort_values("sample_id")
+                if ids is not None and list(gr["sample_id"]) != ids:
+                    raise ValueError(f"hidden tumors differ between repeats for {h}")
+                ids = list(gr["sample_id"])
+                k = known[(known["holdout"] == h) & (known["repeat"] == r)]
+                if not len(k):
+                    raise ValueError(f"no known-tumor scores for {h}, repeat {r}")
+                un.append(gr[cols].to_numpy())
+                kn.append(k[cols].to_numpy())
+            self.units[h], self.n[h] = (un, kn), len(ids)
+        # distinct tumors behind the mean: a hidden family is made of tumors already counted in its classes
+        self.n[self.MEAN] = sum(n for h, n in self.n.items() if kinds.get(h) == "class")
+
+    def stats(self, rng, false_alarm: float) -> dict:
+        out, per_type = {}, {}
+        for h, (un, kn) in self.units.items():
+            rows = np.repeat(np.arange(self.n[h]), _resample(self.n[h], rng))  # same hidden tumors in every repeat
+            caught, auc = [], []
+            for u, k in zip(un, kn):
+                u, k = u[rows], k[np.repeat(np.arange(len(k)), _resample(len(k), rng))]
+                caught.append((u > np.quantile(k, 1.0 - false_alarm, axis=0)).mean(axis=0))
+                auc.append([auroc(k[:, j], u[:, j]) for j in range(len(self.methods))])
+            for j, m in enumerate(self.methods):
+                for stat, v in (("caught", caught), ("auroc", auc)):
+                    val = float(np.mean([x[j] for x in v]))
+                    out[(f"GSE90496 hidden: {h}", "reference", m, stat)] = val
+                    per_type.setdefault((m, stat), []).append(val)
+        # unweighted mean over every hidden class and family, as quoted in the paper. A hidden family
+        # is resampled separately from its own classes, so this interval is slightly too narrow.
+        for (m, stat), v in per_type.items():
+            out[(f"GSE90496 hidden: {self.MEAN}", "reference", m, stat)] = float(np.mean(v))
+        return out
+
+
 # ---------------------------------------------------------------- bootstrap driver
 def bootstrap(stat_fn, n_boot: int, seed: int) -> tuple[dict, pd.DataFrame]:
     """stat_fn(rng_or_None, local_rng) -> {key: value}. Returns the estimate on the original data
@@ -236,9 +286,11 @@ def interval_rows(est: dict, reps: pd.DataFrame, n_tumors) -> list[dict]:
         n = n_tumors(key)
         if key[1].startswith("local") and key[3] == "false_alarm":  # see the module docstring
             lo, hi, how = np.nan, np.nan, "none"
-        if key[-1] in ("caught", "false_alarm") and lo == hi and lo in (0.0, 1.0) and n:
-            lo, hi = clopper_pearson(int(round(lo * n)), n)
-            how = "exact"
+        if how != "none" and key[-1] in ("caught", "false_alarm") and e in (0.0, 1.0) and n:
+            # a share at its limit: resampling tumors that all agree shows no spread, so the exact
+            # interval on the tumor count is used, widened by the bootstrap where replicates did vary
+            cl, ch = clopper_pearson(int(round(e * n)), n)
+            lo, hi, how = min(lo, cl), max(hi, ch), "exact"
         rows.append({"cohort": key[0], "threshold": key[1], "method": key[2], "statistic": key[3],
                      "estimate": e, "low": lo, "high": hi, "interval": how, "n_tumors": n_tumors(key)})
     return rows
@@ -278,12 +330,21 @@ def run(results: str | Path, n_boot: int = 1000, draws: int = 50, false_alarm: f
                               n_boot, seed)
 
     log("hidden-type benchmark ...")
-    hm = [CONF, DIST, COMB]
-    flags = hidden_flags(pd.read_csv(results / "infant_rf_cal_combined" / "predictions.csv"),
-                         pd.read_csv(results / "infant_rf_cal_combined" / "per_repeat.csv"), hm)
-    est_h, reps_h = bootstrap(lambda r, l: hidden_stats(flags, hm, r), n_boot, seed)
-
-    n_hidden = flags.groupby("holdout")["sample_id"].nunique()
+    full = results / "infant_known_scores"  # run that also saved the known tumors' scores
+    hidden_full = (full / "known_scores.csv.gz").exists()
+    if hidden_full:
+        per = pd.read_csv(full / "per_repeat.csv")
+        hm = [m for m in OPEN_METHODS if m in set(per["method"])]
+        hid = Hidden(pd.read_csv(full / "predictions.csv"), pd.read_csv(full / "known_scores.csv.gz"), hm,
+                     dict(zip(per["holdout"], per["kind"])))
+        est_h, reps_h = bootstrap(lambda r, l: hid.stats(r, false_alarm), n_boot, seed)
+        n_hidden = hid.n
+    else:
+        hm = [CONF, DIST, COMB]
+        flags = hidden_flags(pd.read_csv(results / "infant_rf_cal_combined" / "predictions.csv"),
+                             pd.read_csv(results / "infant_rf_cal_combined" / "per_repeat.csv"), hm)
+        est_h, reps_h = bootstrap(lambda r, l: hidden_stats(flags, hm, r), n_boot, seed)
+        n_hidden = flags.groupby("holdout")["sample_id"].nunique()
     def n_tumors(key):
         if key[0].startswith("GSE90496"):
             return int(n_hidden[key[0].split(": ", 1)[1]])
@@ -318,9 +379,23 @@ def run(results: str | Path, n_boot: int = 1000, draws: int = 50, false_alarm: f
              ("GSE109379 hidden classes", "local N=100", TWO, "caught"),
              ("GSE109379 hidden classes", "local N=100", COMB, "caught")),
         ]))
+    if hidden_full:
+        h = lambda name, m, s: (f"GSE90496 hidden: {name}", "reference", m, s)
+        diffs = pd.concat([diffs, pd.DataFrame(differences(reps_h, est_h, [
+            (f"GSE90496 {Hidden.MEAN}, caught: Mahalanobis - confidence",
+             h(Hidden.MEAN, DIST, "caught"), h(Hidden.MEAN, CONF, "caught")),
+            (f"GSE90496 {Hidden.MEAN}, caught: single combined - confidence",
+             h(Hidden.MEAN, COMB, "caught"), h(Hidden.MEAN, CONF, "caught")),
+            (f"GSE90496 {Hidden.MEAN}, AUROC: Mahalanobis - confidence",
+             h(Hidden.MEAN, DIST, "auroc"), h(Hidden.MEAN, CONF, "auroc")),
+            (f"GSE90496 {Hidden.MEAN}, AUROC: Mahalanobis - OpenMax",
+             h(Hidden.MEAN, DIST, "auroc"), h(Hidden.MEAN, "openmax", "auroc")),
+            ("GSE90496 hidden ATRT, TYR, caught: Mahalanobis - confidence",
+             h("ATRT, TYR", DIST, "caught"), h("ATRT, TYR", CONF, "caught")),
+        ]))], ignore_index=True)
     table.to_csv(out_dir / "intervals.csv", index=False)
     diffs.to_csv(out_dir / "differences.csv", index=False)
-    md = to_markdown(table, diffs, n_boot, draws, false_alarm)
+    md = to_markdown(table, diffs, n_boot, draws, false_alarm, hidden_full)
     (out_dir / "summary.md").write_text(md, encoding="utf-8")
     return table, diffs
 
@@ -334,13 +409,19 @@ def _fmt(r) -> str:
     return f"{r.estimate:.1%} ({r.low:.1%}-{r.high:.1%}){star}"
 
 
-def to_markdown(table: pd.DataFrame, diffs: pd.DataFrame, n_boot: int, draws: int, false_alarm: float) -> str:
+def to_markdown(table: pd.DataFrame, diffs: pd.DataFrame, n_boot: int, draws: int, false_alarm: float,
+                hidden_full: bool = False) -> str:
+    hidden_note = ("GSE90496 hidden-type intervals resample the hidden tumors and each repeat's held-out known "
+                   "tumors, so they include the threshold's uncertainty." if hidden_full else
+                   "GSE90496 hidden-type intervals resample hidden tumors only (thresholds not saved), so they are "
+                   "too narrow.")
     L = ["# 95% confidence intervals", "",
          f"Tumor-level bootstrap, {n_boot} replicates (local thresholds: {draws} calibration draws per replicate; "
          f"estimates use 200). Target false-alarm rate {false_alarm:.0%}. Estimate (2.5th-97.5th percentile). "
-         "* = exact Clopper-Pearson interval, used when every replicate gave 0% or 100%. "
+         "* = exact Clopper-Pearson interval, used when the estimate is 0% or 100% (widened by the bootstrap where "
+         "replicates varied). "
          "False alarms under local thresholds get no interval (set to target by construction; see the code). "
-         "GSE90496 hidden-type intervals resample hidden tumors only (thresholds not saved), so they are too narrow.",
+         + hidden_note,
          "", "| Cohort | Threshold | Method | Statistic | Estimate (95% CI) | Tumors |", "|---|---|---|---|---|---|"]
     for _, r in table.iterrows():
         L.append(f"| {r.cohort} | {r.threshold} | {NAMES.get(r.method, r.method)} | {r.statistic} | {_fmt(r)} | "

@@ -12,6 +12,8 @@ Outputs (in the run directory):
   config.json        settings used
   per_repeat.csv     one row per held-out unit x repeat x method
   predictions.csv    what each hidden tumor was called, with its scores
+  known_scores.csv.gz  the scores of the held-out KNOWN tumors of every fold (these set the
+                     threshold, so confidence intervals need them)
   summary.csv        mean and sd over repeats
   summary.md         readable table
 """
@@ -238,7 +240,16 @@ def run_one(X, meta, holdout: Holdout, cfg: BenchConfig, repeat: int):
             **{f"score_{m}": s[1] for m, s in scores.items()},
         }
     )
-    return rows, preds
+    known = pd.DataFrame(
+        {
+            "holdout": holdout.name,
+            "repeat": repeat,
+            "sample_id": meta["sample_id"].to_numpy()[te],
+            "true_label": labels[te],
+            **{f"score_{m}": s[0] for m, s in scores.items()},
+        }
+    )
+    return rows, preds, known
 
 
 def summarize(per_repeat: pd.DataFrame, preds: pd.DataFrame) -> pd.DataFrame:
@@ -310,7 +321,7 @@ def run_benchmark(X, meta, holdouts: list[Holdout], cfg: BenchConfig, out_dir: s
     cfg.holdouts = [{"name": h.name, "kind": h.kind} for h in holdouts]
     (out_dir / "config.json").write_text(json.dumps(asdict(cfg), indent=2))
 
-    all_rows, all_preds = [], []
+    all_rows, all_preds, all_known = [], [], []
     t0 = time.time()
     total = len(holdouts) * cfg.repeats
     step = 0
@@ -318,9 +329,10 @@ def run_benchmark(X, meta, holdouts: list[Holdout], cfg: BenchConfig, out_dir: s
         for r in range(cfg.repeats):
             step += 1
             t = time.time()
-            rows, preds = run_one(X, meta, h, cfg, r)
+            rows, preds, known = run_one(X, meta, h, cfg, r)
             all_rows += rows
             all_preds.append(preds)
+            all_known.append(known)
             best = max(rows, key=lambda d: d["auroc"])
             log(
                 f"  [{step}/{total}] {h.name!r} ({h.kind}) repeat {r}: n_unknown={rows[0]['n_unknown']}, "
@@ -334,6 +346,7 @@ def run_benchmark(X, meta, holdouts: list[Holdout], cfg: BenchConfig, out_dir: s
     preds = pd.concat(all_preds, ignore_index=True)
     summary = summarize(per_repeat, preds)
     preds.to_csv(out_dir / "predictions.csv", index=False)
+    pd.concat(all_known, ignore_index=True).to_csv(out_dir / "known_scores.csv.gz", index=False)
     summary.to_csv(out_dir / "summary.csv", index=False)
     (out_dir / "summary.md").write_text(to_markdown(summary, cfg, names), encoding="utf-8")
     log(f"  done in {time.time() - t0:.0f}s -> {out_dir}")
