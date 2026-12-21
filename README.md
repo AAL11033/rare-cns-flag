@@ -9,7 +9,7 @@ does it say "I don't recognise this", or does it confidently give the wrong answ
 
 This repo benchmarks that on the open Heidelberg CNS tumor DNA-methylation reference cohort
 (GEO [GSE90496](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE90496), Capper et al.,
-*Nature* 2018: 2,801 tumors, 91 methylation classes). Each rare infant/pediatric tumor type
+*Nature* 2018: 2,801 samples in 91 methylation classes, of which 2,682 are tumors and 119 control tissues). Each rare infant/pediatric tumor type
 is hidden from training in turn; we then measure how well different "unknown" scores
 separate the hidden tumors from known ones.
 
@@ -157,11 +157,11 @@ See [RESULTS.md](RESULTS.md). In short:
 - **Checks:** the results pass a negative control and a leakage check; `scripts/null_control.py` reproduces the negative control.
 - **Combined flag:** `--combine` adds a confidence-or-distance flag. It fixes the one far unknown that distance partly missed (CIC sarcoma, 85% → 100%) but loses a few points elsewhere. The net gain is about one point, within noise.
 
-- **Open-world test on public cohorts (no tumor hidden on purpose):** a new CNS type sitting next to a known one (EP300::BCOR tumors, which the classifier calls "HGNET, BCOR") is flagged 20/20 by Mahalanobis distance and 17/20 by confidence; after local recalibration, 79% vs 49%. Tumor types far from everything are caught by plain confidence: a newly described pineal tumor (PINNED, 26–27 of 27) and 250 non-CNS tumors in St. Jude's cohort (100%). One cohort (GSE296487) was excluded because GEO's processed matrix does not match its labels.
+- **Open-world test on public cohorts (no tumor hidden on purpose):** a new CNS type sitting next to a known one (EP300::BCOR tumors, which the classifier calls "HGNET, BCOR") is flagged 20/20 by Mahalanobis distance and 17/20 by confidence; after local recalibration, 79% vs 49%. Tumor types far from everything are caught by plain confidence: a newly described pineal tumor (PINNED, 26–27 of 27) and 250 non-CNS tumors in St. Jude's cohort (100%). A fourth cohort (GSE296487, Boldrini, Brazil) was added on 21 Dec 2026, after GEO corrected its sample titles: its labels are another classifier's calls, 24% of its known-class samples are flagged by confidence at the reference threshold (12% where the two classifiers agree), and 12 new-type tumors are too few to rank the rules. See RESULTS.md.
 - **Two-threshold flag:** flag a tumor if confidence is low *or* distance is high, each with its own per-site threshold. With 100 local known tumors it catches 78% of hidden rare classes (GSE109379), 100% of St. Jude's non-CNS tumors and 96% of PINNED, at 6.4–6.6% false alarms (target 5%). No single score manages all three.
-- **Published methods compared (`--baselines`):** St. Jude's 1D-SSA catches far unknowns (non-CNS tumors, AUROC 0.958, as in their paper) but misses near-neighbour CNS types (EP300::BCOR: AUROC 0.611; 3% caught at a local threshold, vs 80% for Mahalanobis). OpenMax is weakest everywhere, both with the original defaults and with the settings in SNUH's public code (alpha 3, and a line-by-line port of their function). These are reimplementations on a small network, not the authors' full systems; SNUH's released model was not run.
+- **Published methods compared (`--baselines`):** St. Jude's 1D-SSA catches far unknowns (non-CNS tumors, AUROC 0.958, as in their paper) but misses near-neighbour CNS types (EP300::BCOR: AUROC 0.611; 3% caught at a local threshold, vs 80% for Mahalanobis). OpenMax is the weakest or, on EP300::BCOR, second weakest; the settings in SNUH's public code (alpha 3, and a line-by-line port of their function) lower its AUROC further. These are reimplementations on a small network, not the authors' full systems; SNUH's released model was not run.
 - **New types from a few examples (`new-types`):** 2 examples are enough to name 97–100% of the remaining PINNED tumors; EP300::BCOR needs about 5 (81–96%). Retraining the classifier with so few examples makes the new class the top label for up to 130 of 270 other unknown tumors (at very low probability, so a confidence cut-off still reports them as unknown), and in this setup never reaches a confident probability; a simple nearest-match suggestion mislabels no known tumor. Clustering the flagged tumors without labels groups PINNED into one pure cluster across three array types, but cannot by itself tell a new type from an unusual known one.
-- **External validation (GSE109379):** the near-unknown pattern replicates. Pooled over 31 external rare tumors, distance catches 95% versus 76% for confidence. Thresholds drift, though: 5% false alarms on the reference become 10–16% on the external cohort.
+- **External validation (GSE109379):** the near-unknown pattern replicates. Pooled over 31 external rare tumors, distance catches 95% versus 76% for confidence. Thresholds drift, though: 5% false alarms on the reference become 10–16% on the external cohort. `python scripts/validation_checks.py` checks that this is not caused by external tumors that closely resemble a reference tumor.
 
 ### External validation commands
 
@@ -176,11 +176,14 @@ python -m rareflag validate --pool data/processed/pool_shared.npz --model rf_cal
 ### Open-world test commands
 
 ```powershell
-python -m rareflag download --open pinned bcor stjude      # ~3.5 GB in total
+python -m rareflag download --open pinned bcor stjude      # ~3.5 GB in total; add boldrini for the fourth cohort
 python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine
 python -m rareflag two-threshold --run results/opentest_rf_cal       # also works on a validate folder
 python -m rareflag open-test --cohort pinned --cohort bcor --cohort stjude --model rf_cal --combine --baselines   # + 1D-SSA, OpenMax
 python -m rareflag new-types --out results/newtypes      # few-examples study + clustering of flagged tumors (~70 min)
+python -m rareflag open-test --cohort boldrini --model rf_cal --combine --baselines --out results/opentest_boldrini   # fourth cohort
+python -m rareflag two-threshold --run results/opentest_boldrini
+python scripts/boldrini_checks.py --labels data/open    # label check and the per-tumor figures for that cohort
 python -m rareflag intervals --results results          # 95% confidence intervals from the saved runs above (~20 min)
 ```
 

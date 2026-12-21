@@ -324,6 +324,15 @@ def run(results: str | Path, n_boot: int = 1000, draws: int = 50, false_alarm: f
     n_cal = {"bcor": 20, "stjude": 100, "pinned": 100}
     est_o, reps_o = bootstrap(lambda r, l: ow.stats(r, 200 if r is None else draws, false_alarm, n_cal, l), n_boot, seed)
 
+    # The Brazilian cohort was scored in its own run (added after GEO corrected its sample titles).
+    extra = results / "opentest_boldrini" / "scores.csv.gz"
+    ow_b, est_b, reps_b = None, {}, None
+    if extra.exists():
+        log("open-world cohort added later (boldrini) ...")
+        ow_b = OpenWorld(pd.read_csv(extra, keep_default_na=False, na_values=[""]), OPEN_METHODS)
+        est_b, reps_b = bootstrap(lambda r, l: ow_b.stats(r, 200 if r is None else draws, false_alarm,
+                                                          {"boldrini": 100}, l), n_boot, seed)
+
     log("external validation ...")
     va = Validation(pd.read_csv(results / "validation_baselines" / "scores.csv.gz"), OPEN_METHODS)
     est_v, reps_v = bootstrap(lambda r, l: va.stats(r, 200 if r is None else draws, false_alarm, [50, 100], l),
@@ -352,9 +361,11 @@ def run(results: str | Path, n_boot: int = 1000, draws: int = 50, false_alarm: f
             return va.n_unknown_tumors if key[3] == "caught" else 0
         if key[1].startswith("local") and key[3] == "false_alarm":
             return 0
-        return ow.n_tumors(key[0], key[3])
+        return (ow_b if key[0] == "boldrini" else ow).n_tumors(key[0], key[3])
 
-    table = pd.DataFrame(interval_rows(est_o, reps_o, n_tumors) + interval_rows(est_v, reps_v, n_tumors)
+    table = pd.DataFrame(interval_rows(est_o, reps_o, n_tumors)
+                         + (interval_rows(est_b, reps_b, n_tumors) if ow_b is not None else [])
+                         + interval_rows(est_v, reps_v, n_tumors)
                          + interval_rows(est_h, reps_h, n_tumors))
     ext = lambda c, t, m, s: (c, t, m, s)
     diffs = pd.DataFrame(
@@ -392,6 +403,16 @@ def run(results: str | Path, n_boot: int = 1000, draws: int = 50, false_alarm: f
              h(Hidden.MEAN, DIST, "auroc"), h(Hidden.MEAN, "openmax", "auroc")),
             ("GSE90496 hidden ATRT, TYR, caught: Mahalanobis - confidence",
              h("ATRT, TYR", DIST, "caught"), h("ATRT, TYR", CONF, "caught")),
+        ]))], ignore_index=True)
+    if ow_b is not None:
+        b = lambda t, m, s: ("boldrini", t, m, s)
+        diffs = pd.concat([diffs, pd.DataFrame(differences(reps_b, est_b, [
+            ("Boldrini new types caught, local N=100: two thresholds - single combined",
+             b("local N=100", TWO, "caught"), b("local N=100", COMB, "caught")),
+            ("Boldrini new types caught, local N=100: two thresholds - confidence",
+             b("local N=100", TWO, "caught"), b("local N=100", CONF, "caught")),
+            ("Boldrini false alarms, reference threshold: confidence - Mahalanobis",
+             b("reference", CONF, "false_alarm"), b("reference", DIST, "false_alarm")),
         ]))], ignore_index=True)
     table.to_csv(out_dir / "intervals.csv", index=False)
     diffs.to_csv(out_dir / "differences.csv", index=False)

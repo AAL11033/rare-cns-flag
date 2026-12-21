@@ -101,6 +101,43 @@ Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws p
 | stjude | local N=100 | Network confidence | caught | 93.0% (89.7%-95.6%) | 250 |
 | stjude | local N=100 | Two thresholds | false_alarm | 6.6% (no interval) |  |
 | stjude | local N=100 | Two thresholds | caught | 99.9% (99.5%-100.0%) | 250 |
+| boldrini | reference | Confidence | caught | 91.7% (74.9%-100.0%) | 12 |
+| boldrini | reference | Confidence | false_alarm | 23.6% (17.4%-29.7%) | 167 |
+| boldrini | reference | Confidence | auroc | 0.931 (0.870-0.976) | 12 |
+| boldrini | reference | Mahalanobis | caught | 66.7% (41.7%-91.7%) | 12 |
+| boldrini | reference | Mahalanobis | false_alarm | 11.2% (6.8%-16.4%) | 167 |
+| boldrini | reference | Mahalanobis | auroc | 0.857 (0.739-0.952) | 12 |
+| boldrini | reference | Single combined | caught | 94.4% (75.0%-100.0%) | 12 |
+| boldrini | reference | Single combined | false_alarm | 21.2% (14.0%-27.5%) | 167 |
+| boldrini | reference | Single combined | auroc | 0.941 (0.885-0.982) | 12 |
+| boldrini | reference | 1D-SSA | caught | 61.1% (36.1%-86.1%) | 12 |
+| boldrini | reference | 1D-SSA | false_alarm | 14.2% (8.8%-20.2%) | 167 |
+| boldrini | reference | 1D-SSA | auroc | 0.860 (0.776-0.929) | 12 |
+| boldrini | reference | OpenMax | caught | 11.1% (0.0%-30.6%) | 12 |
+| boldrini | reference | OpenMax | false_alarm | 4.2% (2.0%-7.2%) | 167 |
+| boldrini | reference | OpenMax | auroc | 0.776 (0.692-0.853) | 12 |
+| boldrini | reference | Mahalanobis (network) | caught | 72.2% (47.2%-97.2%) | 12 |
+| boldrini | reference | Mahalanobis (network) | false_alarm | 16.0% (11.0%-22.2%) | 167 |
+| boldrini | reference | Mahalanobis (network) | auroc | 0.910 (0.838-0.968) | 12 |
+| boldrini | reference | Network confidence | caught | 75.0% (52.8%-91.7%) | 12 |
+| boldrini | reference | Network confidence | false_alarm | 15.0% (10.8%-21.4%) | 167 |
+| boldrini | reference | Network confidence | auroc | 0.890 (0.818-0.948) | 12 |
+| boldrini | local N=100 | Confidence | false_alarm | 6.2% (no interval) |  |
+| boldrini | local N=100 | Confidence | caught | 64.5% (30.3%-90.4%) | 12 |
+| boldrini | local N=100 | Mahalanobis | false_alarm | 5.9% (no interval) |  |
+| boldrini | local N=100 | Mahalanobis | caught | 58.8% (33.3%-83.3%) | 12 |
+| boldrini | local N=100 | Single combined | false_alarm | 5.9% (no interval) |  |
+| boldrini | local N=100 | Single combined | caught | 59.9% (34.1%-87.8%) | 12 |
+| boldrini | local N=100 | 1D-SSA | false_alarm | 6.1% (no interval) |  |
+| boldrini | local N=100 | 1D-SSA | caught | 37.2% (12.9%-62.4%) | 12 |
+| boldrini | local N=100 | OpenMax | false_alarm | 6.2% (no interval) |  |
+| boldrini | local N=100 | OpenMax | caught | 13.2% (1.0%-33.3%) | 12 |
+| boldrini | local N=100 | Mahalanobis (network) | false_alarm | 5.9% (no interval) |  |
+| boldrini | local N=100 | Mahalanobis (network) | caught | 60.9% (33.2%-84.4%) | 12 |
+| boldrini | local N=100 | Network confidence | false_alarm | 6.2% (no interval) |  |
+| boldrini | local N=100 | Network confidence | caught | 41.9% (18.1%-66.7%) | 12 |
+| boldrini | local N=100 | Two thresholds | false_alarm | 7.1% (no interval) |  |
+| boldrini | local N=100 | Two thresholds | caught | 79.5% (52.4%-98.1%) | 12 |
 | GSE109379 hidden classes | reference | Confidence | false_alarm | 16.2% (13.7%-18.4%) |  |
 | GSE109379 hidden classes | reference | Confidence | caught | 76.3% (60.2%-89.3%) | 31 |
 | GSE109379 hidden classes | reference | Mahalanobis | false_alarm | 10.2% (8.3%-12.4%) |  |
@@ -333,3 +370,6 @@ Tumor-level bootstrap, 1000 replicates (local thresholds: 50 calibration draws p
 | GSE90496 mean of hidden types, AUROC: Mahalanobis - confidence | +0.040 (+0.035 to +0.045) | 100.0% |
 | GSE90496 mean of hidden types, AUROC: Mahalanobis - OpenMax | +0.130 (+0.122 to +0.139) | 100.0% |
 | GSE90496 hidden ATRT, TYR, caught: Mahalanobis - confidence | +93.7 pts (+83.8 pts to +99.1 pts) | 100.0% |
+| Boldrini new types caught, local N=100: two thresholds - single combined | +19.6 pts (-1.4 pts to +43.2 pts) | 96.1% |
+| Boldrini new types caught, local N=100: two thresholds - confidence | +15.0 pts (-10.3 pts to +45.3 pts) | 86.5% |
+| Boldrini false alarms, reference threshold: confidence - Mahalanobis | +12.4 pts (+4.8 pts to +20.2 pts) | 99.7% |
