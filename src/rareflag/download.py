@@ -28,7 +28,7 @@ FILES = {
 ANNOTATION_URL = (
     "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GPL13534&targ=self&form=text&view=data"
 )
-USER_AGENT = "rareflag/0.5 (research benchmark)"
+USER_AGENT = "rareflag/0.6 (research benchmark)"
 
 
 def _fmt_bytes(n: float) -> str:
