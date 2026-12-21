@@ -455,7 +455,7 @@ def main(argv=None):
     sp = sub.add_parser("open-test", help="train on all of GSE90496, score public cohorts with new tumor types")
     sp.add_argument("--pool")
     sp.add_argument("--cohort", action="append", choices=["pinned", "bcor", "boldrini", "stjude"],
-                    help="boldrini: processed GEO matrix does not match its labels; see opentest.py")
+                    help="boldrini needs the series matrix as corrected on GEO on 18 Dec 2026; see opentest.py")
     sp.add_argument("--n-cal", type=int, nargs="+", default=[20, 50, 100])
     sp.add_argument("--draws", type=int, default=200)
     sp.add_argument("--out")

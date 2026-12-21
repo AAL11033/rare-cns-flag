@@ -258,9 +258,55 @@ lab's processing changes.
 4. **The combined flag catches everything at the reference threshold, but needs local recalibration.** Its false alarms are 10% at St. Jude and 20% in the small BCOR cohort. Re-setting the threshold from 100 local tumors brings St. Jude to 5.9%, but lowers its non-CNS catch to 80%, where confidence alone keeps 100%. Recalibrating each part of the combined flag separately is the obvious next fix.
 5. **Relation to prior work.** The St. Jude preprint (arXiv 2610.36344) frames unknowns as other tissues (sarcoma vs brain). On St. Jude's own cohort that case is easy even for plain confidence. The case where a distance score earns its place is a new CNS type sitting close to a known one.
 
-### Cohort excluded: Boldrini, Brazil (GSE296487)
+### Fourth cohort: Boldrini, Brazil (GSE296487), added 21 Dec 2026
 
-GEO's processed matrix for this cohort cannot be matched to its labels. Each sample looks like a real CNS tumor (median correlation 0.86 with its nearest reference tumor). But a tumor's nearest neighbour in the cohort has the same tumor family only 12.1% of the time, no better than shuffled labels (12.3%). Ordering columns by array barcode, by GSM id or in reverse does not help, and the classifier's calls bear no relation to the published classes. The raw IDAT files on GEO are linked to the labels by GSM id, so reprocessing them should fix this. That is worth raising with the authors. The loader remains (`--cohort boldrini`), with a warning.
+**History.** This cohort was first excluded. With the sample titles GEO first published, a tumor's nearest neighbour in the cohort had the same tumor family 9.9% of the time, no better than shuffled labels (11.6%), although every sample looked like a real CNS tumor. I reported this to the depositors. They confirmed that the titles were paired with the wrong cases, and GEO corrected them on 18 Dec 2026. The data matrix did not change. With the corrected titles the same check gives 77.5% (60.4% for the exact class), and the classifier's own call matches the expected 2018 class for 137 of 151 tumors that have a clear one (91%). The loader refuses a series matrix from before the correction.
+
+**Setup.** `python -m rareflag open-test --cohort boldrini --model rf_cal --combine --baselines --out results/opentest_boldrini` (3 repeats; 37,126 pool probes; EPIC arrays). The titles carry Heidelberg v12 class codes. 167 samples are of types in the 2018 reference (157 tumors and 10 control-tissue samples), 12 are of types that are not, and 3 were skipped because their class has no clear 2018 counterpart (2 HGG_E, 1 GNT_A). No sample is a near-duplicate of a reference tumor. Every decision is in `results/opentest_boldrini/labels.csv`.
+
+**Results** (means over repeats; 5% false-alarm target):
+
+| Score | False alarms, reference threshold | New types caught, reference threshold | AUROC | False alarms, local N = 100 | New types caught, local N = 100 |
+|---|---|---|---|---|---|
+| Confidence | 24% | 92% | 0.931 | 5.9% | 64% |
+| Mahalanobis | 11% | 67% | 0.857 | 5.8% | 59% |
+| Combined (confidence + Mahalanobis) | 21% | 94% | 0.941 | 5.8% | 60% |
+| 1D-SSA | 14% | 61% | 0.860 | 6.0% | 37% |
+| OpenMax (defaults) | 4% | 11% | 0.776 | 5.9% | 13% |
+| OpenMax (SNUH settings, alpha 3) | 4% | 11% | 0.702 | 5.8% | 10% |
+| OpenMax (port of SNUH code) | 4% | 11% | 0.725 | 6.1% | 16% |
+
+The 12 new-type tumors, share of repeats flagged at the reference threshold:
+
+| New type | n | What the classifier calls it | Confidence | Mahalanobis | Combined |
+|---|---|---|---|---|---|
+| Germ cell tumor | 5 | PLEX, PED A (2 of 5) | 100% | 60% | 100% |
+| Diffuse midline glioma, EGFR-altered | 1 | DMG, K27 | 100% | 100% | 100% |
+| Pineoblastoma, FOXR2 | 1 | PIN T, PB B | 33% | 100% | 100% |
+| Embryonal tumor, PLAG-family | 1 | GBM, MYCN | 100% | 100% | 100% |
+| DGONC | 1 | CNS NB, FOXR2 | 100% | 100% | 100% |
+| Neuroepithelial tumor, PLAGL1 fusion | 1 | SUBEPN, SPINE | 100% | 100% | 100% |
+| Malignant peripheral nerve sheath tumor | 1 | LGG, DIG/DIA | 100% | 0% | 100% |
+| Langerhans cell histiocytosis | 1 | CONTR, INFLAM | 67% | 0% | 33% |
+
+**Does the class mapping drive the false alarms?** Only a little. Leaving out the 10 control-tissue samples, and then also 6 tumors whose newer subclass has an uncertain 2018 counterpart (pineoblastoma groups 1A and 2, PA_INF_FGFR, EPN_SPINE_SE_A, MET_MEL):
+
+| Known-type set | Confidence | Mahalanobis | Combined | Combined, local N = 100 | New types caught, combined, local N = 100 |
+|---|---|---|---|---|---|
+| As run (167) | 24% | 11% | 21% | 5.8% | 60% |
+| Without control tissue (157) | 21% | 12% | 20% | 6.2% | 60% |
+| Also without uncertain subclasses (151) | 20% | 11% | 18% | 5.7% | 60% |
+
+**What this shows.**
+1. **Thresholds do not transfer, again.** A 5% target becomes 24% false alarms for confidence, as in the BCOR cohort. Re-setting the threshold from 100 local tumors brings every score back to about 6%.
+2. **The local threshold costs catches here.** The combined flag falls from 94% to 60% of the new types. This is weaker than on the other cohorts.
+3. **The two scores cover each other's misses.** Confidence mostly misses the FOXR2 pineoblastoma, which sits next to a known pineal class; distance catches it. Distance misses the nerve sheath tumor; confidence catches it.
+4. **OpenMax is the weakest again**, with every setting.
+5. **Low-grade tumors and control tissue cause most false alarms** (gangliogliomas, desmoplastic infantile tumors, cortical pilocytic astrocytomas). All 3 samples of normal cortex were called ganglioglioma, and the cerebellum sample was called SHH medulloblastoma without being flagged. Low tumor content is a likely reason; this was not tested.
+
+**Limits.** Twelve new-type tumors, one per type except the germ cell tumors, are examples and not statistics. The mapping from v12 codes to 2018 classes is mine. The Langerhans cell histiocytosis was called inflammatory control tissue, which is arguably a reasonable call for an inflammatory lesion.
+
+**Acknowledgement.** Felipe Silva, Mayara Ferreira Euzébio and Mariana Maschietto (Research Center, Boldrini Children's Center, Campinas, São Paulo, Brazil) generated this dataset, confirmed the labelling problem and had it corrected on GEO.
 
 ### Checks
 

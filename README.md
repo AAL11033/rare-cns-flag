@@ -189,7 +189,7 @@ GEO's processed GSE109379 file has only 42,383 probes, so the reference pool mus
 ## Next steps
 
 1. Done: per-site recalibration (`recalibrate`). With 50–100 local known tumors, false alarms fall back to 6–7% (target 5%); the honest external catch rate is then about 80% at 5% or 93% at 10% false alarms. See RESULTS.md.
-2. Done: open-world test on public cohorts with new tumor types (`open-test`). Done: separate per-site thresholds for confidence and distance (`two-threshold`). Next: confirm on new data whether the split or matched budget is the better default, and reprocess the Boldrini cohort (GSE296487) from its raw IDAT files.
+2. Done: open-world test on public cohorts with new tumor types (`open-test`). Done: separate per-site thresholds for confidence and distance (`two-threshold`). Done: a fourth cohort, Boldrini (GSE296487), added once GEO corrected its sample titles (18 Dec 2026); thresholds again fail to transfer (24% false alarms for confidence, about 6% after local recalibration). Next: confirm on new data whether the split or matched budget is the better default.
 3. Try stronger unknown detectors, such as class-conditional kNN, ensembles, or training with an explicit "other" class built from unrelated tumors.
 4. MRI: the 2D proof of concept worked for visually distinct tumor types; the 3D test on similar-looking intra-axial tumors did not beat the new-hospital control (see RESULTS_MRI.md). The next real test needs infant posterior-fossa MRI from one institution.
 
@@ -255,7 +255,12 @@ system tumours. *Nature* 555, 469-474 (2018). GEO: GSE90496 and GSE109379.
 
 Open-world test cohorts, from NCBI GEO: GSE338335 (PINNED pineal tumors), GSE211156 (BCOR-altered
 CNS tumors), GSE276299 (St. Jude classifier validation set) and GSE296487 (Boldrini pediatric cohort;
-loader only, see RESULTS.md). Please cite the original publications listed on each GEO page.
+use the series matrix as corrected on GEO on 18 Dec 2026, see RESULTS.md). Please cite the original
+publications listed on each GEO page.
+
+Thanks to Felipe Silva, Mayara Ferreira Euzébio and Mariana Maschietto (Research Center, Boldrini
+Children's Center, Campinas, São Paulo, Brazil), who generated GSE296487, confirmed a labelling problem
+I reported and had it corrected on GEO.
 
 MRI: the Figshare brain tumor dataset (Cheng et al., figshare 1512427), and the TCIA collections
 [BraTS-PEDs](https://www.cancerimagingarchive.net/collection/brats-peds/),
