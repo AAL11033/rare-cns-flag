@@ -8,8 +8,8 @@ The false-alarm budget (e.g. 5%) is shared between the two parts:
   split    each part gets half (2.5% each). The union's false alarms are at most the sum,
            and lower when the two parts flag the same tumors.
   matched  both parts get the same level a, raised from half the budget until the union
-           flags the full budget of the calibration tumors. Uses the whole budget; with few
-           calibration tumors it is noisier.
+           would flag more than the full budget of the calibration tumors. With few
+           calibration tumors it often cannot be raised at all, and then equals split.
 Thresholds come either from the reference cohort ("reference": no local data) or from N
 known tumors run at the new site ("local"), as in rareflag.recalibrate. Single-score local
 rules are computed on the same calibration draws for comparison.

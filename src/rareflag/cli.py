@@ -118,7 +118,7 @@ def cmd_open_test(a):
 
     p = _paths(Path(a.data_dir))
     Xr, mr, pr = load_dataset(a.pool or p["pool"], p["samples"])
-    cohorts = load_cohorts(Path(a.data_dir) / "open", pr, a.cohort)
+    cohorts = load_cohorts(Path(a.data_dir) / "open", pr, a.cohort or ["pinned", "bcor", "stjude"])
     Xr, pr, cohorts = align_probes(Xr, pr, cohorts)
     out = Path(a.out) if a.out else Path("results") / time.strftime("opentest_%Y%m%d_%H%M%S")
     run(Xr, mr, pr, cohorts, _bench_config(a), out, n_cal=a.n_cal, draws=a.draws)
@@ -137,9 +137,13 @@ def _open_data(a):
     Xr, mr, pr = load_dataset(a.pool or p["pool"], p["samples"])
     names = sorted(a.cohort)
     cache = Path(a.data_dir) / "processed" / f"open_{'_'.join(names)}.npz"
-    if cache.exists():
-        z = np.load(cache, allow_pickle=False)
-        keep = np.isin(pr, z["probes"])
+    z = np.load(cache, allow_pickle=False) if cache.exists() else None
+    keep = np.isin(pr, z["probes"]) if z is not None else None
+    if z is not None and not np.array_equal(pr[keep], z["probes"]):  # cached for another pool: columns would not line up
+        print(f"  {cache.name} was made with a different probe pool; rebuilding it")
+        z.close()
+        z = None
+    if z is not None:
         cohorts = {n: (z[f"X_{n}"], pd.read_csv(cache.with_name(cache.stem + f"_{n}.csv"))) for n in names}
         print(f"  cached cohorts {', '.join(names)}: {keep.sum():,} probes")
         return Xr[:, keep], mr, pr[keep], cohorts
@@ -434,7 +438,7 @@ def main(argv=None):
     sp.add_argument("--skip-beta", action="store_true", help="only the small files (labels, names, probe annotation)")
     sp.add_argument("--validation", action="store_true", help="download the external cohort GSE109379 (~373 MB)")
     sp.add_argument("--open", nargs="+", choices=["pinned", "bcor", "stjude", "boldrini"],
-                    help="download public cohorts for open-test (pinned ~190 MB, bcor ~430 MB, stjude ~2.9 GB)")
+                    help="download public cohorts for open-test (pinned ~190 MB, bcor ~430 MB, stjude ~2.9 GB, boldrini ~1.8 GB)")
     sp.set_defaults(func=cmd_download)
 
     sp = sub.add_parser("prepare-validation", help="labels + reference-pool probes for GSE109379")
@@ -455,7 +459,7 @@ def main(argv=None):
     sp = sub.add_parser("open-test", help="train on all of GSE90496, score public cohorts with new tumor types")
     sp.add_argument("--pool")
     sp.add_argument("--cohort", action="append", choices=["pinned", "bcor", "boldrini", "stjude"],
-                    help="boldrini needs the series matrix as corrected on GEO on 18 Dec 2026; see opentest.py")
+                    help="repeatable; default pinned, bcor and stjude. boldrini needs the series matrix as corrected on GEO on 18 Dec 2026; see opentest.py")
     sp.add_argument("--n-cal", type=int, nargs="+", default=[20, 50, 100])
     sp.add_argument("--draws", type=int, default=200)
     sp.add_argument("--out")

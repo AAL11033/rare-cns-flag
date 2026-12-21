@@ -15,6 +15,7 @@ import csv
 import gzip
 import sys
 import time
+import urllib.error
 import urllib.request
 from pathlib import Path
 
@@ -39,7 +40,8 @@ def _fmt_bytes(n: float) -> str:
 
 
 def fetch(url: str, dest: Path, chunk: int = 1 << 20) -> Path:
-    """Download url to dest, resuming from dest.part if present."""
+    """Download url to dest, resuming from dest.part if present. A download that ends early raises
+    and keeps the .part file, so running the command again picks up where it stopped."""
     dest.parent.mkdir(parents=True, exist_ok=True)
     if dest.exists():
         print(f"  already have {dest.name}")
@@ -49,7 +51,15 @@ def fetch(url: str, dest: Path, chunk: int = 1 << 20) -> Path:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
     if have:
         req.add_header("Range", f"bytes={have}-")
-    with urllib.request.urlopen(req, timeout=60) as resp:
+    try:
+        resp = urllib.request.urlopen(req, timeout=60)
+    except urllib.error.HTTPError as e:
+        if not (have and e.code == 416):
+            raise
+        # nothing left after `have` bytes: the .part is complete or stale, so fetch it afresh to be sure
+        part.unlink()
+        return fetch(url, dest, chunk)
+    with resp:
         if have and resp.status != 206:  # server ignored Range: start over
             have = 0
         total = resp.headers.get("Content-Length")
@@ -71,6 +81,8 @@ def fetch(url: str, dest: Path, chunk: int = 1 << 20) -> Path:
                     sys.stdout.flush()
                     last = now
     sys.stdout.write("\n")
+    if total is not None and done != total:  # read() returns b"" when the connection drops, without an error
+        raise OSError(f"{dest.name}: connection closed after {done:,} of {total:,} bytes; run the command again to resume")
     part.replace(dest)
     return dest
 

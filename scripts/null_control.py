@@ -21,7 +21,7 @@ class RandomHalf:
 rows = []
 for cls in ["MB, G4", "GBM, RTK II", "MNG", "LGG, PA PF", "EPN, PF A", "MB, SHH INF"]:
     for r in range(2):
-        rr, _ = run_one(X, meta, RandomHalf(cls, r), BenchConfig(repeats=1), r)
+        rr, *_ = run_one(X, meta, RandomHalf(cls, r), BenchConfig(repeats=1), r)
         rows += rr
 df = pd.DataFrame(rows)
 print(df.groupby(["holdout", "method"])["auroc"].mean().unstack().round(3).to_string())

@@ -22,6 +22,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .metadata import clean_label
+
 
 def load_exclusions(annotation_csv: str | Path | None, extra_file: str | Path | None = None) -> set[str]:
     """Probes to drop: X/Y chromosomes and SNP within 10 bp, plus an optional plain-text list."""
@@ -205,6 +207,9 @@ def load_dataset(pool_path: str | Path, samples_csv: str | Path):
     with np.load(pool_path, allow_pickle=False) as z:
         X, sample_ids, probes = z["X"], z["sample_ids"], z["probes"]
     meta = pd.read_csv(samples_csv)
+    for c in ("label", "family"):  # label files written before the spacing fix
+        if c in meta:
+            meta[c] = clean_label(meta[c])
     pos = {s: i for i, s in enumerate(sample_ids)}
     meta = meta[meta["sample_id"].isin(pos)].reset_index(drop=True)
     missing = len(sample_ids) - len(meta)

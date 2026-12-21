@@ -63,7 +63,7 @@ def _external(prepared: dict) -> tuple[np.ndarray, pd.DataFrame]:
         keep = (lab["status"] != SKIP).to_numpy()
         Xs.append(X[keep])
         plat = lab["platform"] if "platform" in lab else pd.Series(np.nan, index=lab.index)
-        labs.append(lab[keep].assign(cohort=name, platform=plat[keep].fillna("unknown").astype(str)))
+        labs.append(lab[keep].assign(cohort=name, platform=plat[keep].astype(object).fillna("unknown").astype(str)))
     return np.vstack(Xs), pd.concat(labs, ignore_index=True)
 
 

@@ -17,6 +17,14 @@ import pandas as pd
 _SAMPLE_NO = re.compile(r"sample\s+(\d+)", re.IGNORECASE)
 
 
+def clean_label(s: pd.Series) -> pd.Series:
+    """Collapse repeated spaces. GSE90496 writes "PIN T,  PB B" where GSE109379 writes "PIN T, PB B";
+    left as they are, the two never match and the external tumor is silently dropped."""
+    if not pd.api.types.is_string_dtype(s) and s.dtype != object:  # numeric codes or an all-empty column
+        return s
+    return s.str.replace(r"\s+", " ", regex=True).str.strip()
+
+
 def _open_text(path: str | Path):
     path = str(path)
     if path.endswith(".gz"):
@@ -79,6 +87,7 @@ def parse_series_matrix(path: str | Path) -> pd.DataFrame:
         raise ValueError("Duplicate sample numbers in series matrix titles")
 
     df = df.rename(columns={"methylation_class": "label"})
+    df["label"] = clean_label(df["label"])
     df["sample_no"] = df["sample_no"].astype(int)
     df["sample_id"] = "SAMPLE " + df["sample_no"].astype(str)
     df["family"] = df["label"].str.split(",").str[0].str.strip()
@@ -97,5 +106,5 @@ def read_class_descriptions(path: str | Path) -> dict[str, str]:
     out = {}
     for a, n in zip(df[abbr], df[name]):
         if isinstance(a, str) and isinstance(n, str):
-            out[a.strip()] = n.replace("methylation class", "").strip()
+            out[" ".join(a.split())] = n.replace("methylation class", "").strip()
     return out
