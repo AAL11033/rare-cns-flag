@@ -546,7 +546,7 @@ def main(argv=None):
     sp.add_argument("--seed", type=int, default=0)
     sp.set_defaults(func=cmd_two_threshold)
 
-    sp = sub.add_parser("intervals", help="bootstrap 95% confidence intervals for the main numbers (from saved scores)")
+    sp = sub.add_parser("intervals", help="bootstrap 95%% confidence intervals for the main numbers (from saved scores)")
     sp.add_argument("--results", default="results", help="folder holding the saved runs")
     sp.add_argument("--boot", type=int, default=1000, help="bootstrap replicates")
     sp.add_argument("--draws", type=int, default=50, help="local calibration draws per replicate")
